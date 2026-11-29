@@ -237,6 +237,19 @@ class PreflightTests(unittest.TestCase):
             "/data/app/base.apk",
         )
 
+    def test_init_capture_root_writes_non_overwriting_session_log(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_initroot_"))
+        try:
+            root = temp / "capture"
+            preflight.ensure_capture_root(root)
+            log_path = root / "session_log.md"
+            self.assertTrue(log_path.exists())
+            log_path.write_text("custom", encoding="utf-8")
+            preflight.ensure_capture_root(root)
+            self.assertEqual(log_path.read_text(encoding="utf-8"), "custom")
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_preflight_blocks_wrong_device_and_hash(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_preflight_"))
         try:

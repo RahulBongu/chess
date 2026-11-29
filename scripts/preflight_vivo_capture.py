@@ -125,6 +125,17 @@ def ensure_capture_root(root: Path) -> list[str]:
         sessions = dict(CAPTURE_SESSIONS)
         sessions_path.write_text(json.dumps(sessions, indent=2), encoding="utf-8")
         created.append(str(sessions_path))
+    log_path = root / "session_log.md"
+    if not log_path.exists():
+        log_path.write_text(
+            "# vivo screen capture session log\n\n"
+            "Record one block per session: rig, lighting, distance/angle, "
+            "position, condition values, burst times, and any discarded burst "
+            "with its reason.\n\n"
+            "Splits are fixed in sessions.json; never move a session to another split.\n",
+            encoding="utf-8",
+        )
+        created.append(str(log_path))
     for session in sessions:
         session_dir = root / session
         if not session_dir.exists():
@@ -465,8 +476,15 @@ def selftest() -> int:
 
         created = ensure_capture_root(empty_root)
         check(any(path.endswith("sessions.json") for path in created), "sessions.json was not created")
+
         report = run(capture_root=empty_root)
         check(report["ok"] is True, f"initialized capture root blocked: {report['blockers']}")
+
+        log_path = empty_root / "session_log.md"
+        check(log_path.exists(), "session log template was not created")
+        log_path.write_text("custom notes", encoding="utf-8")
+        ensure_capture_root(empty_root)
+        check(log_path.read_text(encoding="utf-8") == "custom notes", "session log was overwritten")
     finally:
         shutil.rmtree(temp, ignore_errors=True)
 
