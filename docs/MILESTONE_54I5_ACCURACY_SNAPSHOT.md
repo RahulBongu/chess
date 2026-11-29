@@ -1,0 +1,71 @@
+# Milestone 5.4I.5 — accuracy snapshot (2026-11-29)
+
+Status: **HOLD**. These are screen-camera measurements on three laptop frames,
+not physical 3D-board results and not a vivo corpus. No model has been swapped.
+
+## Production model
+
+| Field | Value |
+|---|---|
+| Model | `universal150` (`universal150_prod` in the benchmark) |
+| Asset SHA-256 | `4a78b7ad6145f2849f6d7ef18be6c1c4b124f909f984131f860820f90ddfffab` |
+| Classes | `empty` + 6 white + 6 black piece types (13) |
+| Input | 64×64 RGB square crops, `(x/127.5−1)` NCHW, 72→centre-64 inset |
+
+## Audited laptop-screen baseline (device sampling path)
+
+| Board | per-square exact | board exact | occupancy | occupied-exact | colour | uncertain |
+|---|---:|---:|---:|---:|---:|---:|
+| brown_start | 51/64 | no | 64/64 | 19/32 | 32/32 | 16 |
+| green_start | 23/64 | no | — | — | — | 43 |
+| green_e4e5 | 31/64 | no | — | — | — | 39 |
+
+Start-gate replica on `green_start`: 31 uncertain, 10 centre occupied,
+12/16 white home, 12/16 black home, 4 wrong-colour home squares — the gate
+fails. On `brown_start`: 1 uncertain, 0 centre occupied, 16/16 both colours,
+0 wrong-colour — the gate passes.
+
+These numbers are pinned by `scripts/check_screen_accuracy_regression.py`;
+the script exits non-zero if the audit values change or if a candidate starts
+beating production on the brown board.
+
+## Candidate comparison (same three laptop frames)
+
+| Model | brown per-square | start gate |
+|---|---:|---|
+| `universal150` (production) | 51/64 | passes brown |
+| `balanced150fix` | 41/64 | fails |
+| `zenodo_long` | 40/64 | fails; inverts white home pieces |
+| `wide150` | 41/64 | fails brown |
+
+The digital-crop top-1 of 1.000 is training-set leakage (only universal150 was
+trained on those 2,600 crops) and is not screen accuracy.
+
+## Device acceptance (5.4I.4)
+
+| Gate | Result |
+|---|---|
+| Automatic start | FAIL (29–31 uncertain squares) |
+| Manual one-ply `e2–e4` | FAIL (0 moves detected) |
+| Epoch resets | 0 / 1107 s |
+
+The app is stable but not accurate enough on the vivo for the first move.
+No vivo screen corpus has been captured; the phone was not connected during
+this audit window.
+
+## Gates added to prevent a misleading pass
+
+- `scripts/build_screen_capture_manifest.py` — session-split manifest validation.
+- `scripts/evaluate_screen_capture_benchmark.py` — identical crops, source guard,
+  calibration, burst-averaged gate, frozen one-shot holdout.
+- `scripts/report_screen_benchmark_i5.py` — per-split accuracy report and
+  machine-readable promotion verdict.
+- `scripts/preflight_vivo_capture.py` — vivo serial, APK hash, model hash,
+  capture root and dump-target checks.
+- `scripts/verify_screen_benchmark_contract.py` — pins thresholds and runs
+  every tool's self-test.
+
+Promotion rule remains: a candidate may replace `universal150` only if it wins
+on `holdout_screen` on per-square exact **and** occupied-exact **and** colour,
+without more wrong-colour home squares. A tie keeps production. Uncertainty
+thresholds were not widened.
