@@ -147,6 +147,12 @@ class EvaluatorTests(unittest.TestCase):
         self.assertFalse(gate["ok"])
         self.assertEqual(gate["confident_contradictions"], ["a1"])
 
+    def test_fen_parser_rejects_illegal_labels(self):
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.parse_fen_to_classes("8/8/8/8/8/8/8/8 w - - 0 1")
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.parse_fen_to_classes("too few fields")
+
     def test_burst_averaged_metrics_and_gate(self):
         probs = evaluator.perfect_start_probs()
         truth = evaluator.parse_fen_to_classes(START_FEN)

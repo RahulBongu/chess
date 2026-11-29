@@ -78,6 +78,9 @@ class FatalError(Exception):
 def parse_fen_to_classes(fen: str) -> list[str]:
     """Returns 64 classes row-major for a white-bottom board view."""
     fields = fen.strip().split()
+    fen_errors = validate_fen(fen)
+    if fen_errors:
+        raise FatalError(f"invalid FEN: {fen_errors[0]}")
     if len(fields) != 6:
         raise FatalError(f"FEN must have 6 fields: {fen!r}")
     grid: list[str] = []
