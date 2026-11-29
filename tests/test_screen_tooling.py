@@ -49,6 +49,13 @@ class ManifestBuilderTests(unittest.TestCase):
         # for other reasons, e.g. missing kings).
         manifest.validate_fen("8/8/8/8/8/8/8/8 w KQkq - 0 1")
 
+    def test_captured_at_warning_checks_iso_timestamp(self):
+        self.assertIsNone(
+            manifest.captured_at_warning("2026-11-29T18:12:00+05:30")
+        )
+        self.assertIn("missing", manifest.captured_at_warning(None))
+        self.assertIn("ISO-8601", manifest.captured_at_warning("yesterday"))
+
     def test_source_warnings_flag_unknown_and_mixed_sources(self):
         self.assertEqual(
             manifest.source_warnings([{"source": "native-dump"}, {"source": "native-dump"}]), []

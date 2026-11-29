@@ -38,6 +38,7 @@ import shutil
 import struct
 import tempfile
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 SPLITS = {"train_screen", "val_screen", "holdout_screen"}
@@ -207,6 +208,16 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def captured_at_warning(value: object) -> str | None:
+    if value is None:
+        return "captured_at is missing; burst ordering cannot be verified"
+    try:
+        datetime.fromisoformat(str(value))
+    except ValueError:
+        return f"captured_at {value!r} is not an ISO-8601 timestamp"
+    return None
+
+
 def load_sessions(root: Path) -> dict[str, str]:
     sessions_path = root / "sessions.json"
     if not sessions_path.exists():
@@ -316,6 +327,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 isinstance(angle, bool) or not isinstance(angle, (int, float))
             ):
                 issue.errors.append(f"angle_deg must be numeric, got {angle!r}")
+            timestamp_warning = captured_at_warning(sidecar.get("captured_at"))
+            if timestamp_warning:
+                warnings.append(f"{frame_path}: {timestamp_warning}")
 
             digest = sha256_file(frame_path)
             if digest in seen_hashes:
