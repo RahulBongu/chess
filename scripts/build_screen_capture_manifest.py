@@ -125,11 +125,12 @@ def validate_fen(fen: str) -> list[str]:
         # Rights must correspond to a king and rook on their home squares;
         # otherwise a FEN can label a promoted/ displaced piece as a rook.
         back_ranks = (ranks[7], ranks[0])
+        full_back_ranks = tuple(len(rank) == 8 for rank in back_ranks)
         expectations = (
-            ("K", back_ranks[0][4] == "K" and back_ranks[0][7] == "R"),
-            ("Q", back_ranks[0][4] == "K" and back_ranks[0][0] == "R"),
-            ("k", back_ranks[1][4] == "k" and back_ranks[1][7] == "r"),
-            ("q", back_ranks[1][4] == "k" and back_ranks[1][0] == "r"),
+            ("K", full_back_ranks[0] and back_ranks[0][4] == "K" and back_ranks[0][7] == "R"),
+            ("Q", full_back_ranks[0] and back_ranks[0][4] == "K" and back_ranks[0][0] == "R"),
+            ("k", full_back_ranks[1] and back_ranks[1][4] == "k" and back_ranks[1][7] == "r"),
+            ("q", full_back_ranks[1] and back_ranks[1][4] == "k" and back_ranks[1][0] == "r"),
         )
         for right, valid in expectations:
             if right in castling and not valid:
