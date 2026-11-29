@@ -154,6 +154,17 @@ class EvaluatorTests(unittest.TestCase):
         self.assertFalse(gate["ok"])
         self.assertEqual(gate["confident_contradictions"], ["a1"])
 
+    def test_list_models_cli_prints_pinned_hashes(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/evaluate_screen_capture_benchmark.py"),
+             "--list-models", "--models", "universal150_prod"],
+            capture_output=True, timeout=60, check=False,
+        )
+        output = (result.stdout + result.stderr).decode("utf-8", "replace")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertIn("universal150_prod", output)
+        self.assertIn("4a78b7ad6145f2849f6d7ef18be6c1c4b124f909f984131f860820f90ddfffab", output)
+
     def test_fen_parser_rejects_illegal_labels(self):
         with self.assertRaises(evaluator.FatalError):
             evaluator.parse_fen_to_classes("8/8/8/8/8/8/8/8 w - - 0 1")

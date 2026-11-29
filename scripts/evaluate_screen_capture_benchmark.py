@@ -1065,6 +1065,11 @@ def parse_splits(raw: str) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--selftest", action="store_true")
+    parser.add_argument(
+        "--list-models",
+        action="store_true",
+        help="print available model paths and SHA-256 hashes, then exit",
+    )
     parser.add_argument("--capture-root", help="root that manifest relpaths are relative to")
     parser.add_argument("--manifest", help="manifest.jsonl from build_screen_capture_manifest.py")
     parser.add_argument("--models", default="all", help="comma list or 'all'")
@@ -1089,6 +1094,16 @@ def main() -> int:
 
     if args.selftest:
         return selftest()
+    if args.list_models:
+        try:
+            model_paths = benchmark.resolve_models(args.models)
+            hashes = model_hashes(model_paths)
+        except (FatalError, SystemExit) as error:
+            print(f"FATAL {error}")
+            return 2
+        for name, path in model_paths.items():
+            print(f"{name}\t{path}\t{hashes[name]}")
+        return 0
     if args.write_freeze:
         try:
             model_paths = benchmark.resolve_models(args.models)
