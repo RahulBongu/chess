@@ -408,6 +408,12 @@ class AccuracyGuardTests(unittest.TestCase):
         tampered["asset_equals_universal150"] = False
         self.assertTrue(any("asset_equals" in failure for failure in accuracy_guard.check_report(tampered)))
 
+        shadowed = json.loads(json.dumps(baseline))
+        shadowed["results"]["candidate"] = {"brown_start_device": {"per_square_exact_n": 52}}
+        self.assertTrue(
+            any("beats production" in failure for failure in accuracy_guard.check_report(shadowed))
+        )
+
 
 class ContractTests(unittest.TestCase):
     def test_contract_detects_tampered_evaluator_threshold(self):
