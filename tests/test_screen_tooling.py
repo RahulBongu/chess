@@ -424,6 +424,10 @@ class ReportTests(unittest.TestCase):
         holdout["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.9, 0.7, 0.95)
         self.assertEqual(reporter.promotion_verdict(holdout).get("promote"), "candidate")
 
+        tied = json.loads(json.dumps(holdout))
+        tied["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.8, 0.6, 0.9)
+        self.assertEqual(reporter.promotion_verdict(tied)["keep_production"], "universal150_prod")
+
 
     def test_decision_json_cli_writes_machine_readable_verdict(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_decision_"))
