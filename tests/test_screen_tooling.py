@@ -41,6 +41,10 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertTrue(any("back rank" in error for error in manifest.validate_fen(pawns_back)))
         bad_castling = START_FEN.replace("KQkq", "KKQQ")
         self.assertTrue(any("castling" in error for error in manifest.validate_fen(bad_castling)))
+        impossible_right = START_FEN.replace("/RNBQKBNR", "/1NBQKBNR")
+        self.assertTrue(
+            any("home square" in error for error in manifest.validate_fen(impossible_right))
+        )
 
     def test_source_warnings_flag_unknown_and_mixed_sources(self):
         self.assertEqual(

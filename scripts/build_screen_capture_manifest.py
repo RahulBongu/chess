@@ -121,6 +121,19 @@ def validate_fen(fen: str) -> list[str]:
         errors.append(f"invalid side to move {turn!r}")
     if castling != "-" and not re.fullmatch(r"K?Q?k?q?", castling):
         errors.append(f"invalid castling rights {castling!r}")
+    else:
+        # Rights must correspond to a king and rook on their home squares;
+        # otherwise a FEN can label a promoted/ displaced piece as a rook.
+        back_ranks = (ranks[7], ranks[0])
+        expectations = (
+            ("K", back_ranks[0][4] == "K" and back_ranks[0][7] == "R"),
+            ("Q", back_ranks[0][4] == "K" and back_ranks[0][0] == "R"),
+            ("k", back_ranks[1][4] == "k" and back_ranks[1][7] == "r"),
+            ("q", back_ranks[1][4] == "k" and back_ranks[1][0] == "r"),
+        )
+        for right, valid in expectations:
+            if right in castling and not valid:
+                errors.append(f"castling right {right!r} has no king/rook on its home square")
     if ep != "-":
         if len(ep) != 2 or ep[0] not in "abcdefgh" or ep[1] not in "36":
             errors.append(f"invalid en-passant target {ep!r}")
