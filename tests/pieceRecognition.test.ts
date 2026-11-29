@@ -103,6 +103,30 @@ test('verifyStartingPosition reports the uncertain squares even when the bounded
   assert.equal(strict.uncertainSquares.length, 2);
 });
 
+test('verifyStartingPosition blocks a confident contradiction on a flagged centre square', () => {
+  const centrePawnFen = 'rnbqkbnr/pppppppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const centreProbabilities = probabilitiesForFen(centrePawnFen);
+  const { col, row } = algebraicToColRow('e4');
+  const observations = observationsForFen(STARTING_FEN).map((observation) =>
+    observation.square === 'e4'
+      ? {
+          ...observation,
+          occupied: true,
+          uncertain: true,
+          classProbabilities: centreProbabilities[row * 8 + col],
+        }
+      : observation,
+  );
+  const result = verifyStartingPosition(observations, 'white_bottom', {
+    maxUncertainSquares: 3,
+    priorFen: STARTING_FEN,
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.reason ?? '', /contradict/i);
+  assert.deepEqual(result.uncertainSquares, ['e4']);
+  assert.deepEqual(result.priorResolvedSquares, []);
+});
+
 test('a FEN-seeded baseline treats the next matching frame as steady, not a move', () => {
   const recognizer = new MoveRecognizer();
   assert.equal(recognizer.adoptPosition(STARTING_FEN), true);
