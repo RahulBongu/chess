@@ -114,7 +114,11 @@ def main() -> int:
     if not json_path.is_file():
         print(f"SKIP {json_path} not present; no laptop-screen result to check")
         return 0
-    data = json.loads(json_path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        print(f"FATAL {json_path} is not valid JSON: {error}")
+        return 2
     failures = check_report(data)
     for failure in failures:
         print(f"FAIL {failure}")

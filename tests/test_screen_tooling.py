@@ -488,6 +488,24 @@ class AccuracyGuardTests(unittest.TestCase):
             any("beats production" in failure for failure in accuracy_guard.check_report(shadowed))
         )
 
+    def test_accuracy_guard_fails_cleanly_on_malformed_json(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_cli_"))
+        try:
+            broken = temp / "benchmark.json"
+            broken.write_text("{not json", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/check_screen_accuracy_regression.py"),
+                 "--json", str(broken)],
+                capture_output=True,
+                timeout=60,
+                check=False,
+            )
+            output = (result.stdout + result.stderr).decode("utf-8", "replace")
+            self.assertEqual(result.returncode, 2, output)
+            self.assertIn("not valid JSON", output)
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
 
 class ContractTests(unittest.TestCase):
     def test_contract_detects_tampered_evaluator_threshold(self):
