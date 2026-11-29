@@ -85,6 +85,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--json", default=str(DEFAULT_JSON))
+    parser.add_argument(
+        "--require",
+        action="store_true",
+        help="fail when the benchmark JSON is absent (default: report SKIP and exit 0)",
+    )
     args = parser.parse_args()
 
     if args.selftest:
@@ -112,6 +117,9 @@ def main() -> int:
 
     json_path = Path(args.json)
     if not json_path.is_file():
+        if args.require:
+            print(f"FAIL {json_path} is required but not present")
+            return 1
         print(f"SKIP {json_path} not present; no laptop-screen result to check")
         return 0
     try:

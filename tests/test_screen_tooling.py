@@ -506,6 +506,26 @@ class AccuracyGuardTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_accuracy_guard_require_flag_controls_missing_json(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_require_"))
+        try:
+            missing = temp / "absent.json"
+            script = str(ROOT / "scripts/check_screen_accuracy_regression.py")
+            skipped = subprocess.run(
+                [sys.executable, script, "--json", str(missing)],
+                capture_output=True, timeout=60, check=False,
+            )
+            self.assertEqual(skipped.returncode, 0)
+            self.assertIn(b"SKIP", skipped.stdout)
+            required = subprocess.run(
+                [sys.executable, script, "--json", str(missing), "--require"],
+                capture_output=True, timeout=60, check=False,
+            )
+            self.assertEqual(required.returncode, 1)
+            self.assertIn(b"required but not present", required.stdout)
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
 
 class ContractTests(unittest.TestCase):
     def test_contract_detects_tampered_evaluator_threshold(self):
