@@ -69,3 +69,17 @@ Promotion rule remains: a candidate may replace `universal150` only if it wins
 on `holdout_screen` on per-square exact **and** occupied-exact **and** colour,
 without more wrong-colour home squares. A tie keeps production. Uncertainty
 thresholds were not widened.
+
+## Useful offline commands
+
+```powershell
+py -3 scripts/evaluate_screen_capture_benchmark.py --list-models
+py -3 scripts/check_screen_accuracy_regression.py --require
+py -3 scripts/report_screen_benchmark_i5.py --json <result.json> --decision-json <decision.json>
+py -3 scripts/verify_screen_benchmark_contract.py
+```
+
+`--require` makes the accuracy guard fail when the benchmark JSON is absent
+(useful in CI). The report validates its input and writes a machine-readable
+promotion verdict. The contract checker pins all thresholds and runs every
+tool's self-test.

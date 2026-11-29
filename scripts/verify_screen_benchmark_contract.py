@@ -253,6 +253,7 @@ def check_tooling_contract() -> None:
         ('"holdout_screen" not in splits', "evaluator holdout guard present"),
         ('def burst_gate(', "evaluator exposes burst-averaged start gate"),
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
+        ('"--list-models"', "evaluator model listing present"),
     ):
         check(snippet in evaluator_text, label)
 
@@ -267,6 +268,7 @@ def check_tooling_contract() -> None:
         "manifest builder enforces the flat corner schema",
     )
     check("invalid castling rights" in builder_text, "manifest builder validates castling rights")
+    check("captured_at_warning" in builder_text, "manifest builder validates capture timestamps")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -289,10 +291,12 @@ def check_tooling_contract() -> None:
     check('PRODUCTION = "universal150_prod"' in reporter_text, "reporter production model pinned")
     check("def promotion_verdict(" in reporter_text, "reporter promotion rule present")
     check('"--decision-json"' in reporter_text, "reporter machine-readable decision present")
+    check("def validate_report(" in reporter_text, "reporter validates evaluator JSON")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
+    check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
 
     for name, path in tools.items():
         if not path.exists():
