@@ -168,6 +168,57 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(evaluator.FatalError):
             evaluator.burst_probabilities([])
 
+    def test_load_manifest_rejects_tampered_frames_and_splits(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_loadmanifest_"))
+        try:
+            root = temp / "capture"
+            session = root / "s01"
+            session.mkdir(parents=True)
+            (root / "sessions.json").write_text(
+                json.dumps({"s01": "train_screen"}), encoding="utf-8"
+            )
+            frame = session / "f000.png"
+            manifest.write_png(frame, 8, 8, shade=16)
+            sidecar = {
+                "frame": frame.name,
+                "frame_size": [8, 8],
+                "session_id": "s01",
+                "split": "train_screen",
+                "position_id": "start",
+                "fen": START_FEN,
+                "corners_norm": [0.1, 0.1, 0.9, 0.1, 0.9, 0.9, 0.1, 0.9],
+                "orientation": "white_bottom",
+                "theme": "brown",
+                "brightness_pct": 70,
+                "distance": "nominal",
+                "angle_deg": 0,
+                "source": "native-dump",
+                "device": "synthetic",
+                "apk_sha256": "0" * 64,
+                "captured_at": "2026-11-29T10:00:00+05:30",
+            }
+            frame.with_suffix(".json").write_text(json.dumps(sidecar), encoding="utf-8")
+            out = temp / "out"
+            self.assertEqual(manifest.build(root, out)[0], 0)
+            manifest_path = out / "manifest.jsonl"
+
+            manifest.write_png(frame, 8, 8, shade=32)
+            with self.assertRaises(evaluator.FatalError) as hash_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("hash changed", str(hash_error.exception))
+
+            manifest.write_png(frame, 8, 8, shade=16)
+            records = [json.loads(line) for line in manifest_path.read_text(encoding="utf-8").splitlines()]
+            records[0]["split"] = "val_screen"
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in records) + "\n", encoding="utf-8"
+            )
+            with self.assertRaises(evaluator.FatalError) as split_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("sessions.json", str(split_error.exception))
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_strict_coverage_detects_missing_condition_values(self):
         records = [
             {"split": "train_screen", "theme": "brown"},
