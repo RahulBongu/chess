@@ -321,6 +321,12 @@ class PreflightTests(unittest.TestCase):
             report = run(run_adb=unwritable)
             self.assertFalse(report["ok"])
             self.assertTrue(any(check["name"] == "dump-target" for check in report["blockers"]))
+
+            bad_model = temp / "wrong.onnx"
+            bad_model.write_bytes(b"different-model")
+            report = run(asset_model=bad_model)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any(check["name"] == "model-asset" for check in report["blockers"]))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
