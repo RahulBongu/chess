@@ -462,6 +462,22 @@ class ReportTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_report_rejects_malformed_evaluator_json(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_report_bad_"))
+        try:
+            source = temp / "bad.json"
+            source.write_text("{}", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/report_screen_benchmark_i5.py"),
+                 "--json", str(source)],
+                capture_output=True, timeout=60, check=False,
+            )
+            output = (result.stdout + result.stderr).decode("utf-8", "replace")
+            self.assertEqual(result.returncode, 2, output)
+            self.assertIn("invalid evaluator JSON", output)
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
 
 class AccuracyGuardTests(unittest.TestCase):
     def test_audited_baseline_is_pinned_and_tampering_is_detected(self):

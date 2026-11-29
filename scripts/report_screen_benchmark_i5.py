@@ -22,6 +22,39 @@ from pathlib import Path
 PRODUCTION = "universal150_prod"
 
 
+class ReportError(Exception):
+    pass
+
+
+def validate_report(report: object) -> list[str]:
+    """Rejects a malformed evaluator JSON before it can mislead a reader."""
+    errors: list[str] = []
+    if not isinstance(report, dict):
+        return ["report must be a JSON object"]
+    for field in ("results", "models", "splits"):
+        if field not in report:
+            errors.append(f"missing top-level field {field!r}")
+    results = report.get("results")
+    if not isinstance(results, dict):
+        return errors + ["'results' must be an object"]
+    for split, split_data in results.items():
+        if not isinstance(split_data, dict):
+            errors.append(f"split {split!r} must be an object")
+            continue
+        models = split_data.get("models")
+        if not isinstance(models, dict):
+            errors.append(f"split {split!r} has no 'models' object")
+            continue
+        for model, entry in models.items():
+            if not isinstance(entry, dict):
+                errors.append(f"{split}/{model} must be an object")
+                continue
+            for key in ("frame_weighted", "cell_weighted"):
+                if key in entry and entry[key] is not None and not isinstance(entry[key], dict):
+                    errors.append(f"{split}/{model}.{key} must be an object")
+    return errors
+
+
 def rate(value) -> str:
     return "n/a" if value is None else f"{float(value):.4f}"
 
@@ -122,6 +155,9 @@ def decision_payload(report: dict) -> dict:
 
 
 def render(report: dict) -> str:
+    errors = validate_report(report)
+    if errors:
+        raise ReportError("invalid evaluator JSON: " + "; ".join(errors[:10]))
     verdict = promotion_verdict(report)
     lines = [
         "# Milestone 5.4I.5 screen accuracy report",
@@ -249,7 +285,11 @@ def main() -> int:
     if not args.json:
         parser.error("--json is required unless --selftest is used")
     report = json.loads(Path(args.json).read_text(encoding="utf-8"))
-    text = render(report)
+    try:
+        text = render(report)
+    except ReportError as error:
+        print(f"FATAL {error}")
+        return 2
     if args.decision_json:
         path = Path(args.decision_json)
         path.parent.mkdir(parents=True, exist_ok=True)
