@@ -621,6 +621,8 @@ def select_records(records: list[dict], source: str | None) -> tuple[list[dict],
         )
     if source is not None and source not in sources:
         raise FatalError(f"source {source!r} not present; manifest has {sources}")
+    if len(sources) == 1 and source is not None and source != sources[0]:
+        raise FatalError(f"source {source!r} not present; manifest has {sources}")
     chosen = source or sources[0]
     return [record for record in records if record["source"] == chosen], chosen
 

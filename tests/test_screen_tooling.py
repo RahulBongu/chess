@@ -277,6 +277,12 @@ class EvaluatorTests(unittest.TestCase):
             evaluator.select_records(
                 [{"source": "native-dump"}, {"source": "screencap"}], None
             )
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.select_records([{"source": "native-dump"}], "screencap")
+        self.assertEqual(
+            evaluator.select_records([{"source": "native-dump"}], "native-dump")[1],
+            "native-dump",
+        )
         temp = Path(tempfile.mkdtemp(prefix="i5tool_eval_"))
         try:
             model = temp / "m.onnx"
