@@ -656,6 +656,11 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertTrue(
             any("beats production" in failure for failure in accuracy_guard.check_report(shadowed))
         )
+        impossible = json.loads(json.dumps(baseline))
+        impossible["results"]["universal150_prod"]["brown_start_device"]["board_exact"] = True
+        self.assertTrue(
+            any("fully exact board" in failure for failure in accuracy_guard.check_report(impossible))
+        )
 
     def test_accuracy_guard_fails_cleanly_on_malformed_json(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_cli_"))

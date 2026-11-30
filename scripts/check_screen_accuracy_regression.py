@@ -68,6 +68,9 @@ def check_report(data: dict) -> list[str]:
             failures.append(f"{board} unexpectedly claims a fully exact board")
 
     brown = model.get("brown_start_device", {}).get("per_square_exact_n")
+    for board in EXPECTED:
+        if model.get(board, {}).get("board_exact") is True:
+            failures.append(f"{board} unexpectedly claims a fully exact board")
     if isinstance(brown, int):
         for name, entry in results.items():
             if name == MODEL or not isinstance(entry, dict):
