@@ -377,6 +377,11 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
     for (session_id, position_id), count in sorted(per_position_counts.items()):
         if count < MIN_BURST_FRAMES:
             warnings.append(f"{session_id}/{position_id}: only {count} frames (burst target {MIN_BURST_FRAMES})")
+        elif count > MIN_BURST_FRAMES:
+            warnings.append(
+                f"{session_id}/{position_id}: {count} frames exceeds the {MIN_BURST_FRAMES}-frame burst; "
+                "log extra frames or use a new position id"
+            )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "manifest.jsonl"

@@ -49,6 +49,36 @@ class ManifestBuilderTests(unittest.TestCase):
         # for other reasons, e.g. missing kings).
         manifest.validate_fen("8/8/8/8/8/8/8/8 w KQkq - 0 1")
 
+    def test_manifest_flags_oversized_bursts(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_burst_"))
+        try:
+            (temp / "sessions.json").write_text(
+                json.dumps({"s01": "train_screen"}), encoding="utf-8"
+            )
+            session = temp / "s01"
+            session.mkdir()
+            for index in range(11):
+                frame = session / f"f{index:03d}.png"
+                manifest.write_png(frame, 8, 8, shade=16 + index)
+                sidecar = {
+                    "frame": frame.name, "frame_size": [8, 8],
+                    "session_id": "s01", "split": "train_screen",
+                    "position_id": "start", "fen": START_FEN,
+                    "corners_norm": [0.1, 0.1, 0.9, 0.1, 0.9, 0.9, 0.1, 0.9],
+                    "orientation": "white_bottom", "theme": "brown",
+                    "brightness_pct": 70, "distance": "nominal", "angle_deg": 0,
+                    "source": "native-dump", "device": "synthetic",
+                    "apk_sha256": "0" * 64,
+                    "captured_at": "2026-11-30T10:00:00+05:30",
+                }
+                frame.with_suffix(".json").write_text(json.dumps(sidecar), encoding="utf-8")
+            _issues, summary = manifest.build(temp, temp / "out")
+            self.assertTrue(
+                any("exceeds the 10-frame burst" in warning for warning in summary["warnings"])
+            )
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_captured_at_warning_checks_iso_timestamp(self):
         self.assertIsNone(
             manifest.captured_at_warning("2026-11-29T18:12:00+05:30")
