@@ -71,6 +71,18 @@ function feedStableFrames(
   return last;
 }
 
+test('verifyStartingPosition refuses any prior FEN other than the standard start', () => {
+  const observations = observationsForFen(STARTING_FEN);
+  const customPrior = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1';
+  const result = verifyStartingPosition(observations, 'white_bottom', {
+    maxUncertainSquares: 3,
+    priorFen: customPrior,
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.reason ?? '', /standard starting layout/i);
+  assert.deepEqual(result.uncertainSquares, []);
+});
+
 test('verifyStartingPosition reports the uncertain squares even when the bounded prior resolves them', () => {
   const observations = observationsForFen(STARTING_FEN).map((observation) =>
     observation.square === 'a1' || observation.square === 'e8'
