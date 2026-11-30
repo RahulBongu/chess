@@ -83,6 +83,21 @@ test('verifyStartingPosition refuses any prior FEN other than the standard start
   assert.deepEqual(result.uncertainSquares, []);
 });
 
+test('verifyStartingPosition never allows a negative uncertainty allowance', () => {
+  const observations = observationsForFen(STARTING_FEN).map((observation) =>
+    observation.square === 'a1'
+      ? { ...observation, occupied: false, uncertain: true }
+      : observation,
+  );
+  const result = verifyStartingPosition(observations, 'white_bottom', {
+    maxUncertainSquares: -5,
+    priorFen: STARTING_FEN,
+  });
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.uncertainSquares, ['a1']);
+  assert.deepEqual(result.priorResolvedSquares, []);
+});
+
 test('verifyStartingPosition reports the uncertain squares even when the bounded prior resolves them', () => {
   const observations = observationsForFen(STARTING_FEN).map((observation) =>
     observation.square === 'a1' || observation.square === 'e8'
