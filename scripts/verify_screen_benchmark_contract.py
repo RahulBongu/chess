@@ -271,6 +271,7 @@ def check_tooling_contract() -> None:
     check("invalid castling rights" in builder_text, "manifest builder validates castling rights")
     check("captured_at_warning" in builder_text, "manifest builder validates capture timestamps")
     check("exceeds the {MIN_BURST_FRAMES}-frame burst" in builder_text, "manifest builder flags oversized bursts")
+    check("inconsistent with White to move" in builder_text, "manifest builder validates en-passant side")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -296,11 +297,13 @@ def check_tooling_contract() -> None:
     check('"--decision-json"' in reporter_text, "reporter machine-readable decision present")
     check("def validate_report(" in reporter_text, "reporter validates evaluator JSON")
     check("def required_report_fields(" in reporter_text, "reporter requires provenance fields")
+    check("milestone must be 5.4I.5" in reporter_text, "reporter pins the milestone tag")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
     check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
+    check("fully exact board" in guard_text, "accuracy guard rejects false board-exact claims")
 
     for name, path in tools.items():
         if not path.exists():
