@@ -286,6 +286,20 @@ class EvaluatorTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_coverage_report_warns_on_missing_condition_values(self):
+        records = [
+            {"split": "train_screen", "theme": "brown", "position_id": "start",
+             "brightness_pct": 70, "distance": "nominal", "angle_deg": 0, "source": "native-dump"},
+            {"split": "val_screen", "theme": "green", "position_id": "start",
+             "brightness_pct": 70, "distance": "nominal", "angle_deg": 0, "source": "native-dump"},
+        ]
+        coverage, warnings = evaluator.coverage_report(
+            records, ["train_screen", "val_screen"]
+        )
+        self.assertEqual(coverage["train_screen"]["frames"], 1)
+        self.assertTrue(any("theme=brown missing" in warning for warning in warnings))
+        self.assertTrue(any("theme=green missing" in warning for warning in warnings))
+
     def test_strict_coverage_detects_missing_condition_values(self):
         records = [
             {"split": "train_screen", "theme": "brown"},
