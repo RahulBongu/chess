@@ -404,6 +404,16 @@ class EvaluatorTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_parse_devices_ignores_daemon_chatter(self):
+        devices = preflight.parse_devices(
+            "* daemon not running; starting now at tcp:5037\n"
+            "List of devices attached\n"
+            "10BE2A1B5Q00054\tdevice product:vivo model:test\n\n"
+        )
+        self.assertEqual(len(devices), 1)
+        self.assertEqual(devices[0]["serial"], "10BE2A1B5Q00054")
+        self.assertEqual(devices[0]["state"], "device")
+
     def test_device_and_package_parsing(self):
         devices = preflight.parse_devices(
             "List of devices attached\ndevice-1\tdevice product:vivo\nother\toffline\n\n"
