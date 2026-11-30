@@ -300,6 +300,21 @@ class EvaluatorTests(unittest.TestCase):
         self.assertTrue(any("theme=brown missing" in warning for warning in warnings))
         self.assertTrue(any("theme=green missing" in warning for warning in warnings))
 
+    def test_cell_key_includes_session_position_and_condition(self):
+        record = {
+            "session_id": "s05", "position_id": "e4", "theme": "green",
+            "brightness_pct": 70, "distance": "far", "angle_deg": 15,
+            "source": "screencap",
+        }
+        key = evaluator.cell_key(record)
+        self.assertEqual(key, ("s05", "e4", "green", "70", "far", "15", "screencap"))
+        different = dict(record, theme="brown")
+        self.assertNotEqual(evaluator.cell_key(different), key)
+
+    def test_mean_or_none_ignores_missing_rates(self):
+        self.assertEqual(evaluator.mean_or_none([0.5, None, 0.7]), 0.6)
+        self.assertIsNone(evaluator.mean_or_none([None, None]))
+
     def test_strict_coverage_detects_missing_condition_values(self):
         records = [
             {"split": "train_screen", "theme": "brown"},
