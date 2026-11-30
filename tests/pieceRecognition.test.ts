@@ -103,6 +103,23 @@ test('verifyStartingPosition reports the uncertain squares even when the bounded
   assert.equal(strict.uncertainSquares.length, 2);
 });
 
+test('verifyStartingPosition rejects a colour-inverted board rather than treating it as a start', () => {
+  // A board where home ranks hold the opposite colours (as if the orientation
+  // toggle were wrong) must fail with an explicit inverted-colour reason.
+  const invertedFen = 'RNBQKBNR/PPPPPPPP/8/8/8/8/pppppppp/rnbqkbnr w - - 0 1';
+  const observations = observationsForFen(invertedFen, 'white_bottom');
+  const result = verifyStartingPosition(observations, 'white_bottom', {
+    maxUncertainSquares: 0,
+  });
+  assert.equal(result.ok, false);
+  assert.equal(result.wrongColorHomeErrors, 32);
+  assert.equal(result.whiteHomeCount, 0);
+  assert.equal(result.blackHomeCount, 0);
+  assert.equal(result.totalOccupied, 32);
+  assert.equal(result.centerOccupiedCount, 0);
+  assert.match(result.reason ?? '', /Inverted piece color/i);
+});
+
 test('verifyStartingPosition blocks a confident contradiction on a flagged centre square', () => {
   const centrePawnFen = 'rnbqkbnr/pppppppp/8/8/4p3/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
   const centreProbabilities = probabilitiesForFen(centrePawnFen);
