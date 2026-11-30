@@ -507,6 +507,11 @@ def main() -> int:
     parser.add_argument("--expect-model-sha256", default=PRODUCTION_MODEL_SHA256)
     parser.add_argument("--init-capture-root", action="store_true")
     parser.add_argument("--json-out", default="dist/preflight_i5.json")
+    parser.add_argument(
+        "--fail-on-warning",
+        action="store_true",
+        help="treat warnings as blockers (strict CI mode)",
+    )
     parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()
 
@@ -545,6 +550,8 @@ def main() -> int:
         f"preflight={'READY' if report['ok'] else 'BLOCKED'} "
         f"blockers={len(report['blockers'])} warnings={len(report['warnings'])} json={out_path}"
     )
+    if args.fail_on_warning and report["warnings"]:
+        return 2
     return 0 if report["ok"] else 2
 
 

@@ -312,6 +312,15 @@ class PreflightTests(unittest.TestCase):
             "/data/app/base.apk",
         )
 
+    def test_fail_on_warning_cli_flag_is_exposed(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts/preflight_vivo_capture.py"), "--help"],
+            capture_output=True, timeout=60, check=False,
+        )
+        output = (result.stdout + result.stderr).decode("utf-8", "replace")
+        self.assertEqual(result.returncode, 0, output)
+        self.assertIn("--fail-on-warning", output)
+
     def test_init_capture_root_writes_non_overwriting_session_log(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_initroot_"))
         try:
