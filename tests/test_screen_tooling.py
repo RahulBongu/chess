@@ -313,6 +313,20 @@ class EvaluatorTests(unittest.TestCase):
             evaluator.strict_coverage_errors(records[:2], ["train_screen", "val_screen"]), []
         )
 
+    def test_parse_splits_accepts_declared_splits_only(self):
+        self.assertEqual(evaluator.parse_splits("val_screen, holdout_screen"),
+                         ["val_screen", "holdout_screen"])
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.parse_splits("train_screen,unknown")
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.parse_splits("   ")
+
+    def test_batch_frames_preserves_order(self):
+        records = [{"i": index} for index in range(7)]
+        chunks = list(evaluator.batch_frames(records, 3))
+        self.assertEqual([len(chunk) for chunk in chunks], [3, 3, 1])
+        self.assertEqual([record["i"] for chunk in chunks for record in chunk], list(range(7)))
+
     def test_manifest_sessions_are_cross_checked(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_sessions_"))
         try:
