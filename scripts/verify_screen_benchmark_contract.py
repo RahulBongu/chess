@@ -254,6 +254,7 @@ def check_tooling_contract() -> None:
         ('def burst_gate(', "evaluator exposes burst-averaged start gate"),
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
         ('"--list-models"', "evaluator model listing present"),
+        ('"source or sources[0]"', "evaluator source selection is explicit"),
     ):
         check(snippet in evaluator_text, label)
 
@@ -269,6 +270,7 @@ def check_tooling_contract() -> None:
     )
     check("invalid castling rights" in builder_text, "manifest builder validates castling rights")
     check("captured_at_warning" in builder_text, "manifest builder validates capture timestamps")
+    check("exceeds the {MIN_BURST_FRAMES}-frame burst" in builder_text, "manifest builder flags oversized bursts")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -279,6 +281,7 @@ def check_tooling_contract() -> None:
             "preflight production model hash pinned",
         ),
         ('"dump-target"', "preflight checks capture dump target writability"),
+        ('"--fail-on-warning"', "preflight strict CI mode present"),
     ):
         check(snippet in preflight_text, label)
 
@@ -292,6 +295,7 @@ def check_tooling_contract() -> None:
     check("def promotion_verdict(" in reporter_text, "reporter promotion rule present")
     check('"--decision-json"' in reporter_text, "reporter machine-readable decision present")
     check("def validate_report(" in reporter_text, "reporter validates evaluator JSON")
+    check("def required_report_fields(" in reporter_text, "reporter requires provenance fields")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
