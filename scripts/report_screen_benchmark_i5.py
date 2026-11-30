@@ -26,14 +26,19 @@ class ReportError(Exception):
     pass
 
 
+def required_report_fields(report: dict) -> list[str]:
+    """Fields the protocol requires before a result may be quoted."""
+    required = ("milestone", "generated_at", "manifest", "manifest_sha256", "source", "splits", "models", "results")
+    return [field for field in required if report.get(field) is None]
+
+
 def validate_report(report: object) -> list[str]:
     """Rejects a malformed evaluator JSON before it can mislead a reader."""
     errors: list[str] = []
     if not isinstance(report, dict):
         return ["report must be a JSON object"]
-    for field in ("results", "models", "splits"):
-        if field not in report:
-            errors.append(f"missing top-level field {field!r}")
+    for field in required_report_fields(report):
+        errors.append(f"missing top-level field {field!r}")
     results = report.get("results")
     if not isinstance(results, dict):
         return errors + ["'results' must be an object"]
@@ -209,6 +214,7 @@ def selftest() -> int:
     temp = Path(tempfile.mkdtemp(prefix="i5report_"))
     try:
         base = {
+            "milestone": "5.4I.5",
             "generated_at": "2026-11-08T00:00:00+00:00",
             "manifest": "dist/capture_i5/manifest.jsonl",
             "manifest_sha256": "abc",

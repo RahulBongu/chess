@@ -421,6 +421,8 @@ class ReportTests(unittest.TestCase):
             }
 
         report = {
+            "milestone": "5.4I.5",
+            "generated_at": "2026-11-30T10:00:00+00:00",
             "manifest": "m.jsonl",
             "manifest_sha256": "a" * 64,
             "source": "native-dump",
@@ -454,6 +456,8 @@ class ReportTests(unittest.TestCase):
             source.write_text(
                 json.dumps(
                     {
+                        "milestone": "5.4I.5",
+                        "generated_at": "2026-11-30T10:00:00+00:00",
                         "manifest": "m.jsonl",
                         "manifest_sha256": "a" * 64,
                         "source": "native-dump",
@@ -493,6 +497,7 @@ class ReportTests(unittest.TestCase):
             output = (result.stdout + result.stderr).decode("utf-8", "replace")
             self.assertEqual(result.returncode, 2, output)
             self.assertIn("invalid evaluator JSON", output)
+            self.assertIn("'milestone'", output)
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
