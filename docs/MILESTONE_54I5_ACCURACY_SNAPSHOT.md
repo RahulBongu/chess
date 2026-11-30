@@ -83,3 +83,26 @@ py -3 scripts/verify_screen_benchmark_contract.py
 (useful in CI). The report validates its input and writes a machine-readable
 promotion verdict. The contract checker pins all thresholds and runs every
 tool's self-test.
+
+## Validation inventory
+
+Offline guards now cover the full claims chain:
+
+- label integrity: 6-field FEN, both kings, no back-rank pawns, legal castling
+  rights, en-passant side consistency, ISO-8601 capture timestamps, ordered
+  convex corner quads, duplicate-frame hashes;
+- corpus integrity: session-level splits, exactly one source per comparison,
+  balanced condition coverage, 10-frame burst target (under and over), no
+  mixed/unknown sources;
+- gate integrity: at most 3 prior-resolved uncertain squares, confident
+  contradictions at `p >= 0.8, margin >= 0.4`, wrong-colour home detection,
+  centre-occupancy detection, negative uncertainty allowance refused;
+- result integrity: audited screen metrics pinned per board, no candidate
+  falsely beating production on the brown baseline, no false board-exact
+  claims, promotion tied to holdout wins on all three metrics without more
+  wrong-colour home squares;
+- device readiness: vivo serial, installed APK hash, APK/asset model hash,
+  dump target writability, all three splits declared.
+
+None of these guards substitutes for the on-device automatic-start and first-ply
+acceptance, which still require the vivo to be connected.
