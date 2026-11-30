@@ -254,7 +254,7 @@ def check_tooling_contract() -> None:
         ('def burst_gate(', "evaluator exposes burst-averaged start gate"),
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
         ('"--list-models"', "evaluator model listing present"),
-        ('"source or sources[0]"', "evaluator source selection is explicit"),
+        ('chosen = source or sources[0]', "evaluator source selection is explicit"),
     ):
         check(snippet in evaluator_text, label)
 
