@@ -164,6 +164,25 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(metrics["correct"], 63)
         self.assertFalse(metrics["board_exact"])
 
+    def test_start_gate_rejects_inverted_colours_and_missing_pieces(self):
+        probs = evaluator.perfect_start_probs()
+        inverted = probs.copy()
+        for row in range(8, 0, -1):
+            for column in range(8):
+                source = (row - 1) * 8 + column
+                target = (7 - (row - 1)) * 8 + (7 - column)
+                inverted[source], inverted[target] = probs[target].copy(), probs[source].copy()
+        gate = evaluator.start_gate(inverted, "white_bottom")
+        self.assertFalse(gate["ok"])
+        self.assertGreater(gate["wrong_colour_home"], 0)
+        sparse = probs.copy()
+        for index in range(8):
+            sparse[index] = 0.01 / 12.0
+            sparse[index][evaluator.CLASS_TO_INDEX["empty"]] = 0.99
+        gate = evaluator.start_gate(sparse, "white_bottom")
+        self.assertFalse(gate["ok"])
+        self.assertLess(gate["total_occupied"], 32)
+
     def test_start_gate_prior_and_confident_contradiction(self):
         probs = evaluator.perfect_start_probs()
         gate = evaluator.start_gate(probs, "white_bottom")
