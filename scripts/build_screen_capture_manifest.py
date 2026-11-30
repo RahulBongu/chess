@@ -139,6 +139,10 @@ def validate_fen(fen: str) -> list[str]:
     if ep != "-":
         if len(ep) != 2 or ep[0] not in "abcdefgh" or ep[1] not in "36":
             errors.append(f"invalid en-passant target {ep!r}")
+        elif turn == "w" and ep[1] == "3":
+            errors.append(f"en-passant target {ep!r} is inconsistent with White to move")
+        elif turn == "b" and ep[1] == "6":
+            errors.append(f"en-passant target {ep!r} is inconsistent with Black to move")
     if not halfmove.isdigit() or not fullmove.isdigit() or int(fullmove) < 1:
         errors.append("invalid halfmove/fullmove counters")
     return errors

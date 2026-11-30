@@ -48,6 +48,16 @@ class ManifestBuilderTests(unittest.TestCase):
         # Compressed ranks must not crash the rights check (they are rejected
         # for other reasons, e.g. missing kings).
         manifest.validate_fen("8/8/8/8/8/8/8/8 w KQkq - 0 1")
+        self.assertTrue(
+            any("inconsistent" in error for error in manifest.validate_fen(
+                "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq e3 0 1"
+            ))
+        )
+        self.assertTrue(
+            any("inconsistent" in error for error in manifest.validate_fen(
+                "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq e6 0 1"
+            ))
+        )
 
     def test_manifest_flags_oversized_bursts(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_burst_"))
