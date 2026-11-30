@@ -604,7 +604,10 @@ class ReportTests(unittest.TestCase):
             output = (result.stdout + result.stderr).decode("utf-8", "replace")
             self.assertEqual(result.returncode, 2, output)
             self.assertIn("invalid evaluator JSON", output)
-            self.assertIn("'milestone'", output)
+            self.assertIn("milestone must be 5.4I.5 (missing)", output)
+            bad_milestone = {"milestone": "5.4I.4"}
+            errors = reporter.validate_report(bad_milestone)
+            self.assertTrue(any("milestone must be 5.4I.5" in error for error in errors))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 

@@ -28,7 +28,11 @@ class ReportError(Exception):
 
 def required_report_fields(report: dict) -> list[str]:
     """Fields the protocol requires before a result may be quoted."""
-    required = ("milestone", "generated_at", "manifest", "manifest_sha256", "source", "splits", "models", "results")
+    if report.get("milestone") is None:
+        return ["milestone must be 5.4I.5 (missing)"]
+    if report.get("milestone") != "5.4I.5":
+        return ["milestone must be 5.4I.5"]
+    required = ("generated_at", "manifest", "manifest_sha256", "source", "splits", "models", "results")
     return [field for field in required if report.get(field) is None]
 
 
