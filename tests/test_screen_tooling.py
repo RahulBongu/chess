@@ -725,6 +725,7 @@ class ReportTests(unittest.TestCase):
             payload = json.loads(decision.read_text(encoding="utf-8"))
             self.assertEqual(payload["milestone"], "5.4I.5")
             self.assertEqual(payload["verdict"]["keep_production"], "universal150_prod")
+            self.assertFalse(payload["holdout_used_once"])
             self.assertTrue((temp / "report.md").exists())
         finally:
             shutil.rmtree(temp, ignore_errors=True)

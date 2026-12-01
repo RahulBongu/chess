@@ -175,6 +175,7 @@ def decision_payload(report: dict) -> dict:
         "source": report.get("source"),
         "splits": report.get("splits", []),
         "models": report.get("models", {}),
+        "holdout_used_once": bool(report.get("holdout")),
         "verdict": verdict,
     }
 
