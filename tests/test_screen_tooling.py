@@ -534,6 +534,18 @@ class PreflightTests(unittest.TestCase):
             self.assertFalse(report["ok"])
             self.assertTrue(any(check["name"] == "dump-target" for check in report["blockers"]))
 
+            def adb_failure(args, timeout=60):
+                if "getprop" in args:
+                    raise preflight.PreflightError("adb connection lost")
+                return runner(args, timeout=timeout)
+
+            report = run(run_adb=adb_failure)
+            self.assertTrue(
+                any(check["name"] == "device-model" and check["status"] == "warn"
+                    for check in report["checks"]),
+                report["checks"],
+            )
+
             bad_model = temp / "wrong.onnx"
             bad_model.write_bytes(b"different-model")
             report = run(asset_model=bad_model)

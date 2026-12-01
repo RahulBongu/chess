@@ -161,6 +161,12 @@ def evaluate_preflight(
     def add(name: str, status: str, detail: str) -> None:
         checks.append({"name": name, "status": status, "detail": detail})
 
+    def safe_adb(args: list[str], timeout: int = 60) -> tuple[int, bytes, bytes]:
+        try:
+            return run_adb(args, timeout=timeout)
+        except PreflightError as error:
+            return 1, b"", str(error).encode("utf-8", "replace")
+
     if adb_available:
         add("adb", "ok", "adb is available on PATH")
     else:
@@ -195,26 +201,26 @@ def evaluate_preflight(
     installed_path = None
     installed_hash = None
     if device_ready:
-        code, stdout, stderr = run_adb(["-s", serial, "shell", "getprop", "ro.product.model"])
+        code, stdout, stderr = safe_adb(["-s", serial, "shell", "getprop", "ro.product.model"])
         if code == 0:
             add("device-model", "ok", stdout.decode("utf-8", "replace").strip() or "unknown model")
         else:
             add("device-model", "warn", "could not read ro.product.model")
-        code, stdout, stderr = run_adb(["-s", serial, "shell", "pm", "path", package])
+        code, stdout, stderr = safe_adb(["-s", serial, "shell", "pm", "path", package])
         if code == 0:
             installed_path = parse_package_path(stdout.decode("utf-8", "replace"))
         if not installed_path:
             add("installed-apk", "block", f"package {package} is not installed or has no base.apk")
         else:
             add("installed-apk", "ok", installed_path)
-            installed_hash = installed_apk_hash(serial, installed_path, run_adb)
+            installed_hash = installed_apk_hash(serial, installed_path, safe_adb)
             if not installed_hash:
                 add("installed-hash", "block", "could not hash the installed APK")
             else:
                 add("installed-hash", "ok", installed_hash)
 
         dump_parent = f"/sdcard/Android/data/{package}/files"
-        code, _stdout, _stderr = run_adb(["-s", serial, "shell", "test", "-w", dump_parent])
+        code, _stdout, _stderr = safe_adb(["-s", serial, "shell", "test", "-w", dump_parent])
         if code == 0:
             add("dump-target", "ok", f"{dump_parent} is writable for i5capture")
         else:
