@@ -591,11 +591,19 @@ class EvaluatorTests(unittest.TestCase):
             use_log = temp / "used.json"
             with self.assertRaises(evaluator.FatalError):
                 evaluator.check_holdout_guard(["holdout_screen"], hashes, None, use_log)
-            freeze.write_text(json.dumps({"models": {}}), encoding="utf-8")
+            freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
+                                          "models": {}}), encoding="utf-8")
             with self.assertRaises(evaluator.FatalError) as empty_error:
                 evaluator.check_holdout_guard(["holdout_screen"], hashes, freeze, use_log)
             self.assertIn("non-empty", str(empty_error.exception))
-            freeze.write_text(json.dumps({"models": hashes}), encoding="utf-8")
+            freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
+                                          "models": hashes}), encoding="utf-8")
+            freeze.write_text(json.dumps({"frozen_at": "yesterday", "models": hashes}), encoding="utf-8")
+            with self.assertRaises(evaluator.FatalError) as time_error:
+                evaluator.check_holdout_guard(["holdout_screen"], hashes, freeze, use_log)
+            self.assertIn("frozen_at", str(time_error.exception))
+            freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
+                                          "models": hashes}), encoding="utf-8")
             self.assertIsNotNone(evaluator.check_holdout_guard(["holdout_screen"], hashes, freeze, use_log))
             evaluator.record_holdout_use(use_log, {"models": hashes})
             with self.assertRaises(evaluator.FatalError):

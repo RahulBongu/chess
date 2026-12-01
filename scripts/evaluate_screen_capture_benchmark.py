@@ -704,6 +704,11 @@ def check_holdout_guard(
     frozen = freeze.get("models")
     if not isinstance(frozen, dict) or not frozen:
         raise FatalError("freeze manifest must contain a non-empty 'models' object")
+    frozen_at = freeze.get("frozen_at")
+    try:
+        datetime.fromisoformat(str(frozen_at))
+    except (TypeError, ValueError):
+        raise FatalError("freeze manifest needs an ISO-8601 'frozen_at' timestamp") from None
     for name, digest in hashes.items():
         pinned = frozen.get(name)
         if pinned is None:
@@ -1022,13 +1027,15 @@ def selftest() -> int:
             failures.append("holdout without a freeze manifest was not refused")
         except FatalError:
             pass
-        freeze.write_text(json.dumps({"models": {"universal150_prod": "0" * 64}}), encoding="utf-8")
+        freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
+                                      "models": {"universal150_prod": "0" * 64}}), encoding="utf-8")
         try:
             check_holdout_guard(["holdout_screen"], hashes, freeze, use_log)
             failures.append("holdout with a wrong pinned hash was not refused")
         except FatalError:
             pass
-        freeze.write_text(json.dumps({"models": hashes}), encoding="utf-8")
+        freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
+                                      "models": hashes}), encoding="utf-8")
         guard = check_holdout_guard(["holdout_screen"], hashes, freeze, use_log)
         check(guard is not None, "valid holdout guard returned nothing")
         check(not use_log.exists(), "guard must not write the use log before evaluation")
