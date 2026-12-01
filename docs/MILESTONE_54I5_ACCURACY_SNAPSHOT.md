@@ -106,3 +106,21 @@ Offline guards now cover the full claims chain:
 
 None of these guards substitutes for the on-device automatic-start and first-ply
 acceptance, which still require the vivo to be connected.
+
+## Input-hardening notes (2026-12-01)
+
+- A manifest line that is valid JSON but not an object is rejected; the
+  evaluator no longer crashes on a hand-edited JSONL record.
+- A split with no frames leaves the model entry `null` in the evaluator JSON;
+  the report renders it as `n/a` instead of failing, and the validator treats
+  it as "no data", not as a malformed result.
+- The accuracy guard reports a clear error for a non-object `results` field or
+  missing production model instead of raising an attribute error.
+- Preflight converts mid-run adb failures into warning/block checks. A lost
+  connection while reading `ro.product.model` is reported without aborting the
+  remaining checks; a failed `pm path` or hash still blocks.
+- FEN labels with an en-passant target inconsistent with the side to move are
+  rejected, as are castling rights without the matching king and rook.
+
+These are reporting/validation fixes only. They change no threshold, no model,
+and no accuracy number.
