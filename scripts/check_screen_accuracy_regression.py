@@ -77,6 +77,12 @@ def check_report(data: dict) -> list[str]:
         for name, entry in results.items():
             if name == MODEL or not isinstance(entry, dict):
                 continue
+            for board, values in EXPECTED.items():
+                candidate_exact = entry.get(board, {}).get("per_square_exact_n")
+                if isinstance(candidate_exact, int) and not 0 <= candidate_exact <= 64:
+                    failures.append(
+                        f"candidate {name} {board} per-square exact out of range: {candidate_exact}"
+                    )
             candidate = entry.get("brown_start_device", {}).get("per_square_exact_n")
             if isinstance(candidate, int) and candidate > brown:
                 failures.append(

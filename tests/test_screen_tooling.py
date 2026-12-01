@@ -793,6 +793,13 @@ class AccuracyGuardTests(unittest.TestCase):
             any("missing green_e4e5_device" in failure
                 for failure in accuracy_guard.check_report(missing_board))
         )
+        out_of_range = json.loads(json.dumps(baseline))
+        out_of_range["results"]["candidate"] = {
+            "brown_start_device": {"per_square_exact_n": 99}
+        }
+        self.assertTrue(
+            any("out of range" in failure for failure in accuracy_guard.check_report(out_of_range))
+        )
 
     def test_accuracy_guard_fails_cleanly_on_malformed_json(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_cli_"))
