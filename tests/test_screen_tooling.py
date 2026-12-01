@@ -473,6 +473,12 @@ class EvaluatorTests(unittest.TestCase):
             or any("position_id=e4 missing" in warning for warning in warnings)
         )
 
+    def test_coverage_report_with_no_frames_is_zeroed(self):
+        coverage, warnings = evaluator.coverage_report([], ["train_screen", "val_screen"])
+        self.assertEqual(coverage["train_screen"]["frames"], 0)
+        self.assertEqual(coverage["val_screen"]["conditions"]["theme"], {})
+        self.assertEqual(warnings, [])
+
     def test_cell_key_includes_session_position_and_condition(self):
         record = {
             "session_id": "s05", "position_id": "e4", "theme": "green",
