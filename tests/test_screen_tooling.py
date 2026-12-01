@@ -415,6 +415,18 @@ class EvaluatorTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_calibration_reports_nonempty_bins_only(self):
+        calibration = evaluator.expected_calibration_error(
+            [(0.05, True), (0.95, False), (0.95, True)]
+        )
+        self.assertLessEqual(len(calibration["bins"]), evaluator.CALIBRATION_BINS)
+        self.assertEqual(sum(bin["n"] for bin in calibration["bins"]), 3)
+        self.assertTrue(all(bin["n"] > 0 for bin in calibration["bins"]))
+        self.assertEqual(
+            evaluator.expected_calibration_error([]),
+            {"ece": None, "bins": []},
+        )
+
     def test_calibration_source_and_holdout_guards(self):
         self.assertEqual(evaluator.expected_calibration_error([(1.0, True)] * 50)["ece"], 0.0)
         self.assertAlmostEqual(evaluator.expected_calibration_error([(1.0, False)] * 50)["ece"], 1.0)
