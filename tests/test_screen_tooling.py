@@ -720,6 +720,19 @@ class PreflightTests(unittest.TestCase):
             self.assertFalse(report["ok"])
             self.assertTrue(any(check["name"] == "split-coverage" for check in report["blockers"]))
 
+            original_access = preflight.os.access
+            preflight.os.access = lambda path, mode: (
+                False if str(path) == str(root) else original_access(path, mode)
+            )
+            try:
+                report = run()
+                self.assertFalse(report["ok"])
+                self.assertTrue(
+                    any(check["name"] == "capture-root-writable" for check in report["blockers"])
+                )
+            finally:
+                preflight.os.access = original_access
+
             unwritable = lambda args, timeout=60: (
                 (1, b"", b"") if "test" in args and "-w" in args else runner(args)
             )

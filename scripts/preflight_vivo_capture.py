@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -292,6 +293,10 @@ def evaluate_preflight(
         add("capture-root", "block", f"missing {capture_root}; run with --init-capture-root")
     else:
         add("capture-root", "ok", str(capture_root))
+        if os.access(capture_root, os.W_OK):
+            add("capture-root-writable", "ok", "host capture root is writable")
+        else:
+            add("capture-root-writable", "block", f"host capture root is not writable: {capture_root}")
         try:
             usage = shutil.disk_usage(capture_root)
             free_gb = usage.free / (1024**3)
