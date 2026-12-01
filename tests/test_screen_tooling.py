@@ -681,6 +681,14 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertTrue(
             any("fully exact board" in failure for failure in accuracy_guard.check_report(impossible))
         )
+        self.assertEqual(
+            accuracy_guard.check_report({"results": []}),
+            ["'results' must be an object"],
+        )
+        self.assertEqual(
+            accuracy_guard.check_report({"results": {"universal150_prod": []}}),
+            [f"missing results for {accuracy_guard.MODEL}"],
+        )
 
     def test_accuracy_guard_fails_cleanly_on_malformed_json(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_cli_"))

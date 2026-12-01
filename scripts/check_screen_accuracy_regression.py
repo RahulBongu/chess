@@ -47,8 +47,10 @@ def check_report(data: dict) -> list[str]:
     """Returns a list of failures; empty means the measured baseline is intact."""
     failures: list[str] = []
     results = data.get("results", {})
+    if not isinstance(results, dict):
+        return ["'results' must be an object"]
     model = results.get(MODEL)
-    if not model:
+    if not isinstance(model, dict):
         return [f"missing results for {MODEL}"]
     if data.get("asset_equals_universal150") is not True:
         failures.append("asset_equals_universal150 is not true")
