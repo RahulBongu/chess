@@ -155,6 +155,33 @@ class ManifestBuilderTests(unittest.TestCase):
 
 
 class EvaluatorTests(unittest.TestCase):
+    def test_finalize_counts_boards_and_per_class_recall(self):
+        acc = evaluator.new_accumulator()
+        probs = evaluator.perfect_start_probs()
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        evaluator.add_frame(acc, evaluator.square_metrics(probs, truth),
+                            evaluator.start_gate(probs, "white_bottom"))
+        finished = evaluator.finalize(acc)
+        self.assertEqual(finished["board_exact"], "1/1")
+        self.assertEqual(finished["per_square_exact_n"], "64/64")
+        self.assertEqual(finished["per_class_recall"]["white_pawn"], "8/8")
+        self.assertEqual(finished["start_gate"]["pass"], "1/1")
+        empty = evaluator.finalize(evaluator.new_accumulator())
+        self.assertEqual(empty["board_exact"], "0/0")
+        self.assertIsNone(empty["per_square_exact_rate"])
+
+    def test_square_metrics_handles_empty_board(self):
+        empty_truth = ["empty"] * 64
+        probs = evaluator.perfect_start_probs()
+        probs[:, :] = 0.01 / 12.0
+        probs[:, evaluator.CLASS_TO_INDEX["empty"]] = 0.99
+        metrics = evaluator.square_metrics(probs, empty_truth)
+        self.assertEqual(metrics["correct"], 64)
+        self.assertEqual(metrics["empty_n"], 64)
+        self.assertEqual(metrics["occupied_n"], 0)
+        self.assertEqual(metrics["colour_n"], 0)
+        self.assertEqual(metrics["colour_correct"], 0)
+
     def test_truth_orientation_and_metrics(self):
         white_grid = evaluator.parse_fen_to_classes(START_FEN)
         self.assertEqual(white_grid[0], "black_rook")
