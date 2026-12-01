@@ -284,6 +284,9 @@ class EvaluatorTests(unittest.TestCase):
         metrics = evaluator.square_metrics(probs, white_grid)
         self.assertEqual(metrics["correct"], 64)
         self.assertTrue(metrics["board_exact"])
+        self.assertEqual(len(metrics["calibration"]), 64)
+        self.assertTrue(all(confidence > 0.98 and correct for confidence, correct
+                            in metrics["calibration"]))
         self.assertEqual(metrics["colour_correct"], 32)
         one_wrong = probs.copy()
         one_wrong[60] = 0.01 / 12.0
