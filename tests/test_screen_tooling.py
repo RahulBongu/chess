@@ -911,6 +911,11 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertTrue(
             any("fully exact board" in failure for failure in accuracy_guard.check_report(impossible))
         )
+        bad_rate = json.loads(json.dumps(baseline))
+        bad_rate["results"]["universal150_prod"]["brown_start_device"]["occupancy_rate"] = 1.5
+        self.assertTrue(
+            any("outside [0,1]" in failure for failure in accuracy_guard.check_report(bad_rate))
+        )
         self.assertEqual(
             accuracy_guard.check_report({"results": []}),
             ["'results' must be an object"],
