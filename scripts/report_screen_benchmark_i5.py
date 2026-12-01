@@ -124,6 +124,7 @@ def promotion_verdict(report: dict) -> dict:
     prod_wrong = prod_gate.get("mean_wrong_colour")
     prod_wrong = float(prod_wrong) if prod_wrong is not None else None
     winners = []
+    missing_safety: list[str] = []
     for name, entry in models.items():
         if name == PRODUCTION or not entry.get("frame_weighted"):
             continue
@@ -138,13 +139,24 @@ def promotion_verdict(report: dict) -> dict:
         )
         wrong = (metrics.get("start_gate") or {}).get("mean_wrong_colour")
         wrong = float(wrong) if wrong is not None else None
-        if wins and wrong is not None and prod_wrong is not None and wrong <= prod_wrong:
-            winners.append(name)
+        if wins:
+            if wrong is None or prod_wrong is None:
+                missing_safety.append(name)
+            elif wrong <= prod_wrong:
+                winners.append(name)
     if winners:
         return {
             "keep_production": None,
             "promote": sorted(winners)[0],
             "reason": "Holdout wins on all three metrics without more wrong-colour home squares.",
+        }
+    if missing_safety:
+        return {
+            "keep_production": PRODUCTION,
+            "reason": (
+                f"Candidate(s) {sorted(missing_safety)} lack wrong-colour diagnostics; "
+                "production stays until the safety check can be made."
+            ),
         }
     return {
         "keep_production": PRODUCTION,

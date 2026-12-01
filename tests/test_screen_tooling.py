@@ -650,6 +650,13 @@ class ReportTests(unittest.TestCase):
         tied["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.8, 0.6, 0.9)
         self.assertEqual(reporter.promotion_verdict(tied)["keep_production"], "universal150_prod")
 
+        no_safety = json.loads(json.dumps(holdout))
+        no_safety["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.9, 0.7, 0.95)
+        no_safety["results"]["holdout_screen"]["models"]["candidate"]["frame_weighted"]["start_gate"] = {}
+        verdict = reporter.promotion_verdict(no_safety)
+        self.assertEqual(verdict["keep_production"], "universal150_prod")
+        self.assertIn("lack wrong-colour diagnostics", verdict["reason"])
+
 
     def test_decision_json_cli_writes_machine_readable_verdict(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_decision_"))
