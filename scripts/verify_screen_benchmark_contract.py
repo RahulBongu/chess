@@ -252,6 +252,7 @@ def check_tooling_contract() -> None:
         ('SOURCE_VALUES = ("native-dump", "screencap")', "evaluator source values pinned"),
         ('"holdout_screen" not in splits', "evaluator holdout guard present"),
         ('def burst_gate(', "evaluator exposes burst-averaged start gate"),
+        ('"counts_use_prior"', "evaluator reports prior usage in start gate"),
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
         ('"--list-models"', "evaluator model listing present"),
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
