@@ -15,6 +15,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -281,6 +283,31 @@ class EvaluatorTests(unittest.TestCase):
         gate = evaluator.start_gate(sparse, "white_bottom")
         self.assertFalse(gate["ok"])
         self.assertLess(gate["total_occupied"], 32)
+
+    def test_square_uncertainty_thresholds(self):
+        probs = evaluator.perfect_start_probs()
+        centre = probs.copy()
+        centre[28] = 0.01 / 12.0
+        centre[28][evaluator.CLASS_TO_INDEX["empty"]] = 0.40
+        self.assertTrue(evaluator.square_uncertainty(centre[28], "e4"))
+        centre[28][evaluator.CLASS_TO_INDEX["empty"]] = 0.90
+        self.assertFalse(evaluator.square_uncertainty(centre[28], "e4"))
+
+        home = probs.copy()
+        home[56] = 0.01 / 12.0
+        home[56][evaluator.CLASS_TO_INDEX["white_rook"]] = 0.65
+        home[56][evaluator.CLASS_TO_INDEX["empty"]] = 0.35
+        self.assertTrue(evaluator.square_uncertainty(home[56], "a1"))
+        home[56][evaluator.CLASS_TO_INDEX["white_rook"]] = 0.85
+        home[56][evaluator.CLASS_TO_INDEX["empty"]] = 0.15
+        self.assertFalse(evaluator.square_uncertainty(home[56], "a1"))
+
+    def test_top_two_returns_probability_and_margin(self):
+        probs = np.array([0.6, 0.3, 0.1], dtype=np.float32)
+        top, probability, margin = evaluator.top_two(probs)
+        self.assertEqual(top, 0)
+        self.assertAlmostEqual(probability, 0.6, places=5)
+        self.assertAlmostEqual(margin, 0.3, places=5)
 
     def test_start_gate_prior_and_confident_contradiction(self):
         probs = evaluator.perfect_start_probs()
