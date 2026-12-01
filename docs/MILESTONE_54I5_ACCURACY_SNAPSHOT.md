@@ -124,3 +124,19 @@ acceptance, which still require the vivo to be connected.
 
 These are reporting/validation fixes only. They change no threshold, no model,
 and no accuracy number.
+
+## Safety invariants added 2026-12-01
+
+- The holdout freeze manifest must contain at least one pinned model; an empty
+  freeze cannot unlock the one-shot holdout.
+- A candidate with better holdout metrics but no wrong-colour diagnostics does
+  not trigger a promotion — absence of the safety number is not evidence of
+  safety.
+- Capture timestamps must move forward within a session; a backwards jump is
+  reported as a warning so a mixed-up burst cannot be silently averaged.
+- Candidate per-square counts are range-checked (0..64). An impossible count
+  blocks the report rather than inflating a comparison.
+- Calibration bins report only non-empty buckets, so a bin count cannot be
+  mistaken for a confidence distribution.
+
+None of these invariants changes the audited numbers in this document.
