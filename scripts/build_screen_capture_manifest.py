@@ -247,6 +247,7 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
     per_session_counts: dict[str, int] = {}
     per_position_counts: dict[tuple[str, str], int] = {}
     session_last_capture: dict[str, datetime] = {}
+    position_fens: dict[tuple[str, str], str] = {}
 
     session_dirs = sorted(p for p in capture_root.iterdir() if p.is_dir())
     for session_dir in session_dirs:
@@ -283,6 +284,14 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             fen = str(sidecar.get("fen", "")).strip()
             fen_errors = validate_fen(fen)
             issue.errors.extend(f"FEN: {error}" for error in fen_errors)
+            fen_key = (session_id, str(sidecar.get("position_id", "")))
+            if not fen_errors and not issue.errors:
+                expected_fen = position_fens.setdefault(fen_key, fen)
+                if expected_fen != fen:
+                    issue.errors.append(
+                        f"position_id {fen_key[1]!r} has a different FEN than earlier frames "
+                        f"in {session_id}; label it with a new position_id"
+                    )
 
             corners, corner_errors = validate_corners(sidecar.get("corners_norm"))
             issue.errors.extend(corner_errors)
