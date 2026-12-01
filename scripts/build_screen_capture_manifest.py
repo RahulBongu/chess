@@ -246,6 +246,7 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
     seen_hashes: dict[str, str] = {}
     per_session_counts: dict[str, int] = {}
     per_position_counts: dict[tuple[str, str], int] = {}
+    session_last_capture: dict[str, datetime] = {}
 
     session_dirs = sorted(p for p in capture_root.iterdir() if p.is_dir())
     for session_dir in session_dirs:
@@ -346,6 +347,19 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 continue
 
             position_id = str(sidecar["position_id"])
+            captured_at = sidecar.get("captured_at")
+            if captured_at:
+                try:
+                    stamp = datetime.fromisoformat(str(captured_at))
+                except ValueError:
+                    stamp = None
+                if stamp is not None:
+                    previous = session_last_capture.get(session_id)
+                    if previous is not None and stamp < previous:
+                        warnings.append(
+                            f"{frame_path}: captured_at precedes the previous frame in {session_id}"
+                        )
+                    session_last_capture[session_id] = stamp
             per_session_counts[session_id] = per_session_counts.get(session_id, 0) + 1
             key = (session_id, position_id)
             per_position_counts[key] = per_position_counts.get(key, 0) + 1
