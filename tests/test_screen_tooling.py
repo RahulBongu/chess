@@ -894,6 +894,20 @@ class ReportTests(unittest.TestCase):
             self.assertFalse(payload["holdout_used_once"])
             self.assertEqual(payload["thresholds"], {})
             self.assertTrue((temp / "report.md").exists())
+
+            with_thresholds = json.loads(source.read_text(encoding="utf-8"))
+            with_thresholds["thresholds"] = {"uncertain_conf": 0.55, "start_max_uncertain": 3}
+            source.write_text(json.dumps(with_thresholds), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/report_screen_benchmark_i5.py"),
+                 "--json", str(source), "--decision-json", str(decision)],
+                capture_output=True, timeout=60, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+            self.assertEqual(
+                json.loads(decision.read_text(encoding="utf-8"))["thresholds"],
+                with_thresholds["thresholds"],
+            )
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
