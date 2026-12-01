@@ -153,6 +153,33 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_manifest_flags_unknown_theme(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_theme_"))
+        try:
+            (temp / "sessions.json").write_text(
+                json.dumps({"s01": "train_screen"}), encoding="utf-8"
+            )
+            session = temp / "s01"
+            session.mkdir()
+            frame = session / "f000.png"
+            manifest.write_png(frame, 8, 8, shade=16)
+            sidecar = {
+                "frame": frame.name, "frame_size": [8, 8],
+                "session_id": "s01", "split": "train_screen",
+                "position_id": "start", "fen": START_FEN,
+                "corners_norm": [0.1, 0.1, 0.9, 0.1, 0.9, 0.9, 0.1, 0.9],
+                "orientation": "white_bottom", "theme": "purple",
+                "brightness_pct": 70, "distance": "nominal", "angle_deg": 0,
+                "source": "native-dump", "device": "synthetic",
+                "apk_sha256": "0" * 64,
+                "captured_at": "2026-12-02T10:00:00+05:30",
+            }
+            frame.with_suffix(".json").write_text(json.dumps(sidecar), encoding="utf-8")
+            _issue_count, summary = manifest.build(temp, temp / "out")
+            self.assertTrue(any("theme 'purple'" in warning for warning in summary["warnings"]))
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_captured_at_warning_checks_iso_timestamp(self):
         self.assertIsNone(
             manifest.captured_at_warning("2026-11-29T18:12:00+05:30")

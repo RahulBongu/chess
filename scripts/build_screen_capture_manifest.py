@@ -43,6 +43,7 @@ from pathlib import Path
 
 SPLITS = {"train_screen", "val_screen", "holdout_screen"}
 SOURCE_VALUES = {"native-dump", "screencap"}
+THEMES = {"green", "brown"}
 MIN_BURST_FRAMES = 10
 # Frame corners must stay inside the sensor. A little float tolerance only.
 CORNER_EPSILON = 1e-6
@@ -341,6 +342,12 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 isinstance(angle, bool) or not isinstance(angle, (int, float))
             ):
                 issue.errors.append(f"angle_deg must be numeric, got {angle!r}")
+            theme = sidecar.get("theme")
+            if theme not in THEMES:
+                warnings.append(
+                    f"{frame_path}: theme {theme!r} is not one of {sorted(THEMES)}; "
+                    "condition coverage cannot be compared with the audited boards"
+                )
             timestamp_warning = captured_at_warning(sidecar.get("captured_at"))
             if timestamp_warning:
                 warnings.append(f"{frame_path}: {timestamp_warning}")
