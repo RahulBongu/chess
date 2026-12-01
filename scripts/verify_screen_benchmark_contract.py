@@ -257,6 +257,7 @@ def check_tooling_contract() -> None:
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
         ("record must be a JSON object", "evaluator rejects non-object records"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
+        ("frozen_at", "evaluator requires a freeze timestamp"),
     ):
         check(snippet in evaluator_text, label)
 
@@ -276,6 +277,7 @@ def check_tooling_contract() -> None:
     check("inconsistent with White to move" in builder_text, "manifest builder validates en-passant side")
     check("precedes the previous frame" in builder_text, "manifest builder checks capture time order")
     check("different FEN" in builder_text, "manifest builder checks FEN consistency per position")
+    check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -288,6 +290,7 @@ def check_tooling_contract() -> None:
         ('"dump-target"', "preflight checks capture dump target writability"),
         ('"--fail-on-warning"', "preflight strict CI mode present"),
         ("def safe_adb(", "preflight survives mid-run adb failures"),
+        ("capture-root-writable", "preflight checks host capture root writability"),
     ):
         check(snippet in preflight_text, label)
 
@@ -306,6 +309,7 @@ def check_tooling_contract() -> None:
     check("entry is None" in reporter_text, "reporter tolerates empty model entries")
     check("lack wrong-colour diagnostics" in reporter_text, "reporter blocks promotion without safety data")
     check("holdout_used_once" in reporter_text, "reporter records holdout one-shot status")
+    check('"thresholds": report.get' in reporter_text, "reporter records pinned thresholds")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
@@ -314,6 +318,7 @@ def check_tooling_contract() -> None:
     check("fully exact board" in guard_text, "accuracy guard rejects false board-exact claims")
     check("'results' must be an object" in guard_text, "accuracy guard validates result shape")
     check("out of range" in guard_text, "accuracy guard validates candidate metric ranges")
+    check("outside [0,1]" in guard_text, "accuracy guard validates rate ranges")
 
     for name, path in tools.items():
         if not path.exists():
