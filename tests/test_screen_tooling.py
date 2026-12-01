@@ -781,6 +781,12 @@ class AccuracyGuardTests(unittest.TestCase):
             accuracy_guard.check_report({"results": {"universal150_prod": []}}),
             [f"missing results for {accuracy_guard.MODEL}"],
         )
+        missing_board = json.loads(json.dumps(baseline))
+        del missing_board["results"]["universal150_prod"]["green_e4e5_device"]
+        self.assertTrue(
+            any("missing green_e4e5_device" in failure
+                for failure in accuracy_guard.check_report(missing_board))
+        )
 
     def test_accuracy_guard_fails_cleanly_on_malformed_json(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_accuracy_cli_"))
