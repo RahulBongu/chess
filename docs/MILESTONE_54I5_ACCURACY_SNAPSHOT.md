@@ -140,3 +140,19 @@ and no accuracy number.
   mistaken for a confidence distribution.
 
 None of these invariants changes the audited numbers in this document.
+
+## Additional invariants (2026-12-02)
+
+- The one-shot holdout freeze manifest must carry an ISO-8601 `frozen_at`
+  timestamp; a file of hashes alone cannot unlock holdout.
+- The machine-readable promotion verdict carries both the one-shot holdout flag
+  and the pinned thresholds, so a quoted decision can be checked without
+  re-reading the evaluator JSON.
+- Board themes outside `green`/`brown` are flagged: a condition value the
+  audited boards never had cannot be compared with their metrics.
+- The host capture root must be writable before a session starts; preflight
+  blocks otherwise instead of failing after the phone is set up.
+- Audited rate fields are checked to be in `[0, 1]` and candidate per-square
+  counts in `[0, 64]`; an impossible number blocks the report.
+
+The audited numbers and the production model are unchanged by these guards.
