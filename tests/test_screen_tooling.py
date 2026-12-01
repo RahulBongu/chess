@@ -336,6 +336,25 @@ class EvaluatorTests(unittest.TestCase):
         self.assertAlmostEqual(probability, 0.6, places=5)
         self.assertAlmostEqual(margin, 0.3, places=5)
 
+    def test_start_gate_reports_whether_counts_used_the_prior(self):
+        probs = evaluator.perfect_start_probs()
+        one = probs.copy()
+        one[56] = 0.01 / 12.0
+        one[56][evaluator.CLASS_TO_INDEX["black_pawn"]] = 0.60
+        one[56][evaluator.CLASS_TO_INDEX["empty"]] = 0.40
+        gate = evaluator.start_gate(one, "white_bottom")
+        self.assertTrue(gate["counts_use_prior"])
+        self.assertEqual(gate["white_home"], 16)
+
+        four = probs.copy()
+        for index in (56, 57, 58, 59):
+            four[index] = 0.01 / 12.0
+            four[index][evaluator.CLASS_TO_INDEX["black_pawn"]] = 0.60
+            four[index][evaluator.CLASS_TO_INDEX["empty"]] = 0.40
+        gate = evaluator.start_gate(four, "white_bottom")
+        self.assertFalse(gate["counts_use_prior"])
+        self.assertEqual(gate["white_home"], 12)
+
     def test_start_gate_prior_and_confident_contradiction(self):
         probs = evaluator.perfect_start_probs()
         gate = evaluator.start_gate(probs, "white_bottom")
