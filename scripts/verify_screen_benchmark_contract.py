@@ -256,6 +256,7 @@ def check_tooling_contract() -> None:
         ('"--list-models"', "evaluator model listing present"),
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
         ("record must be a JSON object", "evaluator rejects non-object records"),
+        ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
     ):
         check(snippet in evaluator_text, label)
 
@@ -273,6 +274,7 @@ def check_tooling_contract() -> None:
     check("captured_at_warning" in builder_text, "manifest builder validates capture timestamps")
     check("exceeds the {MIN_BURST_FRAMES}-frame burst" in builder_text, "manifest builder flags oversized bursts")
     check("inconsistent with White to move" in builder_text, "manifest builder validates en-passant side")
+    check("precedes the previous frame" in builder_text, "manifest builder checks capture time order")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -301,6 +303,7 @@ def check_tooling_contract() -> None:
     check("def required_report_fields(" in reporter_text, "reporter requires provenance fields")
     check("milestone must be 5.4I.5" in reporter_text, "reporter pins the milestone tag")
     check("entry is None" in reporter_text, "reporter tolerates empty model entries")
+    check("lack wrong-colour diagnostics" in reporter_text, "reporter blocks promotion without safety data")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
@@ -308,6 +311,7 @@ def check_tooling_contract() -> None:
     check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
     check("fully exact board" in guard_text, "accuracy guard rejects false board-exact claims")
     check("'results' must be an object" in guard_text, "accuracy guard validates result shape")
+    check("out of range" in guard_text, "accuracy guard validates candidate metric ranges")
 
     for name, path in tools.items():
         if not path.exists():
