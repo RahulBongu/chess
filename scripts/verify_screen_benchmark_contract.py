@@ -275,6 +275,7 @@ def check_tooling_contract() -> None:
     check("exceeds the {MIN_BURST_FRAMES}-frame burst" in builder_text, "manifest builder flags oversized bursts")
     check("inconsistent with White to move" in builder_text, "manifest builder validates en-passant side")
     check("precedes the previous frame" in builder_text, "manifest builder checks capture time order")
+    check("different FEN" in builder_text, "manifest builder checks FEN consistency per position")
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
@@ -304,6 +305,7 @@ def check_tooling_contract() -> None:
     check("milestone must be 5.4I.5" in reporter_text, "reporter pins the milestone tag")
     check("entry is None" in reporter_text, "reporter tolerates empty model entries")
     check("lack wrong-colour diagnostics" in reporter_text, "reporter blocks promotion without safety data")
+    check("holdout_used_once" in reporter_text, "reporter records holdout one-shot status")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
