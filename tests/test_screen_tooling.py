@@ -725,6 +725,12 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(verdict["keep_production"], "universal150_prod")
         self.assertIn("lack wrong-colour diagnostics", verdict["reason"])
 
+        production_only = json.loads(json.dumps(holdout))
+        del production_only["results"]["holdout_screen"]["models"]["candidate"]
+        verdict = reporter.promotion_verdict(production_only)
+        self.assertEqual(verdict["keep_production"], "universal150_prod")
+        self.assertNotIn("promote", verdict)
+
 
     def test_decision_json_cli_writes_machine_readable_verdict(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_decision_"))
