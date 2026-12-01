@@ -702,8 +702,8 @@ def check_holdout_guard(
     except json.JSONDecodeError as error:
         raise FatalError(f"invalid freeze manifest: {error}") from error
     frozen = freeze.get("models")
-    if not isinstance(frozen, dict):
-        raise FatalError("freeze manifest must contain a 'models' object of name -> sha256")
+    if not isinstance(frozen, dict) or not frozen:
+        raise FatalError("freeze manifest must contain a non-empty 'models' object")
     for name, digest in hashes.items():
         pinned = frozen.get(name)
         if pinned is None:
