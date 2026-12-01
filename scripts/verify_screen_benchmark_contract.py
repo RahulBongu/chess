@@ -255,6 +255,7 @@ def check_tooling_contract() -> None:
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
         ('"--list-models"', "evaluator model listing present"),
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
+        ('"record must be a JSON object"', "evaluator rejects non-object records"),
     ):
         check(snippet in evaluator_text, label)
 
@@ -283,6 +284,7 @@ def check_tooling_contract() -> None:
         ),
         ('"dump-target"', "preflight checks capture dump target writability"),
         ('"--fail-on-warning"', "preflight strict CI mode present"),
+        ("def safe_adb(", "preflight survives mid-run adb failures"),
     ):
         check(snippet in preflight_text, label)
 
@@ -298,12 +300,14 @@ def check_tooling_contract() -> None:
     check("def validate_report(" in reporter_text, "reporter validates evaluator JSON")
     check("def required_report_fields(" in reporter_text, "reporter requires provenance fields")
     check("milestone must be 5.4I.5" in reporter_text, "reporter pins the milestone tag")
+    check("entry is None" in reporter_text, "reporter tolerates empty model entries")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
     check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
     check("fully exact board" in guard_text, "accuracy guard rejects false board-exact claims")
+    check("'results' must be an object" in guard_text, "accuracy guard validates result shape")
 
     for name, path in tools.items():
         if not path.exists():
