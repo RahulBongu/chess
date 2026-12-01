@@ -373,7 +373,7 @@ class EvaluatorTests(unittest.TestCase):
         records = [
             {"split": "train_screen", "theme": "brown", "position_id": "start",
              "brightness_pct": 70, "distance": "nominal", "angle_deg": 0, "source": "native-dump"},
-            {"split": "val_screen", "theme": "green", "position_id": "start",
+            {"split": "val_screen", "theme": "green", "position_id": "e4",
              "brightness_pct": 70, "distance": "nominal", "angle_deg": 0, "source": "native-dump"},
         ]
         coverage, warnings = evaluator.coverage_report(
@@ -382,6 +382,10 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(coverage["train_screen"]["frames"], 1)
         self.assertTrue(any("theme=brown missing" in warning for warning in warnings))
         self.assertTrue(any("theme=green missing" in warning for warning in warnings))
+        self.assertTrue(
+            any("position_id=start missing" in warning for warning in warnings)
+            or any("position_id=e4 missing" in warning for warning in warnings)
+        )
 
     def test_cell_key_includes_session_position_and_condition(self):
         record = {
