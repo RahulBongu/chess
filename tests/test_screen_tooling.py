@@ -826,6 +826,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(verdict["keep_production"], "universal150_prod")
         self.assertNotIn("promote", verdict)
 
+        missing_metric = json.loads(json.dumps(holdout))
+        del missing_metric["results"]["holdout_screen"]["models"]["candidate"]["frame_weighted"]["occupied_exact_rate"]
+        verdict = reporter.promotion_verdict(missing_metric)
+        self.assertEqual(verdict["keep_production"], "universal150_prod")
+
 
     def test_decision_json_cli_writes_machine_readable_verdict(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_decision_"))
