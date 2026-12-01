@@ -573,6 +573,10 @@ class ReportTests(unittest.TestCase):
             "models": {"universal150_prod": {}},
             "results": {"val_screen": {"models": {"universal150_prod": metrics(0.8, 0.6, 0.9)}}},
         }
+        empty_model = json.loads(json.dumps(report))
+        empty_model["results"]["val_screen"]["models"]["universal150_prod"] = None
+        self.assertIn("n/a", reporter.render(empty_model))
+
         text = reporter.render(report)
         self.assertIn("val_screen", text)
         self.assertIn("Production stays", text)

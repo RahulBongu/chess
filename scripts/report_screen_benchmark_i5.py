@@ -55,6 +55,9 @@ def validate_report(report: object) -> list[str]:
             errors.append(f"split {split!r} has no 'models' object")
             continue
         for model, entry in models.items():
+            if entry is None:
+                # run_models leaves None when a split has no frames.
+                continue
             if not isinstance(entry, dict):
                 errors.append(f"{split}/{model} must be an object")
                 continue
@@ -72,7 +75,8 @@ def count(value) -> str:
     return "n/a" if value is None else str(value)
 
 
-def metric_row(model: str, data: dict) -> str:
+def metric_row(model: str, data: dict | None) -> str:
+    data = data or {}
     frame = data.get("frame_weighted") or {}
     gate = frame.get("start_gate") or {}
     burst = (data.get("burst") or {}).get("summary") or {}
