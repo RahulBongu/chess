@@ -245,6 +245,22 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(evaluator.FatalError):
             evaluator.burst_probabilities([])
 
+    def test_load_manifest_rejects_non_object_json_lines(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_manifest_shape_"))
+        try:
+            root = temp / "capture"
+            root.mkdir()
+            (root / "sessions.json").write_text(
+                json.dumps({"s01": "train_screen"}), encoding="utf-8"
+            )
+            manifest_path = temp / "manifest.jsonl"
+            manifest_path.write_text("[1, 2, 3]\n", encoding="utf-8")
+            with self.assertRaises(evaluator.FatalError) as error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("must be a JSON object", str(error.exception))
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_load_manifest_rejects_tampered_frames_and_splits(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_loadmanifest_"))
         try:

@@ -560,6 +560,9 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         except json.JSONDecodeError as error:
             errors.append(f"line {line_number}: invalid JSON: {error}")
             continue
+        if not isinstance(record, dict):
+            errors.append(f"line {line_number}: record must be a JSON object")
+            continue
         required = (
             "session_id",
             "split",
