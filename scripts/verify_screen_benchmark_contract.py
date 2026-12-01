@@ -255,7 +255,7 @@ def check_tooling_contract() -> None:
         ('"--strict-coverage"', "evaluator strict coverage guard present"),
         ('"--list-models"', "evaluator model listing present"),
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
-        ('"record must be a JSON object"', "evaluator rejects non-object records"),
+        ("record must be a JSON object", "evaluator rejects non-object records"),
     ):
         check(snippet in evaluator_text, label)
 
