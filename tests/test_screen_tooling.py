@@ -508,6 +508,26 @@ class EvaluatorTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_finalize_frame_and_cell_weighted_averages(self):
+        probs = evaluator.perfect_start_probs()
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        frame = evaluator.finalize_frame(evaluator.square_metrics(probs, truth))
+        self.assertEqual(frame["per_square_exact_n"], "64/64")
+        self.assertEqual(frame["start_gate"]["frames"], 0)
+
+        perfect_acc = evaluator.new_accumulator()
+        evaluator.add_frame(perfect_acc, evaluator.square_metrics(probs, truth), None)
+        one_wrong = probs.copy()
+        one_wrong[60] = 0.01 / 12.0
+        one_wrong[60][evaluator.CLASS_TO_INDEX["white_pawn"]] = 0.99
+        partial_acc = evaluator.new_accumulator()
+        evaluator.add_frame(partial_acc, evaluator.square_metrics(one_wrong, truth), None)
+        averaged = evaluator.cell_weighted(
+            [evaluator.finalize(perfect_acc), evaluator.finalize(partial_acc)]
+        )
+        self.assertEqual(averaged["cells"], 2)
+        self.assertAlmostEqual(averaged["per_square_exact_rate"], 0.9922, places=4)
+
     def test_calibration_reports_nonempty_bins_only(self):
         calibration = evaluator.expected_calibration_error(
             [(0.05, True), (0.95, False), (0.95, True)]
