@@ -832,6 +832,16 @@ class ReportTests(unittest.TestCase):
             bad_milestone = {"milestone": "5.4I.4"}
             errors = reporter.validate_report(bad_milestone)
             self.assertTrue(any("milestone must be 5.4I.5" in error for error in errors))
+            nested = {
+                "milestone": "5.4I.5", "generated_at": "now", "manifest": "m",
+                "manifest_sha256": "a" * 64, "source": "native-dump",
+                "splits": ["val_screen"], "models": {},
+                "results": {"val_screen": {"models": {"universal150_prod": {
+                    "frame_weighted": "not-an-object"
+                }}}},
+            }
+            errors = reporter.validate_report(nested)
+            self.assertTrue(any("frame_weighted must be an object" in error for error in errors))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
