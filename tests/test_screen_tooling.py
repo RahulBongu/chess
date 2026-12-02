@@ -661,6 +661,19 @@ class PreflightTests(unittest.TestCase):
             "/data/app/base.apk",
         )
 
+    def test_installed_hash_accepts_uppercase_sha256_output(self):
+        digest = "A" * 64
+
+        def runner(args, timeout=60):
+            if "sha256sum" in args:
+                return 0, (digest + "  /data/app/base.apk\n").encode(), b""
+            if "exec-out" in args:
+                return 1, b"", b""
+            return 1, b"", b"unexpected"
+
+        self.assertEqual(preflight.installed_apk_hash("serial", "/data/app/base.apk", runner),
+                         digest.lower())
+
     def test_parse_package_path_falls_back_to_first_split(self):
         self.assertEqual(
             preflight.parse_package_path(
