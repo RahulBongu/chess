@@ -661,6 +661,16 @@ class PreflightTests(unittest.TestCase):
             "/data/app/base.apk",
         )
 
+    def test_parse_package_path_falls_back_to_first_split(self):
+        self.assertEqual(
+            preflight.parse_package_path(
+                "package:/data/app/split_config.arm64_v8a.apk\n"
+                "package:/data/app/split_configdensity.apk\n"
+            ),
+            "/data/app/split_config.arm64_v8a.apk",
+        )
+        self.assertIsNone(preflight.parse_package_path("no package here\n"))
+
     def test_fail_on_warning_cli_flag_is_exposed(self):
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts/preflight_vivo_capture.py"), "--help"],
