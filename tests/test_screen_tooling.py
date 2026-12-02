@@ -43,6 +43,12 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertTrue(any("back rank" in error for error in manifest.validate_fen(pawns_back)))
         bad_castling = START_FEN.replace("KQkq", "KKQQ")
         self.assertTrue(any("castling" in error for error in manifest.validate_fen(bad_castling)))
+        too_many = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR/P7 w KQkq - 0 1"
+        self.assertTrue(any("8 ranks" in error for error in manifest.validate_fen(too_many)))
+        seventeen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1".replace(
+            "8/8/8/8", "8/8/8/P7"
+        )
+        self.assertTrue(any("too many pieces" in error for error in manifest.validate_fen(seventeen)))
         impossible_right = START_FEN.replace("/RNBQKBNR", "/1NBQKBNR")
         self.assertTrue(
             any("home square" in error for error in manifest.validate_fen(impossible_right))
