@@ -156,3 +156,19 @@ None of these invariants changes the audited numbers in this document.
   counts in `[0, 64]`; an impossible number blocks the report.
 
 The audited numbers and the production model are unchanged by these guards.
+
+## Final guard additions (2026-12-02)
+
+- A candidate claiming `board_exact: true` on any audited screen board is
+  rejected; only production metrics are pinned, but no candidate may silently
+  claim a perfect board either.
+- Report top-level `splits` and `models` fields are type-checked, so a string
+  cannot masquerade as a split list.
+- The manifest source-warning path normalizes missing sources to strings
+  instead of throwing a `TypeError`; a missing `source` is reported as unknown.
+- Installed APK hashes from `sha256sum` are lower-cased before comparison,
+  tolerating uppercase tool output without weakening the pin.
+- Split-APK installs fall back to the first `package:` path when no `base.apk`
+  is present, recorded in preflight diagnostics rather than failing silently.
+
+These are validation fixes. No accuracy figure, model, or threshold changed.
