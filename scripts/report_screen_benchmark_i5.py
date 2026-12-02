@@ -43,6 +43,10 @@ def validate_report(report: object) -> list[str]:
         return ["report must be a JSON object"]
     for field in required_report_fields(report):
         errors.append(f"missing top-level field {field!r}")
+    for field in ("splits", "models"):
+        value = report.get(field)
+        if value is not None and not isinstance(value, (list, dict)):
+            errors.append(f"top-level field {field!r} has the wrong type")
     results = report.get("results")
     if not isinstance(results, dict):
         return errors + ["'results' must be an object"]

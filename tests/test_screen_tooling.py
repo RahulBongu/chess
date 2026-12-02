@@ -961,6 +961,10 @@ class ReportTests(unittest.TestCase):
             }
             errors = reporter.validate_report(nested)
             self.assertTrue(any("frame_weighted must be an object" in error for error in errors))
+            wrong_type = dict(nested, splits="val_screen", models="universal150_prod")
+            errors = reporter.validate_report(wrong_type)
+            self.assertTrue(any("'splits' has the wrong type" in error for error in errors))
+            self.assertTrue(any("'models' has the wrong type" in error for error in errors))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
