@@ -934,6 +934,19 @@ class ReportTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_decision_payload_marks_used_holdout(self):
+        report = {
+            "milestone": "5.4I.5", "generated_at": "now", "manifest": "m",
+            "manifest_sha256": "a" * 64, "source": "native-dump",
+            "splits": ["holdout_screen"], "models": {}, "results": {},
+            "holdout": {"freeze_manifest": "f.json"},
+            "thresholds": {"start_max_uncertain": 3},
+        }
+        payload = reporter.decision_payload(report)
+        self.assertTrue(payload["holdout_used_once"])
+        self.assertEqual(payload["splits"], ["holdout_screen"])
+        self.assertEqual(payload["thresholds"], {"start_max_uncertain": 3})
+
     def test_report_rejects_malformed_evaluator_json(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_report_bad_"))
         try:
