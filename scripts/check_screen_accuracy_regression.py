@@ -83,6 +83,11 @@ def check_report(data: dict) -> list[str]:
         for name, entry in results.items():
             if name == MODEL or not isinstance(entry, dict):
                 continue
+            for board in EXPECTED:
+                if entry.get(board, {}).get("board_exact") is True:
+                    failures.append(
+                        f"candidate {name} {board} unexpectedly claims a fully exact board"
+                    )
             for board, values in EXPECTED.items():
                 candidate_exact = entry.get(board, {}).get("per_square_exact_n")
                 if isinstance(candidate_exact, int) and not 0 <= candidate_exact <= 64:
