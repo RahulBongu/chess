@@ -200,7 +200,7 @@ def validate_corners(raw: object) -> tuple[list[float] | None, list[str]]:
 
 
 def source_warnings(records: list[dict]) -> list[str]:
-    sources = sorted({record.get("source") for record in records})
+    sources = sorted({str(record.get("source")) for record in records})
     unknown = sorted(set(sources) - SOURCE_VALUES)
     warnings: list[str] = []
     if unknown:

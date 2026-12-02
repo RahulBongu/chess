@@ -201,6 +201,8 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertTrue(any("mixes sources" in warning for warning in warnings))
         warnings = manifest.source_warnings([{"source": "screenshot"}])
         self.assertTrue(any("unknown capture source" in warning for warning in warnings))
+        warnings = manifest.source_warnings([{"source": None}, {"source": "native-dump"}])
+        self.assertTrue(any("unknown capture source" in warning for warning in warnings))
 
     def test_corner_validation_requires_flat_ordered_quad(self):
         flat = [0.1, 0.1, 0.9, 0.1, 0.9, 0.9, 0.1, 0.9]
