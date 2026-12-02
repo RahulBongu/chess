@@ -281,6 +281,18 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(metrics["colour_n"], 0)
         self.assertEqual(metrics["colour_correct"], 0)
 
+    def test_square_metrics_separates_occupancy_from_identity(self):
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        probs = evaluator.perfect_start_probs()
+        # Turn e2 into a black pawn: occupancy stays correct, colour flips.
+        probs[54] = 0.01 / 12.0
+        probs[54][evaluator.CLASS_TO_INDEX["black_pawn"]] = 0.99
+        metrics = evaluator.square_metrics(probs, truth)
+        self.assertEqual(metrics["correct"], 63)
+        self.assertEqual(metrics["occupancy_correct"], 64)
+        self.assertEqual(metrics["colour_correct"], 31)
+        self.assertEqual(metrics["occupied_n"], 32)
+
     def test_truth_orientation_and_metrics(self):
         white_grid = evaluator.parse_fen_to_classes(START_FEN)
         self.assertEqual(white_grid[0], "black_rook")
