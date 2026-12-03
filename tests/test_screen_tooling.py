@@ -405,6 +405,18 @@ class EvaluatorTests(unittest.TestCase):
         self.assertFalse(gate["counts_use_prior"])
         self.assertEqual(gate["white_home"], 12)
 
+    def test_start_gate_counts_wrong_colour_home_squares(self):
+        probs = evaluator.perfect_start_probs()
+        inverted = probs.copy()
+        for index in (56, 57, 58, 59):
+            inverted[index] = 0.01 / 12.0
+            inverted[index][evaluator.CLASS_TO_INDEX["black_rook"]] = 0.95
+        gate = evaluator.start_gate(inverted, "white_bottom")
+        self.assertFalse(gate["ok"])
+        self.assertEqual(gate["wrong_colour_home"], 4)
+        self.assertEqual(gate["white_home"], 12)
+        self.assertEqual(gate["black_home"], 16)
+
     def test_start_gate_prior_and_confident_contradiction(self):
         probs = evaluator.perfect_start_probs()
         gate = evaluator.start_gate(probs, "white_bottom")
