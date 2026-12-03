@@ -259,6 +259,7 @@ def check_tooling_contract() -> None:
         ("record must be a JSON object", "evaluator rejects non-object records"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
+        ("invalid split" , "evaluator rejects invalid session split values"),
     ):
         check(snippet in evaluator_text, label)
 
