@@ -1221,6 +1221,25 @@ class AccuracyGuardTests(unittest.TestCase):
             shutil.rmtree(temp, ignore_errors=True)
 
 
+class ToolSelfTestCliTests(unittest.TestCase):
+    def test_all_screen_tools_expose_passing_selftest(self):
+        tools = (
+            "build_screen_capture_manifest.py",
+            "evaluate_screen_capture_benchmark.py",
+            "preflight_vivo_capture.py",
+            "report_screen_benchmark_i5.py",
+            "check_screen_accuracy_regression.py",
+        )
+        for name in tools:
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / name), "--selftest"],
+                capture_output=True, timeout=180, check=False,
+            )
+            output = (result.stdout + result.stderr).decode("utf-8", "replace")
+            self.assertEqual(result.returncode, 0, f"{name}: {output}")
+            self.assertIn("SELFTEST OK", output)
+
+
 class ContractTests(unittest.TestCase):
     def test_contract_detects_tampered_evaluator_threshold(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_contract_"))
