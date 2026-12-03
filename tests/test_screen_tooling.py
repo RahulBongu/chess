@@ -296,6 +296,17 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(empty["board_exact"], "0/0")
         self.assertIsNone(empty["per_square_exact_rate"])
 
+    def test_square_metrics_reports_per_class_recall(self):
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        probs = evaluator.perfect_start_probs()
+        probs[60] = 0.01 / 12.0
+        probs[60][evaluator.CLASS_TO_INDEX["white_pawn"]] = 0.99
+        metrics = evaluator.square_metrics(probs, truth)
+        self.assertEqual(metrics["per_class_true"][evaluator.CLASS_TO_INDEX["white_king"]], 1)
+        self.assertEqual(metrics["per_class_correct"].get(evaluator.CLASS_TO_INDEX["white_king"], 0), 0)
+        self.assertEqual(metrics["per_class_correct"][evaluator.CLASS_TO_INDEX["white_pawn"]], 8)
+        self.assertEqual(metrics["per_class_correct"][evaluator.CLASS_TO_INDEX["empty"]], 32)
+
     def test_square_metrics_handles_empty_board(self):
         empty_truth = ["empty"] * 64
         probs = evaluator.perfect_start_probs()
