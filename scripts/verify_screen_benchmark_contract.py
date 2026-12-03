@@ -335,7 +335,9 @@ def check_tooling_contract() -> None:
                 timeout=120,
                 check=False,
             )
-            check(result.returncode == 0, f"{name} self-test passes", result.stdout.decode("utf-8", "replace").strip()[-200:])
+            output = result.stdout.decode("utf-8", "replace")
+            check(result.returncode == 0, f"{name} self-test passes", output.strip()[-200:])
+            check("SELFTEST OK" in output, f"{name} self-test reports success", output.strip()[-200:])
         except (OSError, subprocess.TimeoutExpired) as error:
             check(False, f"{name} self-test passes", str(error))
 
