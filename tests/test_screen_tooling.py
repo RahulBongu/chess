@@ -831,8 +831,14 @@ class PreflightTests(unittest.TestCase):
             log_path = root / "session_log.md"
             self.assertTrue(log_path.exists())
             log_path.write_text("custom", encoding="utf-8")
+            sessions_path = root / "sessions.json"
+            sessions_path.write_text('{"s99":"holdout_screen"}', encoding="utf-8")
             preflight.ensure_capture_root(root)
             self.assertEqual(log_path.read_text(encoding="utf-8"), "custom")
+            self.assertEqual(
+                json.loads(sessions_path.read_text(encoding="utf-8")),
+                {"s99": "holdout_screen"},
+            )
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
