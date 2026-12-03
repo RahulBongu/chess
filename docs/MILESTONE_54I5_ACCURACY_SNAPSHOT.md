@@ -172,3 +172,16 @@ The audited numbers and the production model are unchanged by these guards.
   is present, recorded in preflight diagnostics rather than failing silently.
 
 These are validation fixes. No accuracy figure, model, or threshold changed.
+
+## Validation expansion (2026-12-03)
+
+Offline checks now also cover the benchmark helper layer itself: ordered
+corner normalization, softmax normalization, the pinned 64/72 crop ratio and
+0.55/0.08 uncertainty thresholds. Corpus checks cover concave/tiny corner
+quads, black-bottom truth rotation, per-class recall accounting, and
+wrong-colour home counting. Preflight covers a missing `adb` binary, uppercase
+`sha256sum` output, and the `exec-out cat` hash fallback.
+
+`sessions.json` values outside train/val/holdout are rejected before any model
+is loaded, so a typo cannot silently drop a session from comparison. None of
+these changes alters the audited numbers or promotes a candidate.
