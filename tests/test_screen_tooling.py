@@ -607,6 +607,11 @@ class EvaluatorTests(unittest.TestCase):
             )
             self.assertTrue(any("not declared" in error for error in errors))
             self.assertTrue(evaluator.validate_manifest_sessions(records, temp / "missing"))
+            (temp / "sessions.json").write_text(
+                json.dumps({"s01": "not_a_split"}), encoding="utf-8"
+            )
+            errors = evaluator.validate_manifest_sessions(records, temp)
+            self.assertTrue(any("invalid split" in error for error in errors))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 

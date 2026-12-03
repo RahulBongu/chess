@@ -539,6 +539,8 @@ def validate_manifest_sessions(records: list[dict], capture_root: Path) -> list[
         expected = sessions.get(session)
         if expected is None:
             errors.append(f"session {session!r} is not declared in sessions.json")
+        elif expected not in SPLITS:
+            errors.append(f"session {session!r} has invalid split {expected!r}")
         elif record.get("split") != expected:
             errors.append(
                 f"session {session!r} split {record.get('split')!r} != sessions.json {expected!r}"
