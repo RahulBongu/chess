@@ -286,6 +286,17 @@ class ManifestBuilderTests(unittest.TestCase):
 
 
 class EvaluatorTests(unittest.TestCase):
+    def test_truth_parser_maps_black_bottom_rotation(self):
+        white = evaluator.parse_fen_to_classes(START_FEN)
+        black = evaluator.orient_truth(white, "black_bottom")
+        # black_bottom row 0 is rank 1 seen from file h to a.
+        self.assertEqual(black[0], "white_rook")
+        self.assertEqual(black[7], "white_rook")
+        self.assertEqual(black[3], "white_king")
+        self.assertEqual(black[63], "black_rook")
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.orient_truth(white, "sideways")
+
     def test_finalize_counts_boards_and_per_class_recall(self):
         acc = evaluator.new_accumulator()
         probs = evaluator.perfect_start_probs()
