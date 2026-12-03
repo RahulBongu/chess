@@ -225,6 +225,11 @@ class ManifestBuilderTests(unittest.TestCase):
         warnings = manifest.source_warnings([{"source": None}, {"source": "native-dump"}])
         self.assertTrue(any("unknown capture source" in warning for warning in warnings))
 
+    def test_corner_validation_rejects_tiny_quads(self):
+        tiny = [0.4, 0.4, 0.5, 0.4, 0.5, 0.5, 0.4, 0.5]
+        _corners, errors = manifest.validate_corners(tiny)
+        self.assertTrue(any("too small" in error for error in errors))
+
     def test_convexity_rejects_concave_quads(self):
         square = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]
         self.assertTrue(manifest.is_convex(square))
