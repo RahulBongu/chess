@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import benchmark_screen_i5 as benchmark  # noqa: E402
+
 import build_screen_capture_manifest as manifest  # noqa: E402
 import evaluate_screen_capture_benchmark as evaluator  # noqa: E402
 import preflight_vivo_capture as preflight  # noqa: E402
@@ -29,6 +30,26 @@ import check_screen_accuracy_regression as accuracy_guard  # noqa: E402
 import verify_screen_benchmark_contract as contract  # noqa: E402
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
+
+class BenchmarkHelperTests(unittest.TestCase):
+    def test_order_points_normalises_rotated_quad(self):
+        points = np.array([[3, 3], [0, 3], [0, 0], [3, 0]], dtype=np.float32)
+        ordered = benchmark.order_points(points)
+        self.assertEqual(ordered.tolist(), [[0, 0], [3, 0], [3, 3], [0, 3]])
+
+    def test_stable_softmax_sums_to_one(self):
+        logits = np.array([[2.0, 1.0, 0.0], [0.0, 0.0, 0.0]], dtype=np.float32)
+        probs = benchmark.stable_softmax(logits)
+        self.assertTrue(np.allclose(probs.sum(axis=1), [1.0, 1.0]))
+        self.assertGreater(probs[0][0], probs[0][1])
+        self.assertTrue(np.allclose(probs[1], [1 / 3, 1 / 3, 1 / 3]))
+
+    def test_constants_match_training_and_kotlin_contract(self):
+        self.assertEqual(benchmark.TRAINING_CROP_RATIO, 64.0 / 72.0)
+        self.assertAlmostEqual(benchmark.SQUARE_INSET, (1 - 64 / 72) / 2)
+        self.assertEqual(benchmark.UNCERT_CONF, 0.55)
+        self.assertEqual(benchmark.UNCERT_MARGIN, 0.08)
 
 
 class ManifestBuilderTests(unittest.TestCase):
