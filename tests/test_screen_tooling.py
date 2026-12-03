@@ -432,6 +432,18 @@ class EvaluatorTests(unittest.TestCase):
         self.assertFalse(gate["counts_use_prior"])
         self.assertEqual(gate["white_home"], 12)
 
+    def test_start_gate_confident_contradiction_needs_full_margin(self):
+        probs = evaluator.perfect_start_probs()
+        near = probs.copy()
+        # Black pawn on a1 with a large top probability but a narrow margin:
+        # it is uncertain, yet must not be treated as a confident contradiction.
+        near[56] = 0.01 / 12.0
+        near[56][evaluator.CLASS_TO_INDEX["black_pawn"]] = 0.52
+        near[56][evaluator.CLASS_TO_INDEX["white_rook"]] = 0.48
+        gate = evaluator.start_gate(near, "white_bottom")
+        self.assertEqual(gate["confident_contradictions"], [])
+        self.assertTrue(gate["ok"])
+
     def test_start_gate_counts_wrong_colour_home_squares(self):
         probs = evaluator.perfect_start_probs()
         inverted = probs.copy()
