@@ -693,6 +693,19 @@ class EvaluatorTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_preflight_without_adb_blocks_without_crashing(self):
+        def no_adb(args, timeout=60):
+            raise AssertionError("run_adb must not be called when adb is unavailable")
+
+        report = preflight.evaluate_preflight(
+            serial="device-1", package=preflight.PACKAGE,
+            apk=Path("missing.apk"), asset_model=Path("missing.onnx"),
+            capture_root=Path("missing_root"), expect_apk_sha256=None,
+            expect_model_sha256="0" * 64, run_adb=no_adb, adb_available=False,
+        )
+        self.assertFalse(report["ok"])
+        self.assertTrue(any(check["name"] == "adb" for check in report["blockers"]))
+
     def test_parse_devices_ignores_daemon_chatter(self):
         devices = preflight.parse_devices(
             "* daemon not running; starting now at tcp:5037\n"
