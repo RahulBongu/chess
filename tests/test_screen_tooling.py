@@ -537,6 +537,17 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(evaluator.FatalError):
             evaluator.parse_fen_to_classes("too few fields")
 
+    def test_burst_metrics_on_disagreeing_frames(self):
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        good = evaluator.perfect_start_probs()
+        bad = good.copy()
+        bad[60] = 0.01 / 12.0
+        bad[60][evaluator.CLASS_TO_INDEX["white_pawn"]] = 0.99
+        metrics = evaluator.burst_metrics([good, bad], truth)
+        self.assertLessEqual(metrics["correct"], 64)
+        self.assertGreaterEqual(metrics["correct"], 63)
+        self.assertFalse(metrics["board_exact"])
+
     def test_burst_probabilities_sum_to_one_per_square(self):
         probs = evaluator.perfect_start_probs()
         averaged = evaluator.burst_probabilities([probs, probs.copy()])
