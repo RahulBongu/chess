@@ -16,8 +16,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_screen_capture_manifest import SPLITS  # noqa: E402
 
 PRODUCTION = "universal150_prod"
 
@@ -50,6 +54,9 @@ def validate_report(report: object) -> list[str]:
     results = report.get("results")
     if not isinstance(results, dict):
         return errors + ["'results' must be an object"]
+    for split in results:
+        if split not in SPLITS:
+            errors.append(f"unknown split {split!r} in results")
     for split, split_data in results.items():
         if not isinstance(split_data, dict):
             errors.append(f"split {split!r} must be an object")

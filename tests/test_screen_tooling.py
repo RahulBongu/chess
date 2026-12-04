@@ -1173,6 +1173,9 @@ class ReportTests(unittest.TestCase):
             }
             errors = reporter.validate_report(nested)
             self.assertTrue(any("frame_weighted must be an object" in error for error in errors))
+            bad_split = dict(nested, results={"bogus_split": {"models": {}}})
+            errors = reporter.validate_report(bad_split)
+            self.assertTrue(any("unknown split" in error for error in errors))
             wrong_type = dict(nested, splits="val_screen", models="universal150_prod")
             errors = reporter.validate_report(wrong_type)
             self.assertTrue(any("'splits' has the wrong type" in error for error in errors))
