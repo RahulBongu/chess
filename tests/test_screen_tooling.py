@@ -986,6 +986,16 @@ class PreflightTests(unittest.TestCase):
             self.assertFalse(report["ok"])
             self.assertTrue(any(check["name"] == "split-coverage" for check in report["blockers"]))
 
+            missing_dir_root = temp / "missing_dir_root"
+            missing_dir_root.mkdir()
+            (missing_dir_root / "sessions.json").write_text(
+                json.dumps(preflight.CAPTURE_SESSIONS),
+                encoding="utf-8",
+            )
+            report = run(capture_root=missing_dir_root)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any(check["name"] == "session-dirs" for check in report["blockers"]))
+
             original_access = preflight.os.access
             preflight.os.access = lambda path, mode: (
                 False if str(path) == str(root) else original_access(path, mode)
