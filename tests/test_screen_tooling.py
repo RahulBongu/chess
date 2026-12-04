@@ -60,6 +60,18 @@ class BenchmarkHelperTests(unittest.TestCase):
 
 
 class ManifestBuilderTests(unittest.TestCase):
+    def test_png_size_reads_header_only(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_pngsize_"))
+        try:
+            path = temp / "f.png"
+            manifest.write_png(path, 12, 9)
+            self.assertEqual(manifest.png_size(path), (12, 9))
+            broken = temp / "broken.png"
+            broken.write_bytes(b"not a png")
+            self.assertIsNone(manifest.png_size(broken))
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_fen_validation_checks_fields_and_illegal_layout(self):
         self.assertEqual(manifest.validate_fen(START_FEN), [])
         self.assertTrue(any("6 fields" in error for error in manifest.validate_fen(" ".join(START_FEN.split()[:5]))))
