@@ -997,6 +997,16 @@ class PreflightTests(unittest.TestCase):
             self.assertFalse(report["ok"])
             self.assertTrue(any(check["name"] == "split-coverage" for check in report["blockers"]))
 
+            bad_split_root = temp / "bad_split_root"
+            bad_split_root.mkdir()
+            (bad_split_root / "sessions.json").write_text(
+                json.dumps({"s01": "not_a_split"}), encoding="utf-8"
+            )
+            (bad_split_root / "s01").mkdir()
+            report = run(capture_root=bad_split_root)
+            self.assertFalse(report["ok"])
+            self.assertTrue(any(check["name"] == "sessions-json" for check in report["blockers"]))
+
             missing_dir_root = temp / "missing_dir_root"
             missing_dir_root.mkdir()
             (missing_dir_root / "sessions.json").write_text(
