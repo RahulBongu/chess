@@ -305,6 +305,7 @@ class ManifestBuilderTests(unittest.TestCase):
             lines = [json.loads(line) for line in (temp / "out" / "manifest.jsonl").read_text(encoding="utf-8").splitlines()]
             self.assertEqual({record["session_id"]: record["split"] for record in lines}, sessions)
             self.assertTrue(all(record["relpath"].startswith(record["session_id"]) for record in lines))
+            self.assertTrue(all(record["frame_size"] == [8, 8] for record in lines))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 

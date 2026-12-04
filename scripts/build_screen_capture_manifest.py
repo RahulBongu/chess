@@ -389,6 +389,7 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                     "fen": fen,
                     "corners_norm": corners,
                     "orientation": sidecar.get("orientation", "white_bottom"),
+                    "frame_size": sidecar.get("frame_size"),
                     "theme": sidecar.get("theme"),
                     "brightness_pct": sidecar.get("brightness_pct"),
                     "distance": sidecar.get("distance"),
