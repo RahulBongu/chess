@@ -257,6 +257,7 @@ def check_tooling_contract() -> None:
         ('"--list-models"', "evaluator model listing present"),
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
         ("record must be a JSON object", "evaluator rejects non-object records"),
+        ("frame_size mismatch", "evaluator verifies PNG frame size"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -280,6 +281,7 @@ def check_tooling_contract() -> None:
     check("precedes the previous frame" in builder_text, "manifest builder checks capture time order")
     check("different FEN" in builder_text, "manifest builder checks FEN consistency per position")
     check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
+    check('"frame_size": sidecar.get' in builder_text, "manifest builder carries frame size")
     check('sources = sorted({str(record.get("source"))' in builder_text, "manifest builder tolerates missing sources")
 
     preflight_text = texts.get("preflight", "")
@@ -314,6 +316,7 @@ def check_tooling_contract() -> None:
     check("holdout_used_once" in reporter_text, "reporter records holdout one-shot status")
     check('"thresholds": report.get' in reporter_text, "reporter records pinned thresholds")
     check('"splits", "models"' in reporter_text, "reporter validates top-level field types")
+    check("unknown split" in reporter_text, "reporter rejects unknown split keys")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
