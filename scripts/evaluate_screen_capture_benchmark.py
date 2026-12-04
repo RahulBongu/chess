@@ -683,7 +683,8 @@ def strict_coverage_errors(records: list[dict], splits: list[str]) -> list[str]:
             missing = [
                 split
                 for split in splits
-                if not any(str(record.get(field)) == value and record["split"] == split for record in records)
+                if not any(str(record.get(field)) == value and record.get("split") == split
+                           for record in records)
             ]
             if missing:
                 errors.append(f"{field}={value} missing from split(s) {missing}")

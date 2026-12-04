@@ -686,6 +686,9 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(
             evaluator.strict_coverage_errors(records[:2], ["train_screen", "val_screen"]), []
         )
+        self.assertTrue(
+            evaluator.strict_coverage_errors([{"theme": "brown"}], ["train_screen"])
+        )
 
     def test_parse_splits_accepts_declared_splits_only(self):
         self.assertEqual(evaluator.parse_splits("val_screen, holdout_screen"),
