@@ -185,3 +185,18 @@ wrong-colour home counting. Preflight covers a missing `adb` binary, uppercase
 `sessions.json` values outside train/val/holdout are rejected before any model
 is loaded, so a typo cannot silently drop a session from comparison. None of
 these changes alters the audited numbers or promotes a candidate.
+
+## Data integrity (2026-12-04)
+
+- Manifest records carry the validated PNG `frame_size`; the evaluator
+  re-checks it against the PNG header before inference, catching a manifest
+  that was edited after capture.
+- Report validation rejects unknown split keys and requires split/model
+  collections to have the right shape.
+- Strict coverage no longer raises `KeyError` on a record without a split; it
+  reports the missing value instead.
+- Preflight blocks when session directories declared in `sessions.json` do not
+  exist, and initializes without overwriting an existing session log or split
+  map.
+
+The audited metrics and production model are unchanged.
