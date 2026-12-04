@@ -48,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark_screen_i5 as benchmark
 from build_screen_capture_manifest import (
     SPLITS,
+    png_size,
     sha256_file,
     validate_corners,
     validate_fen,
@@ -599,6 +600,12 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if not frame_path.is_file():
             errors.append(f"line {line_number}: frame not found: {relpath}")
             continue
+        declared_size = record.get("frame_size")
+        if declared_size:
+            actual = png_size(frame_path)
+            if actual is None or [int(declared_size[0]), int(declared_size[1])] != list(actual):
+                errors.append(f"line {line_number}: frame_size mismatch for {relpath}")
+                continue
         expected_hash = record.get("sha256")
         if expected_hash and sha256_file(frame_path) != expected_hash:
             errors.append(f"line {line_number}: frame hash changed since manifest build: {relpath}")

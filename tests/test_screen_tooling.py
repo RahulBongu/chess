@@ -588,6 +588,7 @@ class EvaluatorTests(unittest.TestCase):
             out = temp / "out"
             self.assertEqual(manifest.build(root, out)[0], 0)
             manifest_path = out / "manifest.jsonl"
+            original_lines = manifest_path.read_text(encoding="utf-8")
 
             manifest.write_png(frame, 8, 8, shade=32)
             with self.assertRaises(evaluator.FatalError) as hash_error:
@@ -603,6 +604,15 @@ class EvaluatorTests(unittest.TestCase):
             with self.assertRaises(evaluator.FatalError) as split_error:
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("sessions.json", str(split_error.exception))
+
+            size_records = [json.loads(line) for line in original_lines.splitlines()]
+            size_records[0]["frame_size"] = [64, 64]
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in size_records) + "\n", encoding="utf-8"
+            )
+            with self.assertRaises(evaluator.FatalError) as size_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("frame_size mismatch", str(size_error.exception))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
