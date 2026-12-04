@@ -1180,6 +1180,11 @@ class ReportTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_metric_row_handles_empty_model_entry(self):
+        row = reporter.metric_row("universal150_prod", None)
+        self.assertTrue(row.startswith("| `universal150_prod`"))
+        self.assertIn("n/a", row)
+
     def test_rate_and_count_format_missing_values(self):
         self.assertEqual(reporter.rate(None), "n/a")
         self.assertEqual(reporter.rate(0.87654), "0.8765")
