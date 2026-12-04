@@ -237,6 +237,11 @@ class ManifestBuilderTests(unittest.TestCase):
         _corners, errors = manifest.validate_corners(tiny)
         self.assertTrue(any("too small" in error for error in errors))
 
+    def test_corner_validation_rejects_out_of_frame_values(self):
+        outside = [0.1, 0.1, 1.4, 0.1, 0.9, 0.9, 0.1, 0.9]
+        _corners, errors = manifest.validate_corners(outside)
+        self.assertTrue(any("outside the normalized frame" in error for error in errors))
+
     def test_convexity_rejects_concave_quads(self):
         square = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]
         self.assertTrue(manifest.is_convex(square))
