@@ -45,6 +45,13 @@ class BenchmarkHelperTests(unittest.TestCase):
         self.assertGreater(probs[0][0], probs[0][1])
         self.assertTrue(np.allclose(probs[1], [1 / 3, 1 / 3, 1 / 3]))
 
+    def test_stable_softmax_handles_large_logits(self):
+        logits = np.array([[1000.0, 999.0, -1000.0]], dtype=np.float32)
+        probs = benchmark.stable_softmax(logits)
+        self.assertTrue(np.all(np.isfinite(probs)))
+        self.assertAlmostEqual(float(probs.sum()), 1.0)
+        self.assertEqual(int(np.argmax(probs)), 0)
+
     def test_constants_match_training_and_kotlin_contract(self):
         self.assertEqual(benchmark.TRAINING_CROP_RATIO, 64.0 / 72.0)
         self.assertAlmostEqual(benchmark.SQUARE_INSET, (1 - 64 / 72) / 2)
