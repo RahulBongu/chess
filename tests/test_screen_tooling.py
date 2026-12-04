@@ -813,6 +813,16 @@ class PreflightTests(unittest.TestCase):
             "/data/app/base.apk",
         )
 
+    def test_preflight_sha256_file_matches_bytes(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_hashfile_"))
+        try:
+            path = temp / "model.onnx"
+            path.write_bytes(b"model bytes")
+            self.assertEqual(preflight.sha256_file(path),
+                             preflight.sha256_bytes(b"model bytes"))
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_installed_hash_falls_back_to_exec_out(self):
         apk_bytes = b"apk-contents"
 
