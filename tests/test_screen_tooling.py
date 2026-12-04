@@ -457,6 +457,17 @@ class EvaluatorTests(unittest.TestCase):
         self.assertFalse(gate["counts_use_prior"])
         self.assertEqual(gate["white_home"], 12)
 
+    def test_start_gate_allows_exactly_three_prior_resolved_squares(self):
+        probs = evaluator.perfect_start_probs()
+        for index in (56, 57, 58):
+            probs[index] = 0.01 / 12.0
+            probs[index][evaluator.CLASS_TO_INDEX["black_pawn"]] = 0.60
+            probs[index][evaluator.CLASS_TO_INDEX["empty"]] = 0.40
+        gate = evaluator.start_gate(probs, "white_bottom")
+        self.assertEqual(gate["uncertain"], 3)
+        self.assertEqual(len(gate["prior_resolved"]), 3)
+        self.assertTrue(gate["ok"])
+
     def test_start_gate_confident_contradiction_needs_full_margin(self):
         probs = evaluator.perfect_start_probs()
         near = probs.copy()
