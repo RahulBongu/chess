@@ -517,6 +517,12 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(evaluator.FatalError):
             evaluator.parse_fen_to_classes("too few fields")
 
+    def test_burst_probabilities_sum_to_one_per_square(self):
+        probs = evaluator.perfect_start_probs()
+        averaged = evaluator.burst_probabilities([probs, probs.copy()])
+        self.assertEqual(averaged.shape, (64, 13))
+        self.assertTrue(np.allclose(averaged.sum(axis=1), np.ones(64), atol=1e-5))
+
     def test_burst_averaged_metrics_and_gate(self):
         probs = evaluator.perfect_start_probs()
         truth = evaluator.parse_fen_to_classes(START_FEN)
