@@ -431,6 +431,12 @@ class EvaluatorTests(unittest.TestCase):
         home[56][evaluator.CLASS_TO_INDEX["empty"]] = 0.15
         self.assertFalse(evaluator.square_uncertainty(home[56], "a1"))
 
+    def test_top_two_handles_tied_probabilities(self):
+        top, probability, margin = evaluator.top_two(np.array([0.5, 0.5, 0.0], dtype=np.float32))
+        self.assertIn(top, (0, 1))
+        self.assertAlmostEqual(probability, 0.5, places=5)
+        self.assertAlmostEqual(margin, 0.0, places=5)
+
     def test_top_two_returns_probability_and_margin(self):
         probs = np.array([0.6, 0.3, 0.1], dtype=np.float32)
         top, probability, margin = evaluator.top_two(probs)
