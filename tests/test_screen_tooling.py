@@ -1248,6 +1248,10 @@ class AccuracyGuardTests(unittest.TestCase):
             ["'results' must be an object"],
         )
         self.assertEqual(
+            accuracy_guard.check_report({}),
+            [f"missing results for {accuracy_guard.MODEL}"],
+        )
+        self.assertEqual(
             accuracy_guard.check_report({"results": {"universal150_prod": []}}),
             [f"missing results for {accuracy_guard.MODEL}"],
         )
