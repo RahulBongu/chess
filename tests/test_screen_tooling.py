@@ -253,6 +253,13 @@ class ManifestBuilderTests(unittest.TestCase):
         _corners, errors = manifest.validate_corners(tiny)
         self.assertTrue(any("too small" in error for error in errors))
 
+    def test_corner_validation_rejects_non_numeric_values(self):
+        bad = [0.1, 0.1, 0.9, 0.1, 0.9, "x", 0.1, 0.9]
+        _corners, errors = manifest.validate_corners(bad)
+        self.assertTrue(any("must be a number" in error for error in errors))
+        _corners, errors = manifest.validate_corners([0.1, 0.1, 0.9, 0.1, True, 0.9, 0.1, 0.9])
+        self.assertTrue(any("must be a number" in error for error in errors))
+
     def test_corner_validation_rejects_out_of_frame_values(self):
         outside = [0.1, 0.1, 1.4, 0.1, 0.9, 0.9, 0.1, 0.9]
         _corners, errors = manifest.validate_corners(outside)
