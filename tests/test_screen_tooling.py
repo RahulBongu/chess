@@ -1228,6 +1228,13 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(reporter.count(None), "n/a")
         self.assertEqual(reporter.count("51/64"), "51/64")
 
+    def test_decision_payload_without_manifest_is_still_machine_readable(self):
+        payload = reporter.decision_payload({"results": {}, "models": {}})
+        self.assertIsNone(payload["manifest"])
+        self.assertIsNone(payload["manifest_sha256"])
+        self.assertFalse(payload["holdout_used_once"])
+        self.assertEqual(payload["thresholds"], {})
+
     def test_decision_payload_marks_used_holdout(self):
         report = {
             "milestone": "5.4I.5", "generated_at": "now", "manifest": "m",
