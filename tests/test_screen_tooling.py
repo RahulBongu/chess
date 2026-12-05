@@ -1320,6 +1320,13 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertTrue(
             any("outside [0,1]" in failure for failure in accuracy_guard.check_report(bad_rate))
         )
+        candidate_missing_board = json.loads(json.dumps(baseline))
+        candidate_missing_board["results"]["candidate"] = {
+            "brown_start_device": {"per_square_exact_n": 30}
+        }
+        self.assertEqual(
+            accuracy_guard.check_report(candidate_missing_board), [],
+        )
         candidate_exact = json.loads(json.dumps(baseline))
         candidate_exact["results"]["candidate"] = {
             "brown_start_device": {"per_square_exact_n": 30, "board_exact": True}
