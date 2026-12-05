@@ -764,6 +764,9 @@ class EvaluatorTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_cell_weighted_with_no_cells(self):
+        self.assertEqual(evaluator.cell_weighted([]), {"cells": 0})
+
     def test_finalize_frame_and_cell_weighted_averages(self):
         probs = evaluator.perfect_start_probs()
         truth = evaluator.parse_fen_to_classes(START_FEN)
