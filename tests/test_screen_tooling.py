@@ -833,6 +833,11 @@ class EvaluatorTests(unittest.TestCase):
             evaluator.select_records([{"source": "native-dump"}], "screencap")
         with self.assertRaises(evaluator.FatalError):
             evaluator.select_records([{"source": "screenshot"}], None)
+        chosen_records, chosen_source = evaluator.select_records(
+            [{"source": "native-dump"}, {"source": "screencap"}], "screencap"
+        )
+        self.assertEqual(chosen_source, "screencap")
+        self.assertEqual(chosen_records, [{"source": "screencap"}])
         self.assertEqual(
             evaluator.select_records([{"source": "native-dump"}], "native-dump")[1],
             "native-dump",
