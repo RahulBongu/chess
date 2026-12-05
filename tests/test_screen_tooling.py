@@ -976,6 +976,18 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, output)
         self.assertIn("--fail-on-warning", output)
 
+    def test_init_capture_root_tolerates_invalid_sessions_json(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_init_bad_"))
+        try:
+            root = temp / "capture"
+            root.mkdir()
+            sessions_path = root / "sessions.json"
+            sessions_path.write_text("{bad json", encoding="utf-8")
+            preflight.ensure_capture_root(root)
+            self.assertEqual(sessions_path.read_text(encoding="utf-8"), "{bad json")
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_init_capture_root_writes_non_overwriting_session_log(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_initroot_"))
         try:
