@@ -200,3 +200,13 @@ these changes alters the audited numbers or promotes a candidate.
   map.
 
 The audited metrics and production model are unchanged.
+
+## Promotion safety (2026-12-05)
+
+A holdout result without the evaluator's one-shot use-log marker no longer
+promotes a candidate. Even a clean sweep on holdout metrics stays with
+`universal150` if the freeze-and-lock evidence is missing, so a hand-edited
+JSON cannot bypass the protocol. Requested splits are deduplicated before
+evaluation, preventing the same session from being counted twice.
+
+No accuracy number or production model changed.
