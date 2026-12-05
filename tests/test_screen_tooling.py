@@ -89,6 +89,8 @@ class ManifestBuilderTests(unittest.TestCase):
             "8/8/8/8", "8/8/8/P7"
         )
         self.assertTrue(any("too many pieces" in error for error in manifest.validate_fen(seventeen)))
+        bad_ep = START_FEN.replace("KQkq -", "KQkq i3")
+        self.assertTrue(any("en-passant" in error for error in manifest.validate_fen(bad_ep)))
         empty_rights = START_FEN.replace("KQkq", "")
         self.assertTrue(any("6 fields" in error for error in manifest.validate_fen(empty_rights)))
         impossible_right = START_FEN.replace("/RNBQKBNR", "/1NBQKBNR")
