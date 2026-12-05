@@ -353,6 +353,16 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(empty["board_exact"], "0/0")
         self.assertIsNone(empty["per_square_exact_rate"])
 
+    def test_square_metrics_counts_low_margin_uncertainty(self):
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        probs = evaluator.perfect_start_probs()
+        narrow = probs.copy()
+        narrow[0] = 0.01 / 12.0
+        narrow[0][evaluator.CLASS_TO_INDEX["black_rook"]] = 0.56
+        narrow[0][evaluator.CLASS_TO_INDEX["black_knight"]] = 0.50
+        metrics = evaluator.square_metrics(narrow, truth)
+        self.assertGreaterEqual(metrics["uncertain"], 1)
+
     def test_square_metrics_reports_per_class_recall(self):
         truth = evaluator.parse_fen_to_classes(START_FEN)
         probs = evaluator.perfect_start_probs()
