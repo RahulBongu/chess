@@ -1207,6 +1207,16 @@ class ReportTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_render_without_splits_or_models(self):
+        report = {
+            "milestone": "5.4I.5", "generated_at": "now", "manifest": "m",
+            "manifest_sha256": "a" * 64, "source": "native-dump",
+            "splits": [], "models": {}, "results": {},
+        }
+        text = reporter.render(report)
+        self.assertIn("n/a", text)
+        self.assertIn("Production stays", text)
+
     def test_metric_row_handles_empty_model_entry(self):
         row = reporter.metric_row("universal150_prod", None)
         self.assertTrue(row.startswith("| `universal150_prod`"))
