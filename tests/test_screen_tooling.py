@@ -1135,12 +1135,19 @@ class ReportTests(unittest.TestCase):
 
         holdout = json.loads(json.dumps(report))
         holdout["results"]["holdout_screen"] = holdout["results"]["val_screen"]
+        holdout["holdout"] = {"freeze_manifest": "f.json"}
         holdout["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.7, 0.7, 0.95)
         self.assertEqual(reporter.promotion_verdict(holdout)["keep_production"], "universal150_prod")
         holdout["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.9, 0.7, 0.95, wrong=1.0)
         self.assertEqual(reporter.promotion_verdict(holdout)["keep_production"], "universal150_prod")
         holdout["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.9, 0.7, 0.95)
         self.assertEqual(reporter.promotion_verdict(holdout).get("promote"), "candidate")
+
+        no_lock = json.loads(json.dumps(holdout))
+        del no_lock["holdout"]
+        verdict = reporter.promotion_verdict(no_lock)
+        self.assertEqual(verdict["keep_production"], "universal150_prod")
+        self.assertIn("one-shot use log", verdict["reason"])
 
         tied = json.loads(json.dumps(holdout))
         tied["results"]["holdout_screen"]["models"]["candidate"] = metrics(0.8, 0.6, 0.9)

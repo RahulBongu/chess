@@ -119,6 +119,11 @@ def promotion_verdict(report: dict) -> dict:
             "keep_production": PRODUCTION,
             "reason": "No holdout_screen evaluation; models stay unchanged.",
         }
+    if not report.get("holdout"):
+        return {
+            "keep_production": PRODUCTION,
+            "reason": "Holdout results have no one-shot use log; production stays.",
+        }
     models = results["holdout_screen"].get("models", {})
     prod = models.get(PRODUCTION, {}).get("frame_weighted")
     if not prod:
@@ -293,6 +298,7 @@ def selftest() -> int:
             return 1
         holdout = json.loads(json.dumps(base))
         holdout["results"]["holdout_screen"] = holdout["results"]["val_screen"]
+        holdout["holdout"] = {"freeze_manifest": "f.json"}
         if promotion_verdict(holdout)["keep_production"] != PRODUCTION:
             print("SELFTEST FAIL tie incorrectly promotes")
             return 1
