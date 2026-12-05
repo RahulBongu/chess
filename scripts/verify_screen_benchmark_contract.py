@@ -258,6 +258,7 @@ def check_tooling_contract() -> None:
         ('chosen = source or sources[0]', "evaluator source selection is explicit"),
         ("record must be a JSON object", "evaluator rejects non-object records"),
         ("frame_size mismatch", "evaluator verifies PNG frame size"),
+        ("dict.fromkeys", "evaluator deduplicates requested splits"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -317,6 +318,7 @@ def check_tooling_contract() -> None:
     check('"thresholds": report.get' in reporter_text, "reporter records pinned thresholds")
     check('"splits", "models"' in reporter_text, "reporter validates top-level field types")
     check("unknown split" in reporter_text, "reporter rejects unknown split keys")
+    check("one-shot use log" in reporter_text, "reporter requires holdout lock marker")
 
     guard_text = texts.get("accuracy guard", "")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
