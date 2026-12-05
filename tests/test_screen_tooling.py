@@ -829,6 +829,11 @@ class EvaluatorTests(unittest.TestCase):
             use_log = temp / "used.json"
             with self.assertRaises(evaluator.FatalError):
                 evaluator.check_holdout_guard(["holdout_screen"], hashes, None, use_log)
+            with self.assertRaises(evaluator.FatalError) as missing_freeze_file:
+                evaluator.check_holdout_guard(
+                    ["holdout_screen"], hashes, temp / "absent.json", use_log
+                )
+            self.assertIn("freeze manifest not found", str(missing_freeze_file.exception))
             freeze.write_text(json.dumps({"frozen_at": "2026-11-08T12:00:00+00:00",
                                           "models": {}}), encoding="utf-8")
             with self.assertRaises(evaluator.FatalError) as empty_error:
