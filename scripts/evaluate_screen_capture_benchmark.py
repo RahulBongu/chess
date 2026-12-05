@@ -1075,7 +1075,7 @@ def selftest() -> int:
 # ---------------------------------------------------------------------------
 
 def parse_splits(raw: str) -> list[str]:
-    splits = [part.strip() for part in raw.split(",") if part.strip()]
+    splits = list(dict.fromkeys(part.strip() for part in raw.split(",") if part.strip()))
     if not splits:
         raise FatalError("--splits must name at least one split")
     unknown = sorted(set(splits) - SPLITS)

@@ -732,6 +732,10 @@ class EvaluatorTests(unittest.TestCase):
             evaluator.parse_splits("train_screen,unknown")
         with self.assertRaises(evaluator.FatalError):
             evaluator.parse_splits("   ")
+        self.assertEqual(
+            evaluator.parse_splits("val_screen,val_screen,train_screen"),
+            ["val_screen", "train_screen"],
+        )
 
     def test_batch_frames_preserves_order(self):
         records = [{"i": index} for index in range(7)]
