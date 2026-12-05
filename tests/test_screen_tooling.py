@@ -851,6 +851,9 @@ class PreflightTests(unittest.TestCase):
         )
         self.assertEqual(devices[0]["state"], "unauthorized")
 
+    def test_parse_devices_returns_empty_for_empty_output(self):
+        self.assertEqual(preflight.parse_devices("List of devices attached\n\n \n"), [])
+
     def test_preflight_without_adb_blocks_without_crashing(self):
         def no_adb(args, timeout=60):
             raise AssertionError("run_adb must not be called when adb is unavailable")
