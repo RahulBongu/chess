@@ -322,6 +322,8 @@ class ManifestBuilderTests(unittest.TestCase):
             self.assertEqual({record["session_id"]: record["split"] for record in lines}, sessions)
             self.assertTrue(all(record["relpath"].startswith(record["session_id"]) for record in lines))
             self.assertTrue(all(record["frame_size"] == [8, 8] for record in lines))
+            self.assertEqual(summary["per_split"]["train_screen"], 1)
+            self.assertEqual(summary["per_split"]["val_screen"], 1)
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
