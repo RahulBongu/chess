@@ -265,6 +265,11 @@ class ManifestBuilderTests(unittest.TestCase):
         _corners, errors = manifest.validate_corners(outside)
         self.assertTrue(any("outside the normalized frame" in error for error in errors))
 
+    def test_order_corners_normalises_shuffled_input(self):
+        points = [[0.9, 0.9], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9]]
+        ordered = manifest.order_corners(points)
+        self.assertEqual(ordered, [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]])
+
     def test_convexity_rejects_concave_quads(self):
         square = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]]
         self.assertTrue(manifest.is_convex(square))
