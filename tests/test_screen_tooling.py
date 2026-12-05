@@ -60,6 +60,23 @@ class BenchmarkHelperTests(unittest.TestCase):
 
 
 class ManifestBuilderTests(unittest.TestCase):
+    def test_load_sessions_rejects_invalid_json_and_split_values(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_sessions_load_"))
+        try:
+            (temp / "sessions.json").write_text("{not json", encoding="utf-8")
+            with self.assertRaises(manifest.FatalError):
+                manifest.load_sessions(temp)
+            (temp / "sessions.json").write_text(
+                json.dumps({"s01": "bogus"}), encoding="utf-8"
+            )
+            with self.assertRaises(manifest.FatalError):
+                manifest.load_sessions(temp)
+            (temp / "sessions.json").write_text("[]", encoding="utf-8")
+            with self.assertRaises(manifest.FatalError):
+                manifest.load_sessions(temp)
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_png_size_reads_header_only(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_pngsize_"))
         try:
