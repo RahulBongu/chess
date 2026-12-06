@@ -210,3 +210,18 @@ JSON cannot bypass the protocol. Requested splits are deduplicated before
 evaluation, preventing the same session from being counted twice.
 
 No accuracy number or production model changed.
+
+## Corpus and metric hardening (2026-12-06)
+
+- Sidecars with an unknown camera `orientation` are rejected instead of
+  silently defaulting, and `position_id` must be a plain token (no path
+  separators or padding) because it becomes a manifest key.
+- The evaluator refuses a manifest that lists the same frame twice; a duplicate
+  line would otherwise double that frame's weight in every rate.
+- `--chunk-size` below 1 is an error rather than being silently clamped.
+- Preflight blocks on malformed `--expect-*-sha256` values (not 64 hex), so a
+  truncated hash cannot look like a model mismatch.
+- The accuracy guard parses `numerator/denominator` strings and rejects a
+  numerator larger than its denominator.
+
+The audited numbers and the production model are unchanged by these guards.
