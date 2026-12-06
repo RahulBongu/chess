@@ -1083,6 +1083,13 @@ def selftest() -> int:
 # CLI
 # ---------------------------------------------------------------------------
 
+def parse_chunk_size(raw: int) -> int:
+    """A non-positive batch size would silently evaluate zero frames."""
+    if raw < 1:
+        raise FatalError(f"--chunk-size must be at least 1, got {raw}")
+    return raw
+
+
 def parse_splits(raw: str) -> list[str]:
     splits = list(dict.fromkeys(part.strip() for part in raw.split(",") if part.strip()))
     if not splits:
@@ -1190,7 +1197,7 @@ def main() -> int:
                 raise FatalError(
                     "--strict-coverage failed:\n" + "\n".join(strict_errors[:10])
                 )
-        results = run_models(selected, splits, model_paths, max(1, args.chunk_size))
+        results = run_models(selected, splits, model_paths, parse_chunk_size(args.chunk_size))
     except FatalError as error:
         print(f"FATAL {error}")
         return 2

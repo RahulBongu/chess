@@ -779,6 +779,13 @@ class EvaluatorTests(unittest.TestCase):
             ["val_screen", "train_screen"],
         )
 
+    def test_parse_chunk_size_rejects_non_positive(self):
+        self.assertEqual(evaluator.parse_chunk_size(8), 8)
+        self.assertEqual(evaluator.parse_chunk_size(1), 1)
+        for bad in (0, -3):
+            with self.assertRaises(evaluator.FatalError):
+                evaluator.parse_chunk_size(bad)
+
     def test_batch_frames_preserves_order(self):
         records = [{"i": index} for index in range(7)]
         chunks = list(evaluator.batch_frames(records, 3))
