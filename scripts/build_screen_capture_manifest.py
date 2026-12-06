@@ -214,6 +214,17 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def position_id_error(value: object) -> str | None:
+    """Position ids become manifest keys and file names, so keep them tokens."""
+    if not isinstance(value, str) or not value.strip():
+        return "position_id must be a non-empty string"
+    if value != value.strip():
+        return f"position_id {value!r} must not have leading/trailing whitespace"
+    if any(character in value for character in "/\\"):
+        return f"position_id {value!r} must not contain path separators"
+    return None
+
+
 def orientation_error(value: object) -> str | None:
     """The evaluator only knows these two camera orientations."""
     if value is None:
@@ -337,6 +348,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             orientation_problem = orientation_error(sidecar.get("orientation"))
             if orientation_problem:
                 issue.errors.append(orientation_problem)
+            position_problem = position_id_error(sidecar.get("position_id"))
+            if position_problem:
+                issue.errors.append(position_problem)
             apk_sha = sidecar.get("apk_sha256")
             if apk_sha is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_sha)):
                 issue.errors.append("apk_sha256 must be 64 lowercase hex characters")

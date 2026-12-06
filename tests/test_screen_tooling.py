@@ -247,6 +247,14 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_position_id_error_requires_a_plain_token(self):
+        self.assertIsNone(manifest.position_id_error("start"))
+        self.assertIsNone(manifest.position_id_error("after_e4"))
+        self.assertIn("non-empty", manifest.position_id_error(""))
+        self.assertIn("non-empty", manifest.position_id_error(None))
+        self.assertIn("path separators", manifest.position_id_error("a/b"))
+        self.assertIn("whitespace", manifest.position_id_error(" start"))
+
     def test_orientation_error_rejects_unknown_values(self):
         self.assertIsNone(manifest.orientation_error(None))
         self.assertIsNone(manifest.orientation_error("white_bottom"))
