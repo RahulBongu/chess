@@ -908,6 +908,12 @@ class EvaluatorTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_expected_hash_format_is_validated(self):
+        self.assertTrue(preflight.is_sha256_hex(None))
+        self.assertTrue(preflight.is_sha256_hex("A" * 64))
+        self.assertFalse(preflight.is_sha256_hex("abc"))
+        self.assertFalse(preflight.is_sha256_hex("g" * 64))
+
     def test_parse_devices_records_unauthorized_state(self):
         devices = preflight.parse_devices(
             "List of devices attached\n10BE2A1B5Q00054\tunauthorized\n\n"

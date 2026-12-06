@@ -49,6 +49,11 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def is_sha256_hex(value: str | None) -> bool:
+    """None means 'not pinned'; anything else must be a full 64-hex digest."""
+    return value is None or re.fullmatch(r"[0-9a-fA-F]{64}", str(value)) is not None
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -172,6 +177,18 @@ def evaluate_preflight(
         add("adb", "ok", "adb is available on PATH")
     else:
         add("adb", "block", "adb was not found on PATH")
+    if not is_sha256_hex(expect_model_sha256):
+        add(
+            "expected-model-format",
+            "block",
+            f"expected model SHA-256 must be 64 hex characters, got {expect_model_sha256!r}",
+        )
+    if not is_sha256_hex(expect_apk_sha256):
+        add(
+            "expected-apk-format",
+            "block",
+            f"expected APK SHA-256 must be 64 hex characters, got {expect_apk_sha256!r}",
+        )
 
     devices: list[dict] = []
     if adb_available:
