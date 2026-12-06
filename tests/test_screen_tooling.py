@@ -247,6 +247,12 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_orientation_error_rejects_unknown_values(self):
+        self.assertIsNone(manifest.orientation_error(None))
+        self.assertIsNone(manifest.orientation_error("white_bottom"))
+        self.assertIsNone(manifest.orientation_error("black_bottom"))
+        self.assertIn("orientation", manifest.orientation_error("sideways"))
+
     def test_captured_at_warning_checks_iso_timestamp(self):
         self.assertIsNone(
             manifest.captured_at_warning("2026-11-29T18:12:00+05:30")

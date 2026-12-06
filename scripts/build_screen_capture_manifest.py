@@ -44,6 +44,7 @@ from pathlib import Path
 SPLITS = {"train_screen", "val_screen", "holdout_screen"}
 SOURCE_VALUES = {"native-dump", "screencap"}
 THEMES = {"green", "brown"}
+ORIENTATIONS = {"white_bottom", "black_bottom"}
 MIN_BURST_FRAMES = 10
 # Frame corners must stay inside the sensor. A little float tolerance only.
 CORNER_EPSILON = 1e-6
@@ -213,6 +214,15 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def orientation_error(value: object) -> str | None:
+    """The evaluator only knows these two camera orientations."""
+    if value is None:
+        return None
+    if value not in ORIENTATIONS:
+        return f"orientation must be one of {sorted(ORIENTATIONS)}, got {value!r}"
+    return None
+
+
 def captured_at_warning(value: object) -> str | None:
     if value is None:
         return "captured_at is missing; burst ordering cannot be verified"
@@ -324,6 +334,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 issue.errors.append(
                     f"source must be one of {sorted(SOURCE_VALUES)}, got {source!r}"
                 )
+            orientation_problem = orientation_error(sidecar.get("orientation"))
+            if orientation_problem:
+                issue.errors.append(orientation_problem)
             apk_sha = sidecar.get("apk_sha256")
             if apk_sha is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_sha)):
                 issue.errors.append("apk_sha256 must be 64 lowercase hex characters")
