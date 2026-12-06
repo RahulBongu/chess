@@ -1389,6 +1389,15 @@ class AccuracyGuardTests(unittest.TestCase):
             },
         }
         self.assertEqual(accuracy_guard.check_report(baseline), [])
+        self.assertEqual(accuracy_guard.parse_fraction("19/32"), (19, 32))
+        self.assertIsNone(accuracy_guard.parse_fraction("19"))
+        self.assertIsNone(accuracy_guard.parse_fraction("a/32"))
+        impossible_fraction = json.loads(json.dumps(baseline))
+        impossible_fraction["results"]["universal150_prod"]["brown_start_device"]["colour"] = "32/10"
+        self.assertTrue(
+            any("numerator > denominator" in failure
+                for failure in accuracy_guard.check_report(impossible_fraction))
+        )
         tampered = json.loads(json.dumps(baseline))
         tampered["results"]["universal150_prod"]["green_start_device"]["uncertain"] = 0
         self.assertTrue(any("uncertain changed" in failure for failure in accuracy_guard.check_report(tampered)))

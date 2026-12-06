@@ -43,6 +43,16 @@ EXPECTED = {
 }
 
 
+def parse_fraction(value: object) -> tuple[int, int] | None:
+    """Parses the 'numerator/denominator' strings the benchmark emits."""
+    if not isinstance(value, str) or value.count("/") != 1:
+        return None
+    numerator, denominator = value.split("/")
+    if not (numerator.isdigit() and denominator.isdigit()):
+        return None
+    return int(numerator), int(denominator)
+
+
 def check_report(data: dict) -> list[str]:
     """Returns a list of failures; empty means the measured baseline is intact."""
     failures: list[str] = []
@@ -70,6 +80,15 @@ def check_report(data: dict) -> list[str]:
                 failures.append(
                     f"{board}.{key} changed: got {metric.get(key)!r}, expected {value!r}"
                 )
+        for key in ("occupied_exact", "colour"):
+            raw = metric.get(key)
+            if raw is None:
+                continue
+            parsed = parse_fraction(raw)
+            if parsed is None:
+                failures.append(f"{board}.{key} is not a numerator/denominator string: {raw!r}")
+            elif parsed[0] > parsed[1]:
+                failures.append(f"{board}.{key} has numerator > denominator: {raw!r}")
         if not isinstance(metric.get("board_exact"), bool):
             failures.append(f"{board}.board_exact must be a bool")
         if metric.get("board_exact") is True:
