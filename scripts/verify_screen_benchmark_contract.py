@@ -259,6 +259,8 @@ def check_tooling_contract() -> None:
         ("record must be a JSON object", "evaluator rejects non-object records"),
         ("frame_size mismatch", "evaluator verifies PNG frame size"),
         ("dict.fromkeys", "evaluator deduplicates requested splits"),
+        ("duplicate frame entry", "evaluator rejects duplicate frames"),
+        ("def parse_chunk_size(", "evaluator validates chunk size"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -281,6 +283,8 @@ def check_tooling_contract() -> None:
     check("inconsistent with White to move" in builder_text, "manifest builder validates en-passant side")
     check("precedes the previous frame" in builder_text, "manifest builder checks capture time order")
     check("different FEN" in builder_text, "manifest builder checks FEN consistency per position")
+    check("position_id must be a non-empty string" in builder_text, "manifest builder validates position ids")
+    check("ORIENTATIONS" in builder_text, "manifest builder validates camera orientation")
     check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
     check('"frame_size": sidecar.get' in builder_text, "manifest builder carries frame size")
     check('sources = sorted({str(record.get("source"))' in builder_text, "manifest builder tolerates missing sources")
@@ -321,6 +325,7 @@ def check_tooling_contract() -> None:
     check("one-shot use log" in reporter_text, "reporter requires holdout lock marker")
 
     guard_text = texts.get("accuracy guard", "")
+    check("def parse_fraction(" in guard_text, "accuracy guard parses fraction metrics")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
     check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
