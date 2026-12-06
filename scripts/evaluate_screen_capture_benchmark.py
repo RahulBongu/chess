@@ -555,6 +555,7 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
     root = capture_root.resolve()
     records = []
     errors: list[str] = []
+    seen_relpaths: dict[str, int] = {}
     for line_number, line in enumerate(manifest_path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
@@ -591,6 +592,14 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
             errors.append(f"line {line_number}: {corner_errors[0]}")
             continue
         relpath = record.get("relpath") or f"{record['session_id']}/{record.get('frame', '')}"
+        if relpath in seen_relpaths:
+            # The same frame twice would silently double its weight in every rate.
+            errors.append(
+                f"line {line_number}: duplicate frame entry {relpath!r} "
+                f"(first seen on line {seen_relpaths[relpath]})"
+            )
+            continue
+        seen_relpaths[relpath] = line_number
         frame_path = (root / relpath).resolve()
         try:
             frame_path.relative_to(root)

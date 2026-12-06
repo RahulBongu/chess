@@ -692,6 +692,15 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("sessions.json", str(split_error.exception))
 
+            duplicate_records = original_lines.splitlines()
+            manifest_path.write_text(
+                "\n".join(duplicate_records + [duplicate_records[0]]) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as duplicate_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("duplicate frame entry", str(duplicate_error.exception))
+
             size_records = [json.loads(line) for line in original_lines.splitlines()]
             size_records[0]["frame_size"] = [64, 64]
             manifest_path.write_text(
