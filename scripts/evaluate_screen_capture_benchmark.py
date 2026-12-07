@@ -47,6 +47,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import benchmark_screen_i5 as benchmark
 from build_screen_capture_manifest import (
+    ORIENTATIONS,
     SPLITS,
     png_size,
     sha256_file,
@@ -582,6 +583,11 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
             continue
         if record["split"] not in SPLITS:
             errors.append(f"line {line_number}: invalid split {record['split']!r}")
+            continue
+        if record["orientation"] not in ORIENTATIONS:
+            errors.append(
+                f"line {line_number}: invalid orientation {record['orientation']!r}"
+            )
             continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
