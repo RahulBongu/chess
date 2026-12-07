@@ -288,6 +288,7 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
     per_position_counts: dict[tuple[str, str], int] = {}
     session_last_capture: dict[str, datetime] = {}
     position_fens: dict[tuple[str, str], str] = {}
+    fen_positions: dict[tuple[str, str], str] = {}
 
     session_dirs = sorted(p for p in capture_root.iterdir() if p.is_dir())
     for session_dir in session_dirs:
@@ -414,6 +415,12 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 continue
 
             position_id = str(sidecar["position_id"])
+            previous_position = fen_positions.setdefault((session_id, fen), position_id)
+            if previous_position != position_id:
+                warnings.append(
+                    f"{frame_path}: same FEN is also labelled {previous_position!r} in "
+                    f"{session_id}; one board must not have two position ids"
+                )
             captured_at = sidecar.get("captured_at")
             if captured_at:
                 try:
