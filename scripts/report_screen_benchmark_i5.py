@@ -92,9 +92,10 @@ def metric_row(model: str, data: dict | None) -> str:
     gate = frame.get("start_gate") or {}
     burst = (data.get("burst") or {}).get("summary") or {}
     burst_gate = burst.get("start_gate") or {}
+    safe_model = str(model).replace("|", "\\|")
     return "| " + " | ".join(
         [
-            f"`{model}`",
+            f"`{safe_model}`",
             count(frame.get("frames")),
             rate(frame.get("per_square_exact_rate")),
             count(frame.get("board_exact")),

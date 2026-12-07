@@ -1375,6 +1375,9 @@ class ReportTests(unittest.TestCase):
         row = reporter.metric_row("universal150_prod", None)
         self.assertTrue(row.startswith("| `universal150_prod`"))
         self.assertIn("n/a", row)
+        escaped = reporter.metric_row("a|b", None)
+        self.assertIn("a\\|b", escaped)
+        self.assertNotIn("| `a|b`", escaped)
 
     def test_rate_and_count_format_missing_values(self):
         self.assertEqual(reporter.rate(None), "n/a")
