@@ -225,3 +225,20 @@ No accuracy number or production model changed.
   numerator larger than its denominator.
 
 The audited numbers and the production model are unchanged by these guards.
+
+## Label and argument guards (2026-12-07)
+
+- `device` must be a non-empty string and `frame` a bare file name, so a
+  manifest cannot smuggle a path into the frame list.
+- One board labelled with two `position_id` values in the same session is
+  warned about; both would be evaluated as if they were different positions.
+- The evaluator rejects unknown `orientation` values and non-integer
+  `frame_size` before inference instead of failing deep inside sampling.
+- The accuracy guard validates per-class recall fractions as well as the
+  summary counts.
+- Preflight rejects an empty or whitespace-containing serial/package, and a
+  package without a dot, before running adb.
+- Decision JSON carries the coverage warnings next to the verdict.
+- Markdown metric rows escape `|` so a model name cannot break the table.
+
+No accuracy figure, model or threshold changed.
