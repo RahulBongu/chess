@@ -247,6 +247,12 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_device_error_requires_a_real_string(self):
+        self.assertIsNone(manifest.device_error("10BE2A1B5Q00054"))
+        self.assertIn("non-empty", manifest.device_error(""))
+        self.assertIn("non-empty", manifest.device_error(123))
+        self.assertIn("non-empty", manifest.device_error(None))
+
     def test_position_id_error_requires_a_plain_token(self):
         self.assertIsNone(manifest.position_id_error("start"))
         self.assertIsNone(manifest.position_id_error("after_e4"))

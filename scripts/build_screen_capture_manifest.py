@@ -214,6 +214,13 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def device_error(value: object) -> str | None:
+    """The device id is quoted in every result, so it must be a real string."""
+    if not isinstance(value, str) or not value.strip():
+        return "device must be a non-empty string"
+    return None
+
+
 def position_id_error(value: object) -> str | None:
     """Position ids become manifest keys and file names, so keep them tokens."""
     if not isinstance(value, str) or not value.strip():
@@ -351,6 +358,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             position_problem = position_id_error(sidecar.get("position_id"))
             if position_problem:
                 issue.errors.append(position_problem)
+            device_problem = device_error(sidecar.get("device"))
+            if device_problem:
+                issue.errors.append(device_problem)
             apk_sha = sidecar.get("apk_sha256")
             if apk_sha is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_sha)):
                 issue.errors.append("apk_sha256 must be 64 lowercase hex characters")
