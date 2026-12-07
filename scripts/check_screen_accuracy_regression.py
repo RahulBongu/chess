@@ -89,6 +89,12 @@ def check_report(data: dict) -> list[str]:
                 failures.append(f"{board}.{key} is not a numerator/denominator string: {raw!r}")
             elif parsed[0] > parsed[1]:
                 failures.append(f"{board}.{key} has numerator > denominator: {raw!r}")
+        for class_name, raw in (metric.get("per_class_recall") or {}).items():
+            parsed = parse_fraction(raw)
+            if parsed is None or parsed[0] > parsed[1]:
+                failures.append(
+                    f"{board}.per_class_recall[{class_name}] is invalid: {raw!r}"
+                )
         if not isinstance(metric.get("board_exact"), bool):
             failures.append(f"{board}.board_exact must be a bool")
         if metric.get("board_exact") is True:

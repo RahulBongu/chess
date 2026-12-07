@@ -1470,6 +1470,14 @@ class AccuracyGuardTests(unittest.TestCase):
             any("numerator > denominator" in failure
                 for failure in accuracy_guard.check_report(impossible_fraction))
         )
+        bad_recall = json.loads(json.dumps(baseline))
+        bad_recall["results"]["universal150_prod"]["brown_start_device"]["per_class_recall"] = {
+            "white_king": "2/1",
+            "black_queen": "oops",
+        }
+        recall_failures = accuracy_guard.check_report(bad_recall)
+        self.assertTrue(any("white_king" in failure for failure in recall_failures))
+        self.assertTrue(any("black_queen" in failure for failure in recall_failures))
         tampered = json.loads(json.dumps(baseline))
         tampered["results"]["universal150_prod"]["green_start_device"]["uncertain"] = 0
         self.assertTrue(any("uncertain changed" in failure for failure in accuracy_guard.check_report(tampered)))
