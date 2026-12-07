@@ -247,6 +247,13 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_frame_name_error_rejects_paths(self):
+        self.assertIsNone(manifest.frame_name_error(None))
+        self.assertIsNone(manifest.frame_name_error("f000.png"))
+        self.assertIn("bare file name", manifest.frame_name_error("s01/f000.png"))
+        self.assertIn("bare file name", manifest.frame_name_error("s01\\f000.png"))
+        self.assertIn("non-empty", manifest.frame_name_error(""))
+
     def test_device_error_requires_a_real_string(self):
         self.assertIsNone(manifest.device_error("10BE2A1B5Q00054"))
         self.assertIn("non-empty", manifest.device_error(""))

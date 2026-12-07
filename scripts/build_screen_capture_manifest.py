@@ -214,6 +214,17 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def frame_name_error(value: object) -> str | None:
+    """`frame` is joined into relpath, so it must be a bare file name."""
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value:
+        return "frame must be a non-empty file name"
+    if Path(value).name != value:
+        return f"frame {value!r} must be a bare file name without path separators"
+    return None
+
+
 def device_error(value: object) -> str | None:
     """The device id is quoted in every result, so it must be a real string."""
     if not isinstance(value, str) or not value.strip():
@@ -307,7 +318,10 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                 issue.errors.append(f"sidecar session_id {sidecar.get('session_id')!r} != directory {session_id!r}")
             if sidecar.get("split") != split:
                 issue.errors.append(f"sidecar split {sidecar.get('split')!r} != sessions.json {split!r}")
-            if sidecar.get("frame") not in (None, frame_path.name):
+            frame_problem = frame_name_error(sidecar.get("frame"))
+            if frame_problem:
+                issue.errors.append(frame_problem)
+            elif sidecar.get("frame") not in (None, frame_path.name):
                 issue.errors.append(f"sidecar frame {sidecar.get('frame')!r} != {frame_path.name!r}")
 
             fen = str(sidecar.get("fen", "")).strip()
