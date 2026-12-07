@@ -54,6 +54,22 @@ def is_sha256_hex(value: str | None) -> bool:
     return value is None or re.fullmatch(r"[0-9a-fA-F]{64}", str(value)) is not None
 
 
+def argument_errors(serial: str, package: str) -> list[str]:
+    """Catch obvious CLI typos before they turn into confusing adb errors."""
+    errors: list[str] = []
+    if not serial or not serial.strip():
+        errors.append("serial must be non-empty")
+    elif any(character.isspace() for character in serial):
+        errors.append(f"serial {serial!r} must not contain whitespace")
+    if not package or not package.strip():
+        errors.append("package must be non-empty")
+    elif any(character.isspace() for character in package):
+        errors.append(f"package {package!r} must not contain whitespace")
+    elif "." not in package:
+        errors.append(f"package {package!r} does not look like an Android package")
+    return errors
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -177,6 +193,8 @@ def evaluate_preflight(
         add("adb", "ok", "adb is available on PATH")
     else:
         add("adb", "block", "adb was not found on PATH")
+    for problem in argument_errors(serial, package):
+        add("arguments", "block", problem)
     if not is_sha256_hex(expect_model_sha256):
         add(
             "expected-model-format",

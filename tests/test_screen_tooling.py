@@ -971,6 +971,13 @@ class EvaluatorTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_argument_errors_reject_obvious_typos(self):
+        self.assertEqual(preflight.argument_errors("10BE2A1B5Q00054", preflight.PACKAGE), [])
+        self.assertTrue(preflight.argument_errors("", preflight.PACKAGE))
+        self.assertTrue(preflight.argument_errors("bad serial", preflight.PACKAGE))
+        self.assertTrue(preflight.argument_errors("serial", "not a package"))
+        self.assertTrue(preflight.argument_errors("serial", "nodots"))
+
     def test_expected_hash_format_is_validated(self):
         self.assertTrue(preflight.is_sha256_hex(None))
         self.assertTrue(preflight.is_sha256_hex("A" * 64))
