@@ -261,6 +261,8 @@ def check_tooling_contract() -> None:
         ("dict.fromkeys", "evaluator deduplicates requested splits"),
         ("duplicate frame entry", "evaluator rejects duplicate frames"),
         ("def parse_chunk_size(", "evaluator validates chunk size"),
+        ("invalid orientation", "evaluator validates orientation early"),
+        ("positive integers", "evaluator requires integer frame sizes"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -285,6 +287,9 @@ def check_tooling_contract() -> None:
     check("different FEN" in builder_text, "manifest builder checks FEN consistency per position")
     check("position_id must be a non-empty string" in builder_text, "manifest builder validates position ids")
     check("ORIENTATIONS" in builder_text, "manifest builder validates camera orientation")
+    check("two position ids" in builder_text, "manifest builder flags FEN label reuse")
+    check("bare file name" in builder_text, "manifest builder validates frame names")
+    check("device must be a non-empty string" in builder_text, "manifest builder validates device ids")
     check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
     check('"frame_size": sidecar.get' in builder_text, "manifest builder carries frame size")
     check('sources = sorted({str(record.get("source"))' in builder_text, "manifest builder tolerates missing sources")
@@ -301,6 +306,7 @@ def check_tooling_contract() -> None:
         ('"--fail-on-warning"', "preflight strict CI mode present"),
         ("def safe_adb(", "preflight survives mid-run adb failures"),
         ("capture-root-writable", "preflight checks host capture root writability"),
+        ("def argument_errors(", "preflight validates CLI arguments"),
     ):
         check(snippet in preflight_text, label)
 
@@ -326,6 +332,7 @@ def check_tooling_contract() -> None:
 
     guard_text = texts.get("accuracy guard", "")
     check("def parse_fraction(" in guard_text, "accuracy guard parses fraction metrics")
+    check("per_class_recall[" in guard_text, "accuracy guard validates per-class recall")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
     check('"--require"' in guard_text, "accuracy guard has a strict CI mode")
