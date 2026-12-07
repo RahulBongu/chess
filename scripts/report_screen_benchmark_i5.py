@@ -191,6 +191,7 @@ def decision_payload(report: dict) -> dict:
         "source": report.get("source"),
         "splits": report.get("splits", []),
         "models": report.get("models", {}),
+        "coverage_warnings": report.get("coverage_warnings", []),
         "holdout_used_once": bool(report.get("holdout")),
         "thresholds": report.get("thresholds", {}),
         "verdict": verdict,

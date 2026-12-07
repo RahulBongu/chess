@@ -1399,6 +1399,12 @@ class ReportTests(unittest.TestCase):
         }
         payload = reporter.decision_payload(report)
         self.assertTrue(payload["holdout_used_once"])
+        self.assertEqual(payload["coverage_warnings"], [])
+        report_with_warnings = dict(report, coverage_warnings=["theme=brown missing"])
+        self.assertEqual(
+            reporter.decision_payload(report_with_warnings)["coverage_warnings"],
+            ["theme=brown missing"],
+        )
         self.assertEqual(payload["splits"], ["holdout_screen"])
         self.assertEqual(payload["thresholds"], {"start_max_uncertain": 3})
 
