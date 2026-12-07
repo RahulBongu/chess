@@ -754,6 +754,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("duplicate frame entry", str(duplicate_error.exception))
 
+            bad_size_records = [json.loads(line) for line in original_lines.splitlines()]
+            bad_size_records[0]["frame_size"] = ["8", "8"]
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in bad_size_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as type_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("positive integers", str(type_error.exception))
+
             size_records = [json.loads(line) for line in original_lines.splitlines()]
             size_records[0]["frame_size"] = [64, 64]
             manifest_path.write_text(

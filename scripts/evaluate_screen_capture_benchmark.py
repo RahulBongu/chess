@@ -616,9 +616,21 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
             errors.append(f"line {line_number}: frame not found: {relpath}")
             continue
         declared_size = record.get("frame_size")
-        if declared_size:
+        if declared_size is not None:
+            if (
+                not isinstance(declared_size, (list, tuple))
+                or len(declared_size) != 2
+                or any(
+                    isinstance(value, bool) or not isinstance(value, int) or value <= 0
+                    for value in declared_size
+                )
+            ):
+                errors.append(
+                    f"line {line_number}: frame_size must be [width, height] positive integers"
+                )
+                continue
             actual = png_size(frame_path)
-            if actual is None or [int(declared_size[0]), int(declared_size[1])] != list(actual):
+            if actual is None or list(declared_size) != list(actual):
                 errors.append(f"line {line_number}: frame_size mismatch for {relpath}")
                 continue
         expected_hash = record.get("sha256")
