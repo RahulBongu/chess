@@ -593,6 +593,9 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
                 f"line {line_number}: invalid orientation {record['orientation']!r}"
             )
             continue
+        if not isinstance(record["source"], str) or record["source"] not in SOURCE_VALUES:
+            errors.append(f"line {line_number}: invalid source {record['source']!r}")
+            continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
             errors.append(f"line {line_number}: {feature_errors[0]}")

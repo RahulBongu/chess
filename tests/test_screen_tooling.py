@@ -786,6 +786,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            source_records = [json.loads(line) for line in original_lines.splitlines()]
+            source_records[0]["source"] = "screencap_jpeg"
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in source_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as source_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("invalid source", str(source_error.exception))
+
             orientation_records = [json.loads(line) for line in original_lines.splitlines()]
             orientation_records[0]["orientation"] = "sideways"
             manifest_path.write_text(
