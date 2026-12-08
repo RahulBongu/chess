@@ -243,6 +243,12 @@ def position_id_error(value: object) -> str | None:
     return None
 
 
+def session_id_error(value: object) -> str | None:
+    """Session ids become directory names, so they follow the position-id rules."""
+    problem = position_id_error(value)
+    return None if problem is None else problem.replace("position_id", "session_id")
+
+
 def orientation_error(value: object) -> str | None:
     """The evaluator only knows these two camera orientations."""
     if value is None:
@@ -273,6 +279,9 @@ def load_sessions(root: Path) -> dict[str, str]:
     if not isinstance(data, dict):
         raise FatalError("sessions.json must map session_id -> split")
     for session, split in data.items():
+        session_problem = session_id_error(session)
+        if session_problem:
+            raise FatalError(session_problem)
         if split not in SPLITS:
             raise FatalError(f"session {session}: split must be one of {sorted(SPLITS)}, got {split!r}")
     return data

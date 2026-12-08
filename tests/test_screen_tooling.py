@@ -74,6 +74,12 @@ class ManifestBuilderTests(unittest.TestCase):
             (temp / "sessions.json").write_text("[]", encoding="utf-8")
             with self.assertRaises(manifest.FatalError):
                 manifest.load_sessions(temp)
+            (temp / "sessions.json").write_text(
+                json.dumps({"bad/session": "train_screen"}), encoding="utf-8"
+            )
+            with self.assertRaises(manifest.FatalError) as token_error:
+                manifest.load_sessions(temp)
+            self.assertIn("session_id", str(token_error.exception))
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
@@ -297,6 +303,11 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("non-empty", manifest.position_id_error(None))
         self.assertIn("path separators", manifest.position_id_error("a/b"))
         self.assertIn("whitespace", manifest.position_id_error(" start"))
+
+    def test_session_id_error_reuses_token_rules(self):
+        self.assertIsNone(manifest.session_id_error("s01"))
+        self.assertIn("session_id", manifest.session_id_error(""))
+        self.assertIn("session_id", manifest.session_id_error("s/01"))
 
     def test_orientation_error_rejects_unknown_values(self):
         self.assertIsNone(manifest.orientation_error(None))
