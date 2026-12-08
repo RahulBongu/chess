@@ -73,7 +73,14 @@ def check_report(data: dict) -> list[str]:
             continue
         for key in rate_keys:
             value = metric.get(key)
-            if value is not None and not 0.0 <= float(value) <= 1.0:
+            if value is None:
+                continue
+            try:
+                numeric = float(value)
+            except (TypeError, ValueError):
+                failures.append(f"{board}.{key} is not numeric: {value!r}")
+                continue
+            if not 0.0 <= numeric <= 1.0:
                 failures.append(f"{board}.{key} outside [0,1]: {value!r}")
         for key, value in expected.items():
             if metric.get(key) != value:

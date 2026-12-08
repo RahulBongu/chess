@@ -1617,6 +1617,11 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertTrue(
             any("outside [0,1]" in failure for failure in accuracy_guard.check_report(bad_rate))
         )
+        text_rate = json.loads(json.dumps(baseline))
+        text_rate["results"]["universal150_prod"]["brown_start_device"]["occupancy_rate"] = "high"
+        self.assertTrue(
+            any("is not numeric" in failure for failure in accuracy_guard.check_report(text_rate))
+        )
         candidate_missing_board = json.loads(json.dumps(baseline))
         candidate_missing_board["results"]["candidate"] = {
             "brown_start_device": {"per_square_exact_n": 30}
