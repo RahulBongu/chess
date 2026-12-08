@@ -776,6 +776,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("sessions.json", str(split_error.exception))
 
+            position_records = [json.loads(line) for line in original_lines.splitlines()]
+            position_records[0]["position_id"] = ""
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in position_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as position_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("position_id must be a non-empty string", str(position_error.exception))
+
             orientation_records = [json.loads(line) for line in original_lines.splitlines()]
             orientation_records[0]["orientation"] = "sideways"
             manifest_path.write_text(

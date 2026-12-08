@@ -585,6 +585,9 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if record["split"] not in SPLITS:
             errors.append(f"line {line_number}: invalid split {record['split']!r}")
             continue
+        if not isinstance(record["position_id"], str) or not record["position_id"].strip():
+            errors.append(f"line {line_number}: position_id must be a non-empty string")
+            continue
         if record["orientation"] not in ORIENTATIONS:
             errors.append(
                 f"line {line_number}: invalid orientation {record['orientation']!r}"
