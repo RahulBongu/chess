@@ -72,7 +72,7 @@ def validate_report(report: object) -> list[str]:
             if not isinstance(entry, dict):
                 errors.append(f"{split}/{model} must be an object")
                 continue
-            for key in ("frame_weighted", "cell_weighted"):
+            for key in ("frame_weighted", "cell_weighted", "burst"):
                 if key in entry and entry[key] is not None and not isinstance(entry[key], dict):
                     errors.append(f"{split}/{model}.{key} must be an object")
     return errors
