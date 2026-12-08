@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -601,6 +602,10 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
             continue
         if not isinstance(record["device"], str) or not record["device"].strip():
             errors.append(f"line {line_number}: device must be a non-empty string")
+            continue
+        apk_digest = record.get("apk_sha256")
+        if apk_digest is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_digest)):
+            errors.append(f"line {line_number}: apk_sha256 must be 64 lowercase hex characters")
             continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:

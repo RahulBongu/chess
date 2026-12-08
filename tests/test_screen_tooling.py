@@ -786,6 +786,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            apk_records = [json.loads(line) for line in original_lines.splitlines()]
+            apk_records[0]["apk_sha256"] = "not-a-hash"
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in apk_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as apk_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("apk_sha256 must be 64 lowercase hex", str(apk_error.exception))
+
             device_records = [json.loads(line) for line in original_lines.splitlines()]
             device_records[0]["device"] = ""
             manifest_path.write_text(
