@@ -326,6 +326,7 @@ def check_tooling_contract() -> None:
     check("def promotion_verdict(" in reporter_text, "reporter promotion rule present")
     check('"--decision-json"' in reporter_text, "reporter machine-readable decision present")
     check("def validate_report(" in reporter_text, "reporter validates evaluator JSON")
+    check("except (TypeError, ValueError)" in reporter_text, "reporter tolerates malformed rates")
     check("def required_report_fields(" in reporter_text, "reporter requires provenance fields")
     check("milestone must be 5.4I.5" in reporter_text, "reporter pins the milestone tag")
     check("entry is None" in reporter_text, "reporter tolerates empty model entries")
