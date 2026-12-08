@@ -263,6 +263,10 @@ def check_tooling_contract() -> None:
         ("def parse_chunk_size(", "evaluator validates chunk size"),
         ("invalid orientation", "evaluator validates orientation early"),
         ("positive integers", "evaluator requires integer frame sizes"),
+        ("position_id must be a non-empty string", "evaluator checks position ids"),
+        ("invalid source", "evaluator checks capture sources"),
+        ("session_id must be a non-empty string", "evaluator checks session ids"),
+        ("apk_sha256 must be 64 lowercase hex", "evaluator checks APK hash format"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -289,6 +293,7 @@ def check_tooling_contract() -> None:
     check("ORIENTATIONS" in builder_text, "manifest builder validates camera orientation")
     check("two position ids" in builder_text, "manifest builder flags FEN label reuse")
     check("bare file name" in builder_text, "manifest builder validates frame names")
+    check("def session_id_error(" in builder_text, "manifest builder validates session ids")
     check("device must be a non-empty string" in builder_text, "manifest builder validates device ids")
     check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
     check('"frame_size": sidecar.get' in builder_text, "manifest builder carries frame size")
@@ -307,6 +312,7 @@ def check_tooling_contract() -> None:
         ("def safe_adb(", "preflight survives mid-run adb failures"),
         ("capture-root-writable", "preflight checks host capture root writability"),
         ("def argument_errors(", "preflight validates CLI arguments"),
+        ("def session_id_error(", "preflight validates session ids"),
     ):
         check(snippet in preflight_text, label)
 
@@ -326,12 +332,14 @@ def check_tooling_contract() -> None:
     check("lack wrong-colour diagnostics" in reporter_text, "reporter blocks promotion without safety data")
     check("holdout_used_once" in reporter_text, "reporter records holdout one-shot status")
     check('"thresholds": report.get' in reporter_text, "reporter records pinned thresholds")
+    check('"frame_weighted", "cell_weighted", "burst"' in reporter_text, "reporter validates burst metrics shape")
     check('"splits", "models"' in reporter_text, "reporter validates top-level field types")
     check("unknown split" in reporter_text, "reporter rejects unknown split keys")
     check("one-shot use log" in reporter_text, "reporter requires holdout lock marker")
 
     guard_text = texts.get("accuracy guard", "")
     check("def parse_fraction(" in guard_text, "accuracy guard parses fraction metrics")
+    check("is not numeric" in guard_text, "accuracy guard rejects non-numeric rates")
     check("per_class_recall[" in guard_text, "accuracy guard validates per-class recall")
     check('"brown_start_device"' in guard_text, "accuracy guard pins brown baseline")
     check('"green_start_device"' in guard_text, "accuracy guard pins green baseline")
