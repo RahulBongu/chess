@@ -599,6 +599,9 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if not isinstance(record["session_id"], str) or not record["session_id"].strip():
             errors.append(f"line {line_number}: session_id must be a non-empty string")
             continue
+        if not isinstance(record["device"], str) or not record["device"].strip():
+            errors.append(f"line {line_number}: device must be a non-empty string")
+            continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
             errors.append(f"line {line_number}: {feature_errors[0]}")

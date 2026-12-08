@@ -786,6 +786,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            device_records = [json.loads(line) for line in original_lines.splitlines()]
+            device_records[0]["device"] = ""
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in device_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as device_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("device must be a non-empty string", str(device_error.exception))
+
             session_records = [json.loads(line) for line in original_lines.splitlines()]
             session_records[0]["session_id"] = ""
             manifest_path.write_text(
