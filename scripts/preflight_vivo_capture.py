@@ -54,6 +54,16 @@ def is_sha256_hex(value: str | None) -> bool:
     return value is None or re.fullmatch(r"[0-9a-fA-F]{64}", str(value)) is not None
 
 
+def session_id_error(value: object) -> str | None:
+    if not isinstance(value, str) or not value.strip():
+        return "session id must be a non-empty string"
+    if value != value.strip():
+        return f"session id {value!r} must not have padding whitespace"
+    if any(character in value for character in "/\\"):
+        return f"session id {value!r} must not contain path separators"
+    return None
+
+
 def argument_errors(serial: str, package: str) -> list[str]:
     """Catch obvious CLI typos before they turn into confusing adb errors."""
     errors: list[str] = []
@@ -367,6 +377,15 @@ def evaluate_preflight(
                 add("session-dirs", "block", f"missing session directories: {missing_dirs}")
             else:
                 add("sessions-json", "ok", f"{len(sessions)} sessions: {sessions}")
+            bad_tokens = [
+                session for session in sessions if session_id_error(session)
+            ]
+            if bad_tokens:
+                add(
+                    "session-id-format",
+                    "block",
+                    f"session ids are not plain tokens: {bad_tokens}",
+                )
         except (json.JSONDecodeError, ValueError) as error:
             add("sessions-json", "block", f"invalid {sessions_path}: {error}")
     if capture_root.is_dir():

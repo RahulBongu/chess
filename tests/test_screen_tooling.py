@@ -1075,6 +1075,11 @@ class EvaluatorTests(unittest.TestCase):
 
 
 class PreflightTests(unittest.TestCase):
+    def test_preflight_session_id_error_rejects_paths(self):
+        self.assertIsNone(preflight.session_id_error("s01"))
+        self.assertIn("non-empty", preflight.session_id_error(""))
+        self.assertIn("path separators", preflight.session_id_error("s/01"))
+
     def test_argument_errors_reject_obvious_typos(self):
         self.assertEqual(preflight.argument_errors("10BE2A1B5Q00054", preflight.PACKAGE), [])
         self.assertTrue(preflight.argument_errors("", preflight.PACKAGE))
