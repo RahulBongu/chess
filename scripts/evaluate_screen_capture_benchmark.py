@@ -557,6 +557,7 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
     records = []
     errors: list[str] = []
     seen_relpaths: dict[str, int] = {}
+    seen_hashes: dict[str, str] = {}
     for line_number, line in enumerate(manifest_path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
@@ -633,10 +634,19 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
             if actual is None or list(declared_size) != list(actual):
                 errors.append(f"line {line_number}: frame_size mismatch for {relpath}")
                 continue
+        actual_hash = sha256_file(frame_path)
         expected_hash = record.get("sha256")
-        if expected_hash and sha256_file(frame_path) != expected_hash:
+        if expected_hash and actual_hash != expected_hash:
             errors.append(f"line {line_number}: frame hash changed since manifest build: {relpath}")
             continue
+        if actual_hash in seen_hashes:
+            # Identical bytes under two names would count one board twice.
+            errors.append(
+                f"line {line_number}: duplicate frame content {relpath!r} "
+                f"(same bytes as {seen_hashes[actual_hash]!r})"
+            )
+            continue
+        seen_hashes[actual_hash] = relpath
         record["_path"] = frame_path
         records.append(record)
     errors.extend(validate_manifest_sessions(records, root))

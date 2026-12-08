@@ -786,6 +786,19 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("invalid orientation", str(orientation_error.exception))
 
+            copy_frame = session / "f001.png"
+            shutil.copyfile(frame, copy_frame)
+            copy_record = json.loads(original_lines.splitlines()[0])
+            copy_record.pop("sha256", None)
+            copy_record["frame"] = copy_frame.name
+            copy_record["relpath"] = f"s01/{copy_frame.name}"
+            manifest_path.write_text(
+                original_lines + json.dumps(copy_record) + "\n", encoding="utf-8"
+            )
+            with self.assertRaises(evaluator.FatalError) as content_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("duplicate frame content", str(content_error.exception))
+
             duplicate_records = original_lines.splitlines()
             manifest_path.write_text(
                 "\n".join(duplicate_records + [duplicate_records[0]]) + "\n",
