@@ -1497,6 +1497,7 @@ class ReportTests(unittest.TestCase):
 
     def test_rate_and_count_format_missing_values(self):
         self.assertEqual(reporter.rate(None), "n/a")
+        self.assertEqual(reporter.rate("broken"), "n/a")
         self.assertEqual(reporter.rate(0.87654), "0.8765")
         self.assertEqual(reporter.count(None), "n/a")
         self.assertEqual(reporter.count("51/64"), "51/64")

@@ -79,7 +79,12 @@ def validate_report(report: object) -> list[str]:
 
 
 def rate(value) -> str:
-    return "n/a" if value is None else f"{float(value):.4f}"
+    if value is None:
+        return "n/a"
+    try:
+        return f"{float(value):.4f}"
+    except (TypeError, ValueError):
+        return "n/a"
 
 
 def count(value) -> str:
