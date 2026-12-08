@@ -436,6 +436,13 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
                     stamp = datetime.fromisoformat(str(captured_at))
                 except ValueError:
                     stamp = None
+                if stamp is not None and stamp.tzinfo is None:
+                    # Mixing naive and aware stamps raises on comparison, and a
+                    # naive stamp cannot be ordered against the device clock.
+                    warnings.append(
+                        f"{frame_path}: captured_at has no timezone; order not checked"
+                    )
+                    stamp = None
                 if stamp is not None:
                     previous = session_last_capture.get(session_id)
                     if previous is not None and stamp < previous:
