@@ -242,3 +242,17 @@ The audited numbers and the production model are unchanged by these guards.
 - Markdown metric rows escape `|` so a model name cannot break the table.
 
 No accuracy figure, model or threshold changed.
+
+## Identity and input guards (2026-12-08)
+
+- Session ids must be plain tokens in both the capture manifest and preflight;
+  they become directory names.
+- Capture timestamps without a timezone are reported but not compared; mixing
+  naive and aware times would otherwise raise during burst ordering.
+- The evaluator rejects duplicate frame bytes even when the file names differ,
+  and requires non-empty session/position/device ids, a valid source, and a
+  64-hex APK hash on every record.
+- Reports validate the burst metrics object as well as frame/cell weighted.
+- The accuracy guard rejects non-numeric rates, not just out-of-range ones.
+
+The audited numbers and production model are unchanged.
