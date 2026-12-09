@@ -214,6 +214,14 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def distance_error(value: object) -> str | None:
+    if value is None:
+        return "distance is required"
+    if value not in ("near", "nominal", "far"):
+        return f"distance must be near/nominal/far, got {value!r}"
+    return None
+
+
 def angle_error(value: object) -> str | None:
     if value is None:
         return "angle_deg is required"
@@ -411,9 +419,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             brightness_problem = brightness_error(sidecar.get("brightness_pct"))
             if brightness_problem:
                 issue.errors.append(brightness_problem)
-            distance = sidecar.get("distance")
-            if distance is not None and distance not in ("near", "nominal", "far"):
-                issue.errors.append(f"distance must be near/nominal/far, got {distance!r}")
+            distance_problem = distance_error(sidecar.get("distance"))
+            if distance_problem:
+                issue.errors.append(distance_problem)
             angle_problem = angle_error(sidecar.get("angle_deg"))
             if angle_problem:
                 issue.errors.append(angle_problem)

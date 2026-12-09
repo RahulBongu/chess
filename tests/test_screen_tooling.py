@@ -320,6 +320,13 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("bare file name", manifest.frame_name_error("s01\\f000.png"))
         self.assertIn("non-empty", manifest.frame_name_error(""))
 
+    def test_distance_error_requires_declared_value(self):
+        self.assertIsNone(manifest.distance_error("near"))
+        self.assertIsNone(manifest.distance_error("nominal"))
+        self.assertIsNone(manifest.distance_error("far"))
+        self.assertIn("required", manifest.distance_error(None))
+        self.assertIn("near/nominal/far", manifest.distance_error("close"))
+
     def test_angle_error_validates_range_and_type(self):
         self.assertIsNone(manifest.angle_error(-20))
         self.assertIsNone(manifest.angle_error(15))
