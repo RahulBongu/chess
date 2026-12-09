@@ -214,6 +214,16 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def angle_error(value: object) -> str | None:
+    if value is None:
+        return "angle_deg is required"
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return f"angle_deg must be numeric, got {value!r}"
+    if not -180 <= float(value) <= 180:
+        return f"angle_deg must be within -180..180, got {value!r}"
+    return None
+
+
 def brightness_error(value: object) -> str | None:
     if value is None:
         return "brightness_pct is required"
@@ -404,11 +414,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             distance = sidecar.get("distance")
             if distance is not None and distance not in ("near", "nominal", "far"):
                 issue.errors.append(f"distance must be near/nominal/far, got {distance!r}")
-            angle = sidecar.get("angle_deg")
-            if angle is not None and (
-                isinstance(angle, bool) or not isinstance(angle, (int, float))
-            ):
-                issue.errors.append(f"angle_deg must be numeric, got {angle!r}")
+            angle_problem = angle_error(sidecar.get("angle_deg"))
+            if angle_problem:
+                issue.errors.append(angle_problem)
             theme = sidecar.get("theme")
             if theme not in THEMES:
                 warnings.append(

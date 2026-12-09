@@ -320,6 +320,13 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("bare file name", manifest.frame_name_error("s01\\f000.png"))
         self.assertIn("non-empty", manifest.frame_name_error(""))
 
+    def test_angle_error_validates_range_and_type(self):
+        self.assertIsNone(manifest.angle_error(-20))
+        self.assertIsNone(manifest.angle_error(15))
+        self.assertIn("required", manifest.angle_error(None))
+        self.assertIn("numeric", manifest.angle_error(True))
+        self.assertIn("-180..180", manifest.angle_error(181))
+
     def test_brightness_error_validates_range_and_type(self):
         self.assertIsNone(manifest.brightness_error(70))
         self.assertIsNone(manifest.brightness_error(0))
