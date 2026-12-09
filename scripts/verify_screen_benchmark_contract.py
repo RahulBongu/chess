@@ -267,6 +267,10 @@ def check_tooling_contract() -> None:
         ("invalid source", "evaluator checks capture sources"),
         ("session_id must be a non-empty string", "evaluator checks session ids"),
         ("apk_sha256 must be 64 lowercase hex", "evaluator checks APK hash format"),
+        ("theme must be one of", "evaluator checks board theme"),
+        ("distance must be near/nominal/far", "evaluator checks distance"),
+        ("brightness_pct must be 0-100", "evaluator checks brightness"),
+        ("angle_deg must be within -180..180", "evaluator checks camera angle"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
@@ -294,6 +298,9 @@ def check_tooling_contract() -> None:
     check("two position ids" in builder_text, "manifest builder flags FEN label reuse")
     check("bare file name" in builder_text, "manifest builder validates frame names")
     check("def session_id_error(" in builder_text, "manifest builder validates session ids")
+    check("def brightness_error(" in builder_text, "manifest builder validates brightness")
+    check("def angle_error(" in builder_text, "manifest builder validates angle")
+    check("def distance_error(" in builder_text, "manifest builder validates distance")
     check("device must be a non-empty string" in builder_text, "manifest builder validates device ids")
     check("is not one of {sorted(THEMES)}" in builder_text, "manifest builder warns on unknown themes")
     check('"frame_size": sidecar.get' in builder_text, "manifest builder carries frame size")
