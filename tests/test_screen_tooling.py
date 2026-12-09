@@ -809,6 +809,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            distance_records = [json.loads(line) for line in original_lines.splitlines()]
+            distance_records[0]["distance"] = "macro"
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in distance_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as distance_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("distance must be near/nominal/far", str(distance_error.exception))
+
             theme_records = [json.loads(line) for line in original_lines.splitlines()]
             theme_records[0]["theme"] = "purple"
             manifest_path.write_text(

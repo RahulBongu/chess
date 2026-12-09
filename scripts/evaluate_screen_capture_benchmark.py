@@ -612,6 +612,10 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if theme not in THEMES:
             errors.append(f"line {line_number}: theme must be one of {sorted(THEMES)}")
             continue
+        distance = record.get("distance")
+        if distance not in ("near", "nominal", "far"):
+            errors.append(f"line {line_number}: distance must be near/nominal/far")
+            continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
             errors.append(f"line {line_number}: {feature_errors[0]}")
