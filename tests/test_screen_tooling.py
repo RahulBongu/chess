@@ -327,6 +327,16 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("required", manifest.distance_error(None))
         self.assertIn("near/nominal/far", manifest.distance_error("close"))
 
+    def test_condition_domains_match_across_tools(self):
+        self.assertEqual(
+            manifest.SOURCE_VALUES | {"near", "nominal", "far"},
+            {"native-dump", "screencap", "near", "nominal", "far"},
+        )
+        self.assertIsNone(manifest.distance_error("far"))
+        self.assertEqual(
+            manifest.SPLITS, {"train_screen", "val_screen", "holdout_screen"}
+        )
+
     def test_angle_error_validates_range_and_type(self):
         self.assertIsNone(manifest.angle_error(-20))
         self.assertIsNone(manifest.angle_error(15))
