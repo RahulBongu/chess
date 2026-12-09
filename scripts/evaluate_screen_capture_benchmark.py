@@ -50,6 +50,7 @@ import benchmark_screen_i5 as benchmark
 from build_screen_capture_manifest import (
     ORIENTATIONS,
     SPLITS,
+    THEMES,
     png_size,
     sha256_file,
     validate_corners,
@@ -606,6 +607,10 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         apk_digest = record.get("apk_sha256")
         if apk_digest is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_digest)):
             errors.append(f"line {line_number}: apk_sha256 must be 64 lowercase hex characters")
+            continue
+        theme = record.get("theme")
+        if theme not in THEMES:
+            errors.append(f"line {line_number}: theme must be one of {sorted(THEMES)}")
             continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:

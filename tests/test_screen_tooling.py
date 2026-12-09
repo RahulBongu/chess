@@ -809,6 +809,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            theme_records = [json.loads(line) for line in original_lines.splitlines()]
+            theme_records[0]["theme"] = "purple"
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in theme_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as theme_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("theme must be one of", str(theme_error.exception))
+
             apk_records = [json.loads(line) for line in original_lines.splitlines()]
             apk_records[0]["apk_sha256"] = "not-a-hash"
             manifest_path.write_text(
