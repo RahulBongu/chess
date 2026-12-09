@@ -1573,6 +1573,8 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(reporter.rate("broken"), "n/a")
         self.assertEqual(reporter.rate(0.87654), "0.8765")
         self.assertEqual(reporter.count(None), "n/a")
+        self.assertEqual(reporter.count(float("nan")), "n/a")
+        self.assertEqual(reporter.count(float("inf")), "n/a")
         self.assertEqual(reporter.count("51/64"), "51/64")
 
     def test_decision_payload_without_manifest_is_still_machine_readable(self):

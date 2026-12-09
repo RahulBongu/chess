@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import tempfile
 from pathlib import Path
@@ -88,7 +89,11 @@ def rate(value) -> str:
 
 
 def count(value) -> str:
-    return "n/a" if value is None else str(value)
+    if value is None:
+        return "n/a"
+    if isinstance(value, float) and not math.isfinite(value):
+        return "n/a"
+    return str(value)
 
 
 def metric_row(model: str, data: dict | None) -> str:
