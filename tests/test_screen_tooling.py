@@ -320,6 +320,15 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("bare file name", manifest.frame_name_error("s01\\f000.png"))
         self.assertIn("non-empty", manifest.frame_name_error(""))
 
+    def test_brightness_error_validates_range_and_type(self):
+        self.assertIsNone(manifest.brightness_error(70))
+        self.assertIsNone(manifest.brightness_error(0))
+        self.assertIsNone(manifest.brightness_error(100))
+        self.assertIn("required", manifest.brightness_error(None))
+        self.assertIn("numeric", manifest.brightness_error(True))
+        self.assertIn("0-100", manifest.brightness_error(101))
+        self.assertIn("0-100", manifest.brightness_error(-1))
+
     def test_device_error_requires_a_real_string(self):
         self.assertIsNone(manifest.device_error("10BE2A1B5Q00054"))
         self.assertIn("non-empty", manifest.device_error(""))

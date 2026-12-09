@@ -214,6 +214,16 @@ def source_warnings(records: list[dict]) -> list[str]:
     return warnings
 
 
+def brightness_error(value: object) -> str | None:
+    if value is None:
+        return "brightness_pct is required"
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return f"brightness_pct must be numeric, got {value!r}"
+    if not 0 <= float(value) <= 100:
+        return f"brightness_pct must be 0-100, got {value!r}"
+    return None
+
+
 def frame_name_error(value: object) -> str | None:
     """`frame` is joined into relpath, so it must be a bare file name."""
     if value is None:
@@ -388,13 +398,9 @@ def build(capture_root: Path, out_dir: Path) -> tuple[int, dict]:
             apk_sha = sidecar.get("apk_sha256")
             if apk_sha is not None and not re.fullmatch(r"[0-9a-f]{64}", str(apk_sha)):
                 issue.errors.append("apk_sha256 must be 64 lowercase hex characters")
-            brightness = sidecar.get("brightness_pct")
-            if brightness is not None and (
-                isinstance(brightness, bool)
-                or not isinstance(brightness, (int, float))
-                or not 0 <= float(brightness) <= 100
-            ):
-                issue.errors.append(f"brightness_pct must be 0-100, got {brightness!r}")
+            brightness_problem = brightness_error(sidecar.get("brightness_pct"))
+            if brightness_problem:
+                issue.errors.append(brightness_problem)
             distance = sidecar.get("distance")
             if distance is not None and distance not in ("near", "nominal", "far"):
                 issue.errors.append(f"distance must be near/nominal/far, got {distance!r}")
