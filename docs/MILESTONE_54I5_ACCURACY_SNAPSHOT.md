@@ -256,3 +256,13 @@ No accuracy figure, model or threshold changed.
 - The accuracy guard rejects non-numeric rates, not just out-of-range ones.
 
 The audited numbers and production model are unchanged.
+
+## Condition validation (2026-12-09)
+
+Brightness, camera angle, distance and theme are now validated by shared
+helpers in the manifest builder and re-checked by the evaluator before any
+model is loaded. A sidecar with a malformed condition cannot silently join a
+burst: such a frame would pollute per-condition accuracy and coverage.
+The contract checker pins both layers.
+
+No accuracy figure, model or threshold changed.
