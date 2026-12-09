@@ -623,6 +623,13 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if not 0 <= float(brightness) <= 100:
             errors.append(f"line {line_number}: brightness_pct must be 0-100")
             continue
+        angle = record.get("angle_deg")
+        if isinstance(angle, bool) or not isinstance(angle, (int, float)):
+            errors.append(f"line {line_number}: angle_deg must be numeric")
+            continue
+        if not -180 <= float(angle) <= 180:
+            errors.append(f"line {line_number}: angle_deg must be within -180..180")
+            continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
             errors.append(f"line {line_number}: {feature_errors[0]}")

@@ -809,6 +809,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            angle_records = [json.loads(line) for line in original_lines.splitlines()]
+            angle_records[0]["angle_deg"] = 400
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in angle_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as angle_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("angle_deg must be within -180..180", str(angle_error.exception))
+
             brightness_records = [json.loads(line) for line in original_lines.splitlines()]
             brightness_records[0]["brightness_pct"] = 120
             manifest_path.write_text(
