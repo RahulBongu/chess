@@ -809,6 +809,16 @@ class EvaluatorTests(unittest.TestCase):
                 evaluator.load_manifest(manifest_path, root)
             self.assertIn("position_id must be a non-empty string", str(position_error.exception))
 
+            brightness_records = [json.loads(line) for line in original_lines.splitlines()]
+            brightness_records[0]["brightness_pct"] = 120
+            manifest_path.write_text(
+                "\n".join(json.dumps(record) for record in brightness_records) + "\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(evaluator.FatalError) as brightness_error:
+                evaluator.load_manifest(manifest_path, root)
+            self.assertIn("brightness_pct must be 0-100", str(brightness_error.exception))
+
             distance_records = [json.loads(line) for line in original_lines.splitlines()]
             distance_records[0]["distance"] = "macro"
             manifest_path.write_text(

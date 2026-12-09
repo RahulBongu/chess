@@ -616,6 +616,13 @@ def load_manifest(manifest_path: Path, capture_root: Path) -> list[dict]:
         if distance not in ("near", "nominal", "far"):
             errors.append(f"line {line_number}: distance must be near/nominal/far")
             continue
+        brightness = record.get("brightness_pct")
+        if isinstance(brightness, bool) or not isinstance(brightness, (int, float)):
+            errors.append(f"line {line_number}: brightness_pct must be numeric")
+            continue
+        if not 0 <= float(brightness) <= 100:
+            errors.append(f"line {line_number}: brightness_pct must be 0-100")
+            continue
         feature_errors = validate_fen(str(record["fen"]))
         if feature_errors:
             errors.append(f"line {line_number}: {feature_errors[0]}")
