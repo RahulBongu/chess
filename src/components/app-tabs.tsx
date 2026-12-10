@@ -6,6 +6,7 @@ import { Colors } from '@/constants/theme';
 export default function AppTabs() {
   const scheme = useColorScheme();
   const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
+  const showCameraLab = typeof __DEV__ !== 'undefined' && __DEV__;
 
   return (
     <NativeTabs
@@ -36,13 +37,15 @@ export default function AppTabs() {
         />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="camera-lab">
-        <NativeTabs.Trigger.Label>Lab</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
+      {showCameraLab ? (
+        <NativeTabs.Trigger name="camera-lab">
+          <NativeTabs.Trigger.Label>Lab</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            src={require('@/assets/images/tabIcons/explore.png')}
+            renderingMode="template"
+          />
+        </NativeTabs.Trigger>
+      ) : null}
       <NativeTabs.Trigger name="study">
         <NativeTabs.Trigger.Label>Study</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

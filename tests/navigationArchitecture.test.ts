@@ -17,6 +17,8 @@ describe('navigation architecture and route structure', () => {
     assert.match(content, /<Stack\.Screen\s+name="\(tabs\)"/, 'Root stack must register (tabs)');
     assert.match(content, /<Stack\.Screen\s+name="board-review"/, 'Root stack must register board-review');
     assert.equal(fs.existsSync(path.join(rootAppDir, 'board-review.tsx')), true, 'src/app/board-review.tsx must exist');
+    assert.match(content, /export function ErrorBoundary/, 'Root layout must export an error boundary');
+    assert.match(content, /accessibilityLabel="Retry the current screen"/, 'Error boundary retry must be labelled');
   });
 
   it('2. The five existing tabs remain registered and retain their public paths', () => {
@@ -27,6 +29,8 @@ describe('navigation architecture and route structure', () => {
     assert.equal(fs.existsSync(appTabsPath), true, 'src/components/app-tabs.tsx must exist');
 
     const appTabsContent = fs.readFileSync(appTabsPath, 'utf8');
+    assert.match(appTabsContent, /showCameraLab/, 'Camera Lab must be development-gated');
+    assert.match(appTabsContent, /__DEV__/, 'Camera Lab visibility must use the development flag');
 
     // Expected 5 tabs in AppTabs
     const expectedTabs = [

@@ -1,11 +1,12 @@
 # Milestone 5.4I.5 — vivo frame-dump verification (Part B prep)
 
-Status: **uncommitted draft**. The native capture code below is written but has
-NOT been built or run on a device. Per the capture protocol it must be built and
-verified on the vivo in the capture session before it is committed. This file is
-the verification checklist for that session.
+Status: **committed WIP, unverified on device**. The native capture code was
+committed as an explicitly labelled work-in-progress at the user's direction,
+but it has NOT been built or run on a device yet. Per the capture protocol it
+must still be built and verified on the vivo in the capture session before it
+is treated as complete. This file is the verification checklist for that session.
 
-## What was added (local, uncommitted)
+## What was added
 
 - `modules/live-camera/android/.../LiveCameraView.kt`
   - `captureDumpAllowed`: hard gate on `ApplicationInfo.FLAG_DEBUGGABLE`. A
@@ -97,7 +98,8 @@ py -3 scripts/build_screen_capture_manifest.py --capture-root dist/capture_i5_ra
 py -3 scripts/evaluate_screen_capture_benchmark.py --capture-root dist/capture_i5_raw --manifest dist/capture_i5/manifest.jsonl --models universal150_prod,balanced150fix,zenodo_long,wide150 --splits val_screen --json-out dist/milestone_54i5_vivo_benchmark.json
 ```
 
-## Commit rule
+## Completion rule
 
-Commit the native dump + this checklist only after steps 1–6 pass on the vivo.
-Until then this remains an uncommitted local draft.
+The dump code is already committed as WIP. Treat it as complete only after
+steps 1–6 pass on the vivo; until then it remains unverified work-in-progress
+and must not be used to quote capture accuracy.

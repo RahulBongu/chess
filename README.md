@@ -4,7 +4,7 @@ Android-first mobile app for analyzing and navigating a physical chess game.
 
 ## Current milestone
 
-Milestone 3.7: offline Chal v2.0.0 engine integration. The app includes a playable local chessboard, user-initiated camera calibration, local OpenCV board detection (boundary and 8 × 8 pattern verification), and offline chess analysis in Board Study powered by an embedded MIT-licensed Chal v2.0.0 native engine (tag 2.0.0, commit c5410b5, embedded 49,346-byte NNUE weights) on Android ARM64. A 2-ply heuristic fallback is retained with full UI disclosure when the native engine is unavailable. Piece recognition, voice instructions, and backend services are not implemented.
+Milestone 5.4I.5 is on **HOLD** pending a vivo screen-capture corpus and device acceptance. The app includes the playable local board, camera calibration, OpenCV board detection, live board tracking, conservative start/move gates, and offline Chal v2.0.0 analysis on Android ARM64 with a disclosed heuristic fallback. The production square classifier remains `universal150`; on the audited laptop frames it scores 51/64 on the brown board and 23/64 on the green board, so automatic start and the first ply are not yet reliable on device. See `docs/MILESTONE_54I5_ACCURACY_SNAPSHOT.md`. Voice instructions and backend services are not implemented.
 
 ## Technology stack
 
@@ -96,7 +96,11 @@ The flag is evaluated when Expo generates the native project, so set it for both
 ```bash
 pnpm typecheck
 pnpm test
+pnpm test:python
+py -3 scripts/verify_screen_benchmark_contract.py
+py -3 scripts/check_screen_accuracy_regression.py --require
 npx expo-doctor
+npx expo lint
 ```
 
 ## Project structure
@@ -107,8 +111,13 @@ npx expo-doctor
 - `src/components/` — reusable UI components, including `ChessBoard`
 - `src/theme/` — design tokens
 - `src/types/` — ambient type declarations
-- `src/vision/` — OpenCV board detection, boundary and 8 × 8 pattern evidence, scoring, and coordinate normalization
-- `tests/` — focused chess, calibration, camera-availability, and vision tests
+- `src/vision/` — OpenCV board detection, boundary and 8 × 8 pattern evidence, scoring, coordinate normalization, live recognition, temporal fusion, and move reconciliation
+- `modules/live-camera/` — Android CameraX live camera and bundled ONNX square classifier
+- `modules/chal-engine/` — Android JNI bridge to the embedded Chal engine
+- `models/` — candidate and production ONNX square classifiers
+- `scripts/` — capture, benchmark, evaluation, training, and contract-check tooling
+- `docs/` — milestone audits, capture protocols, and accuracy snapshots
+- `tests/` — chess, calibration, camera, vision, navigation, and screen-tooling tests
 
 ## Milestone 3.7 additions
 
@@ -195,16 +204,17 @@ Board Study (`src/app/study.tsx`) provides offline position analysis for importe
 - On-device offline chess analysis powered by Chal v2.0.0 with embedded NNUE evaluation
 - Explicit 2-ply heuristic analysis fallback with UI disclosure
 - Camera / Board Setup with live preview, manual four-corner calibration, and local OpenCV board detection
+- Live board tracking with on-device ONNX square classification, temporal fusion, conservative start/move gates, and guidance overlays
 - Temporary capture cleanup after retake, confirmation, or leaving the workflow
 - Opt-in offline test build with INTERNET and unused permissions blocked
 
 ## Known limitations
 
-- Board detection identifies the outer board boundary and verifies a plausible 8 × 8 alternating-square pattern; it does not recognize pieces or verify that the pattern is a regulation chessboard.
+- Board detection identifies the outer board boundary and verifies a plausible 8 × 8 alternating-square pattern; live piece recognition is conservative and can refuse uncertain positions rather than guessing. It does not prove that the pattern is a regulation chessboard.
 - A strong non-board checker pattern (for example a checkerboard tablecloth or printed calibration target) can still pass. The detector cannot distinguish those from a chessboard using boundary and square evidence alone.
 - Heavy glare, deep shadows, severe perspective, occlusion that covers square corners, or a thick decorative border inside the detected outline can weaken pattern evidence and cause a retry request. The detection score is a quality heuristic, not a calibrated probability.
 - Chal engine search is serialized to a single concurrent active search in-process.
-- No piece recognition from camera frames; positions are imported via FEN or PGN in Board Study or played on the local board.
+- Live camera recognition is not yet accurate enough for automatic start or the first ply on the vivo; screen results, physical-board results, and digital-crop results are tracked separately.
 - No voice instructions.
 - No backend, accounts, payments, analytics, telemetry, or remote storage.
 - Release builds use the local debug keystore and are for personal device testing only; do not distribute them.
