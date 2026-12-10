@@ -23,16 +23,12 @@ import {
   buildPositionFen,
   type ChessPieceSymbol,
   type FenBuilderResult,
-  type SquareEntry,
 } from '@/vision/fenBuilder';
 import {
   computeRectifiedBoardGeometry,
   rectifyMat,
 } from '@/vision/rectify';
-import {
-  classifySquareFeatures,
-  type AnyImageData,
-} from '@/vision/classifySquare';
+import type { AnyImageData } from '@/vision/classifySquare';
 import {
   recognizeBoardFromRectifiedImage,
   SYNTHETIC_MODEL_DISCLOSURE,

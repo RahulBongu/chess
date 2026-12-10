@@ -16,7 +16,6 @@ import type {
   ParityConsistency,
   RectifiedBoardGeometry,
   SquareRegion,
-  VisionSize,
 } from './types.ts';
 
 export const CANONICAL_BOARD_SIZE = 800;

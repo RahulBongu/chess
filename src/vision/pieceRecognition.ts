@@ -180,7 +180,6 @@ export function observationsFromSquareProbabilities(
       }
       const pieceClass = PIECE_CLASSES[top.index];
       const isOccupied = pieceClass !== 'empty' && top.probability >= 0.5;
-      const [, ...typeParts] = pieceClass.split('_');
       observations.push({
         square,
         occupied: isOccupied,
@@ -628,7 +627,6 @@ export function verifyStartingPosition(
 
   let whiteHomeCount = 0;
   let blackHomeCount = 0;
-  let centerEmptyCount = 0;
   let centerOccupiedCount = 0;
   let wrongColorHomeErrors = 0;
   let totalOccupied = 0;
@@ -690,7 +688,6 @@ export function verifyStartingPosition(
     } else {
       // Central empty ranks: 3, 4, 5, 6 (32 squares)
       if (isEmpty) {
-        centerEmptyCount += 1;
         matchingSquares += 1;
       } else {
         centerOccupiedCount += 1;

@@ -1,4 +1,4 @@
-import { Chess, type Color, type Move as ChessMove, type Piece, type PieceSymbol, type Square } from 'chess.js';
+import { Chess, type Color, type Move as ChessMove, type Piece, type Square } from 'chess.js';
 
 export type PlayerColor = Color;
 export type ChessSquare = Square;

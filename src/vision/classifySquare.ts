@@ -3,7 +3,6 @@ import type { Mat } from 'react-native-fast-opencv';
 import type { GrayscaleImage } from './boardEvidence.ts';
 import type {
   BoardClassificationResult,
-  BoardViewOrientation,
   ClassifiedSquare,
   PieceColorEstimate,
   RectifiedBoardGeometry,
@@ -12,7 +11,7 @@ import type {
   SquareOccupancy,
   SquareRegion,
 } from './types.ts';
-import { CANONICAL_BOARD_SIZE, CANONICAL_SQUARE_SIZE } from './rectify.ts';
+import { CANONICAL_BOARD_SIZE } from './rectify.ts';
 
 export type AnyImageData = GrayscaleImage | RgbImage;
 
@@ -245,13 +244,11 @@ export function classifySquareFeatures(
   }
 
   const {
-    surfaceLuminance,
     centerLuminance,
     centerStdDev,
     contrastWithSurface,
     edgeIntensity,
     minLuminance,
-    maxLuminance,
     luminanceRange,
   } = features;
 

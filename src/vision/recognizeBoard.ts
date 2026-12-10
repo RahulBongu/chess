@@ -1,8 +1,5 @@
 import {
   classifyRectifiedBoard,
-  extractSquareFeatures,
-  computeBoardSurfaceStats,
-  classifySquareFeatures,
   type AnyImageData,
 } from './classifySquare.ts';
 import {

@@ -31,8 +31,11 @@ import {
   selectGridCorners,
   validateCandidateGeometry,
 } from './boardDetection';
-import type { CandidateDiagnostic } from './types';
-import type { BoardDetectionResult, VisionSize } from './types';
+import type {
+  BoardDetectionResult,
+  CandidateDiagnostic,
+  VisionSize,
+} from './types';
 import { validateGrayscaleFrame } from './grayscaleFrame';
 
 function emptyResult(size: VisionSize, message: string, candidateCount = 0, diagnostics: CandidateDiagnostic[] = []): BoardDetectionResult {

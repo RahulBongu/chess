@@ -1,9 +1,9 @@
 import { CameraView, useCameraPermissions, type CameraMountError } from 'expo-camera';
-import { Linking } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useRef, useEffect, useState } from 'react';
 import {
   Image,
+  Linking,
   Platform,
   Pressable,
   ScrollView,

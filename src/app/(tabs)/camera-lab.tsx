@@ -1,5 +1,4 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import { useWindowDimensions } from 'react-native';
 import React, { useCallback, useRef, useState } from 'react';
 import {
   Pressable,
@@ -8,6 +7,7 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from 'react-native';
 
 import { LiveCameraView } from '../../../modules/live-camera/src';

@@ -12,7 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChessBoard } from '@/components/ChessBoard';
-import { ChessGame, type ChessSquare } from '@/chess';
+import { ChessGame } from '@/chess';
 import type { EngineAnalysisResult } from '@/chess/engine';
 import { createDefaultEngine, type EngineSelection } from '@/chess/engineSelection';
 import { importStudyInput, type StudyPosition } from '@/study/studyGame';
@@ -74,8 +74,10 @@ export default function StudyScreen() {
   const [engineSelection] = useState<EngineSelection>(() => createDefaultEngine());
   const analysisTokenRef = useRef(0);
   const [analysis, setAnalysis] = useState<EngineAnalysisResult | null>(null);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisFen, setAnalysisFen] = useState<string | null>(null);
+  const [analyzingFen, setAnalyzingFen] = useState<string | null>(null);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [analysisErrorFen, setAnalysisErrorFen] = useState<string | null>(null);
 
   const boardSize = Math.min(width - 24, 420);
 
@@ -109,34 +111,42 @@ export default function StudyScreen() {
     }
 
     const token = ++analysisTokenRef.current;
-    setIsAnalyzing(true);
+    const requestedFen = current.fen;
+    setAnalyzingFen(requestedFen);
     setAnalysisError(null);
+    setAnalysisErrorFen(null);
 
     try {
-      const result = await engineSelection.engine.analyze(current.fen);
+      const result = await engineSelection.engine.analyze(requestedFen);
       if (token !== analysisTokenRef.current) {
         return;
       }
       setAnalysis(result);
+      setAnalysisFen(result.fen ?? requestedFen);
     } catch (error) {
       if (token !== analysisTokenRef.current) {
         return;
       }
       setAnalysisError(error instanceof Error ? error.message : 'Analysis failed.');
+      setAnalysisErrorFen(requestedFen);
     } finally {
       if (token === analysisTokenRef.current) {
-        setIsAnalyzing(false);
+        setAnalyzingFen(null);
       }
     }
   };
 
   const current = positions[currentIndex];
   const game = current ? new ChessGame(current.fen) : null;
+  const displayedAnalysis =
+    current && analysisFen === current.fen ? analysis : null;
+  const displayedAnalysisError =
+    current && analysisErrorFen === current.fen ? analysisError : null;
+  const isAnalyzing = Boolean(current && analyzingFen === current.fen);
 
   useEffect(() => {
+    analysisTokenRef.current += 1;
     engineSelection.engine.stop();
-    setAnalysis(null);
-    setAnalysisError(null);
   }, [currentIndex, positions, engineSelection]);
 
   useEffect(() => {
@@ -203,36 +213,36 @@ export default function StudyScreen() {
           </View>
         ) : null}
 
-        {analysis ? (
+        {displayedAnalysis ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>
-              {analysis.engine === 'chal-2.0.0'
+              {displayedAnalysis.engine === 'chal-2.0.0'
                 ? 'Chal 2.0.0 suggestion'
                 : 'Heuristic fallback suggestion'}
             </Text>
             <Text style={styles.body}>
-              {analysis.bestMove
-                ? `Suggested move: ${analysis.bestMove.san} (${analysis.bestMove.from} to ${analysis.bestMove.to})`
+              {displayedAnalysis.bestMove
+                ? `Suggested move: ${displayedAnalysis.bestMove.san} (${displayedAnalysis.bestMove.from} to ${displayedAnalysis.bestMove.to})`
                 : 'No legal move available.'}
             </Text>
             <Text style={styles.body}>
-              Evaluation: {formatEvaluation(analysis)} ({analysis.perspective}) · depth {analysis.depth} · positions evaluated {analysis.positionsEvaluated ?? analysis.nodes}
+              Evaluation: {formatEvaluation(displayedAnalysis)} ({displayedAnalysis.perspective}) · depth {displayedAnalysis.depth} · positions evaluated {displayedAnalysis.positionsEvaluated ?? displayedAnalysis.nodes}
             </Text>
-            {analysis.pv.length > 0 ? (
-              <Text style={styles.body}>Predicted line: {analysis.pv.join(' ')}</Text>
+            {displayedAnalysis.pv.length > 0 ? (
+              <Text style={styles.body}>Predicted line: {displayedAnalysis.pv.join(' ')}</Text>
             ) : null}
-            {analysis.terminal !== 'none' ? (
-              <Text style={styles.body}>Terminal: {analysis.terminal}</Text>
+            {displayedAnalysis.terminal !== 'none' ? (
+              <Text style={styles.body}>Terminal: {displayedAnalysis.terminal}</Text>
             ) : null}
             <Text style={styles.body}>
-              {analysis.engine === 'chal-2.0.0'
+              {displayedAnalysis.engine === 'chal-2.0.0'
                 ? 'Computed on-device by Chal 2.0.0 with embedded NNUE. No network access is used.'
                 : 'Heuristic fallback: evaluates one reply per side and is not grandmaster-strength analysis.'}
             </Text>
           </View>
         ) : null}
 
-        {analysisError ? <Text style={styles.error}>{analysisError}</Text> : null}
+        {displayedAnalysisError ? <Text style={styles.error}>{displayedAnalysisError}</Text> : null}
 
         {game ? (
           <>

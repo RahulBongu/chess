@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Alert,
   Modal,
@@ -14,14 +14,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChessBoard } from '@/components/ChessBoard';
 import { ChessGame, type ChessSquare, type PromotionPiece } from '@/chess';
-import { ChessColors, PIECE_GLYPHS } from '@/theme/chess';
+import { PIECE_GLYPHS } from '@/theme/chess';
 
 const PROMOTION_OPTIONS: PromotionPiece[] = ['q', 'r', 'b', 'n'];
 
 export default function ChessScreen() {
   const { width } = useWindowDimensions();
-  const gameRef = useRef(new ChessGame());
-  const game = gameRef.current;
+  const [game] = useState(() => new ChessGame());
   const [, setRevision] = useState(0);
   const [selectedSquare, setSelectedSquare] = useState<ChessSquare | null>(null);
   const [legalDestinations, setLegalDestinations] = useState<ChessSquare[]>([]);
@@ -157,11 +156,13 @@ export default function ChessScreen() {
             onPress={() => router.push('/study')}>
             <Text style={styles.buttonText}>Board Study</Text>
           </Pressable>
-          <Pressable
-            style={[styles.button, styles.setupButton]}
-            onPress={() => router.push('/camera-lab')}>
-            <Text style={styles.buttonText}>Camera Lab</Text>
-          </Pressable>
+          {typeof __DEV__ !== 'undefined' && __DEV__ ? (
+            <Pressable
+              style={[styles.button, styles.setupButton]}
+              onPress={() => router.push('/camera-lab')}>
+              <Text style={styles.buttonText}>Camera Lab</Text>
+            </Pressable>
+          ) : null}
         </View>
 
         <View style={styles.card}>

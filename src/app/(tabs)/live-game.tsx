@@ -44,6 +44,14 @@ import {
 } from '@/vision/pieceRecognition';
 import { reorderCorners } from '@/vision/boardDetection';
 
+function timestampNow(): number {
+  return Date.now();
+}
+
+function isRecentTimestamp(timestampMs: number, maxAgeMs: number, nowMs: number): boolean {
+  return nowMs - timestampMs <= maxAgeMs;
+}
+
 function Segment({
   from,
   to,
@@ -82,7 +90,6 @@ export default function LiveGameScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const [active, setActive] = useState(false);
   const [previewReady, setPreviewReady] = useState(false);
-  const [analysisReady, setAnalysisReady] = useState(false);
   const [orientation, setOrientation] = useState<BoardOrientation>('white_bottom');
   const [turnToMove, setTurnToMove] = useState<'w' | 'b'>('w');
   const [guidance, setGuidance] = useState<LiveGuidanceModel | null>(null);
@@ -93,22 +100,21 @@ export default function LiveGameScreen() {
   const [noticesVisible, setNoticesVisible] = useState(false);
   // 5.4F diagnostics: counters update at frame rate in a ref (no React
   // render), and a 2 Hz snapshot drives the HUD.
-  const diagnosticsRef = useRef<LiveDiagnostics | null>(null);
-  if (!diagnosticsRef.current) {
-    diagnosticsRef.current = new LiveDiagnostics();
-  }
+  const [diagnostics] = useState(() => new LiveDiagnostics());
+  const diagnosticsRef = useRef(diagnostics);
   const [diag, setDiag] = useState<LiveDiagSnapshot>(() => createEmptySnapshot());
 
-  const coordinatorRef = useRef<LiveGuidanceCoordinator | null>(null);
-  if (!coordinatorRef.current) {
-    coordinatorRef.current = new LiveGuidanceCoordinator({
-      orientation,
-      initialTurn: 'w',
-      requirePositionEvidence: true,
-      adoptionWindow: 4,
-      adoptionConfirmations: 2,
-    });
-  }
+  const [coordinator] = useState(
+    () =>
+      new LiveGuidanceCoordinator({
+        orientation,
+        initialTurn: 'w',
+        requirePositionEvidence: true,
+        adoptionWindow: 4,
+        adoptionConfirmations: 2,
+      }),
+  );
+  const coordinatorRef = useRef(coordinator);
 
   const busyRef = useRef(false);
   const cameraRef = useRef<LiveCameraViewHandle | null>(null);
@@ -122,6 +128,11 @@ export default function LiveGameScreen() {
   const lastFrameInfoRef = useRef<{ width: number; height: number; rotationDegrees: number } | null>(
     null,
   );
+  const [frameInfo, setFrameInfo] = useState<{
+    width: number;
+    height: number;
+    rotationDegrees: number;
+  } | null>(null);
   const latestTrackingProposalRef = useRef<{
     corners: { normalized: Point2D[] } | null;
     confidence: number;
@@ -180,11 +191,12 @@ export default function LiveGameScreen() {
   }, [active]);
 
   useEffect(() => {
+    const tracker = motionTrackerRef.current;
     return () => {
       if (startupTimeoutRef.current) {
         clearTimeout(startupTimeoutRef.current);
       }
-      motionTrackerRef.current.reset();
+      tracker.reset();
     };
   }, []);
 
@@ -315,7 +327,6 @@ export default function LiveGameScreen() {
 
         const frameWidth = native.width;
         const frameHeight = native.height;
-        const grayFrame = { width: frameWidth, height: frameHeight, data: validation.buffer };
         // Focus is measured once per detection frame. Motion blur lowers
         // high-frequency energy; fusion rejects those frames instead of
         // averaging their square probabilities into the position.
@@ -324,11 +335,13 @@ export default function LiveGameScreen() {
         // this separate from classifier confidence so a visible board with
         // low-confidence squares still contributes fusion evidence.
         const lensObscured = isFrameObscured(focus);
-        lastFrameInfoRef.current = {
+        const nextFrameInfo = {
           width: frameWidth,
           height: frameHeight,
           rotationDegrees: native.rotationDegrees ?? 0,
         };
+        lastFrameInfoRef.current = nextFrameInfo;
+        setFrameInfo(nextFrameInfo);
 
         // 1. Full detection when needed
         let detectedCorners: Point2D[] | null = null;
@@ -551,7 +564,7 @@ export default function LiveGameScreen() {
   }, [clearStartupTimeout]);
 
   const handleAnalysisReady = useCallback(() => {
-    setAnalysisReady(true);
+    // Native analysis readiness is tracked through diagnostics counters.
   }, []);
 
   const handleCameraError = useCallback(
@@ -559,7 +572,6 @@ export default function LiveGameScreen() {
       clearStartupTimeout();
       setActive(false);
       setPreviewReady(false);
-      setAnalysisReady(false);
       setStatus(`Camera error: ${event.nativeEvent.message}`);
     },
     [clearStartupTimeout],
@@ -574,7 +586,6 @@ export default function LiveGameScreen() {
       }
     }
     setPreviewReady(false);
-    setAnalysisReady(false);
     diagnosticsRef.current!.reset(Date.now());
     setDiag(createEmptySnapshot());
     startupTokenRef.current += 1;
@@ -597,6 +608,7 @@ export default function LiveGameScreen() {
     motionTrackerRef.current.reset();
     lastDetectionMsRef.current = 0;
     lastFrameInfoRef.current = null;
+    setFrameInfo(null);
     latestTrackingProposalRef.current = null;
     latestTrackingFrameRef.current = null;
     previousRecognizerStatusRef.current = null;
@@ -605,7 +617,6 @@ export default function LiveGameScreen() {
       if (previewReady) return;
       setActive(false);
       setPreviewReady(false);
-      setAnalysisReady(false);
       setStatus('Live camera preview did not start within 5 seconds.');
     }, 5000);
   };
@@ -614,7 +625,6 @@ export default function LiveGameScreen() {
     clearStartupTimeout();
     setActive(false);
     setPreviewReady(false);
-    setAnalysisReady(false);
     editingPositionRef.current = false;
     const clearCorners = cameraRef.current?.clearClassificationCorners?.();
     if (clearCorners && typeof clearCorners.catch === 'function') {
@@ -629,6 +639,7 @@ export default function LiveGameScreen() {
     motionTrackerRef.current.reset();
     lastDetectionMsRef.current = 0;
     lastFrameInfoRef.current = null;
+    setFrameInfo(null);
     latestTrackingProposalRef.current = null;
     latestTrackingFrameRef.current = null;
     previousRecognizerStatusRef.current = null;
@@ -761,8 +772,9 @@ export default function LiveGameScreen() {
     setCalibrationPoints([]);
 
     const seedFrame = latestTrackingFrameRef.current;
-    if (seedFrame && Date.now() - seedFrame.timestamp <= 1500) {
-      motionTrackerRef.current.seed(seedFrame.frame, ordered, Date.now());
+    const now = timestampNow();
+    if (seedFrame && isRecentTimestamp(seedFrame.timestamp, 1500, now)) {
+      motionTrackerRef.current.seed(seedFrame.frame, ordered, now);
     }
     lastDetectionMsRef.current = 0;
     setStatus('Corners locked. Verifying the piece position...');
@@ -780,6 +792,7 @@ export default function LiveGameScreen() {
     positionConfirmedRef.current = false;
     lastDetectionMsRef.current = 0;
     lastFrameInfoRef.current = null;
+    setFrameInfo(null);
     latestTrackingProposalRef.current = null;
     setStatus('Automatic board detection resumed.');
   };
@@ -851,7 +864,6 @@ export default function LiveGameScreen() {
     : 0;
   const fusionRejects = guidance?.fusion.rejectionCounts;
 
-  const frameInfo = lastFrameInfoRef.current;
   const viewTransform = frameInfo
     ? createFrameToViewTransform({
         frameWidth: frameInfo.width,

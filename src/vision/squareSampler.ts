@@ -7,13 +7,12 @@
  */
 
 import {
-  algebraicToColRow,
   colRowToAlgebraic,
   getBoardHomography,
   type BoardOrientation,
   type Point2D,
 } from './perspectiveOverlay.ts';
-import { projectSquarePoint, type GrayscaleImage, type SquareHomography } from './boardEvidence.ts';
+import { projectSquarePoint, type GrayscaleImage } from './boardEvidence.ts';
 import type { ChessSquare } from '../chess/ChessGame.ts';
 import type { PieceColor, SquareObservation } from './moveRecognizer.ts';
 

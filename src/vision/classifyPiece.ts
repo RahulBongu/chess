@@ -5,7 +5,6 @@ import type {
   PiecePredictionCandidate,
   PieceType,
 } from './types.ts';
-import { PIECE_TYPES } from './types.ts';
 
 export const HOG_CELL_SIZE = 16;
 export const HOG_PATCH_SIZE = 64;
