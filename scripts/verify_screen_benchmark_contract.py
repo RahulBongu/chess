@@ -271,6 +271,8 @@ def check_tooling_contract() -> None:
         ("distance must be near/nominal/far", "evaluator checks distance"),
         ("brightness_pct must be 0-100", "evaluator checks brightness"),
         ("angle_deg must be within -180..180", "evaluator checks camera angle"),
+        ("must have shape (64, 13)", "evaluator validates burst probability shapes"),
+        ("contains non-finite probabilities", "evaluator rejects non-finite burst values"),
         ("non-empty 'models' object", "evaluator rejects empty freeze manifests"),
         ("frozen_at", "evaluator requires a freeze timestamp"),
         ("invalid split" , "evaluator rejects invalid session split values"),
