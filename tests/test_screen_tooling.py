@@ -80,6 +80,11 @@ class ManifestBuilderTests(unittest.TestCase):
             with self.assertRaises(manifest.FatalError) as token_error:
                 manifest.load_sessions(temp)
             self.assertIn("session_id", str(token_error.exception))
+            with self.assertRaises(manifest.FatalError) as missing_error:
+                manifest.load_sessions(temp / "absent")
+            self.assertIn("missing", str(missing_error.exception))
+            (temp / "sessions.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(manifest.load_sessions(temp), {})
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
