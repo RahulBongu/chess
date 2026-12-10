@@ -491,6 +491,14 @@ def burst_probabilities(probabilities: list[np.ndarray]) -> np.ndarray:
     """Mean of frame probability vectors for one (session, position, condition) cell."""
     if not probabilities:
         raise FatalError("burst has no frames")
+    for index, frame in enumerate(probabilities):
+        array = np.asarray(frame)
+        if array.shape != (64, 13):
+            raise FatalError(
+                f"burst frame {index} must have shape (64, 13), got {array.shape}"
+            )
+        if not np.all(np.isfinite(array)):
+            raise FatalError(f"burst frame {index} contains non-finite probabilities")
     stacked = np.stack(probabilities).astype(np.float64)
     averaged = stacked.mean(axis=0)
     total = averaged.sum(axis=1, keepdims=True)

@@ -749,6 +749,14 @@ class EvaluatorTests(unittest.TestCase):
         with self.assertRaises(evaluator.FatalError):
             evaluator.parse_fen_to_classes("too few fields")
 
+    def test_burst_probabilities_rejects_bad_shapes_and_non_finite_values(self):
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.burst_probabilities([np.ones((63, 13), dtype=np.float32)])
+        bad = evaluator.perfect_start_probs()
+        bad[0, 0] = np.nan
+        with self.assertRaises(evaluator.FatalError):
+            evaluator.burst_probabilities([bad])
+
     def test_burst_metrics_on_disagreeing_frames(self):
         truth = evaluator.parse_fen_to_classes(START_FEN)
         good = evaluator.perfect_start_probs()
