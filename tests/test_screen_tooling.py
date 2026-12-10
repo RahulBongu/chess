@@ -560,6 +560,16 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(metrics["colour_correct"], 31)
         self.assertEqual(metrics["occupied_n"], 32)
 
+    def test_perfect_start_probs_are_normalised_start_layout(self):
+        probs = evaluator.perfect_start_probs()
+        truth = evaluator.parse_fen_to_classes(START_FEN)
+        self.assertEqual(probs.shape, (64, 13))
+        self.assertTrue(np.allclose(probs.sum(axis=1), 1.0, atol=1e-5))
+        self.assertEqual(
+            [benchmark.CLASSES.index(truth[index]) for index in range(64)],
+            [int(index) for index in np.argmax(probs, axis=1)],
+        )
+
     def test_truth_orientation_and_metrics(self):
         white_grid = evaluator.parse_fen_to_classes(START_FEN)
         self.assertEqual(white_grid[0], "black_rook")
