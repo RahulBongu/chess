@@ -248,7 +248,7 @@ def frame_name_error(value: object) -> str | None:
         return None
     if not isinstance(value, str) or not value:
         return "frame must be a non-empty file name"
-    if Path(value).name != value:
+    if "/" in value or "\\" in value or value in {".", ".."}:
         return f"frame {value!r} must be a bare file name without path separators"
     return None
 

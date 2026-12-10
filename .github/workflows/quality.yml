@@ -39,7 +39,7 @@ jobs:
         run: pnpm test
 
       - name: Expo Doctor
-        run: pnpm exec expo-doctor
+        run: npx expo-doctor
 
   python:
     name: Python quality gate
