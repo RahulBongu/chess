@@ -1730,6 +1730,20 @@ class ReportTests(unittest.TestCase):
             }
             errors = reporter.validate_report(burst)
             self.assertTrue(any("burst must be an object" in error for error in errors))
+            malformed_split = dict(nested, results={"val_screen": "not-an-object"})
+            errors = reporter.validate_report(malformed_split)
+            self.assertTrue(any("must be an object" in error for error in errors))
+            missing_models = dict(nested, results={"val_screen": {}})
+            errors = reporter.validate_report(missing_models)
+            self.assertTrue(any("has no 'models' object" in error for error in errors))
+            non_object_entry = dict(
+                nested,
+                results={"val_screen": {"models": {"universal150_prod": []}}},
+            )
+            errors = reporter.validate_report(non_object_entry)
+            self.assertTrue(
+                any("universal150_prod must be an object" in error for error in errors)
+            )
             bad_split = dict(nested, results={"bogus_split": {"models": {}}})
             errors = reporter.validate_report(bad_split)
             self.assertTrue(any("unknown split" in error for error in errors))
