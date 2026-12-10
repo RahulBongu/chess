@@ -1306,6 +1306,14 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(preflight.installed_apk_hash("serial", "/data/app/base.apk", runner),
                          preflight.sha256_bytes(apk_bytes))
 
+    def test_installed_hash_returns_none_when_both_methods_fail(self):
+        def runner(args, timeout=60):
+            return 1, b"", b"unavailable"
+
+        self.assertIsNone(
+            preflight.installed_apk_hash("serial", "/data/app/base.apk", runner)
+        )
+
     def test_installed_hash_accepts_uppercase_sha256_output(self):
         digest = "A" * 64
 
