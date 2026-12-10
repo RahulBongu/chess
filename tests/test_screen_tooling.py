@@ -489,6 +489,17 @@ class ManifestBuilderTests(unittest.TestCase):
 
 
 class EvaluatorTests(unittest.TestCase):
+    def test_algebraic_square_covers_both_orientations(self):
+        for row in range(8):
+            for col in range(8):
+                white = evaluator.algebraic_square(row, col, "white_bottom")
+                black = evaluator.algebraic_square(row, col, "black_bottom")
+                self.assertEqual(white[0], chr(97 + col))
+                self.assertEqual(int(white[1]), 8 - row)
+                self.assertEqual(black[0], chr(97 + (7 - col)))
+                self.assertEqual(int(black[1]), row + 1)
+                self.assertEqual(evaluator.square_grid_index(row, col, "white_bottom"), row * 8 + col)
+
     def test_truth_parser_maps_black_bottom_rotation(self):
         white = evaluator.parse_fen_to_classes(START_FEN)
         black = evaluator.orient_truth(white, "black_bottom")
