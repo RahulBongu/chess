@@ -83,6 +83,18 @@ class ManifestBuilderTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_sha256_file_matches_known_empty_digest(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_sha256_"))
+        try:
+            empty = temp / "empty.bin"
+            empty.write_bytes(b"")
+            self.assertEqual(
+                manifest.sha256_file(empty),
+                "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            )
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_png_size_reads_header_only(self):
         temp = Path(tempfile.mkdtemp(prefix="i5tool_pngsize_"))
         try:
