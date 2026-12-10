@@ -1422,6 +1422,26 @@ class PreflightTests(unittest.TestCase):
 
 
 class ReportTests(unittest.TestCase):
+    def test_required_report_fields_distinguishes_missing_and_wrong_milestone(self):
+        self.assertEqual(
+            reporter.required_report_fields({}),
+            ["milestone must be 5.4I.5 (missing)"],
+        )
+        self.assertEqual(
+            reporter.required_report_fields({"milestone": "5.4I.4"}),
+            ["milestone must be 5.4I.5"],
+        )
+        self.assertEqual(
+            reporter.required_report_fields({"milestone": "5.4I.5"}),
+            ["generated_at", "manifest", "manifest_sha256", "source", "splits", "models", "results"],
+        )
+        complete = {
+            "milestone": "5.4I.5", "generated_at": "now", "manifest": "m.jsonl",
+            "manifest_sha256": "a" * 64, "source": "native-dump",
+            "splits": [], "models": {}, "results": {},
+        }
+        self.assertEqual(reporter.required_report_fields(complete), [])
+
     def test_report_keeps_production_without_holdout_and_enforces_promotion_rule(self):
         def metrics(exact, occupied, colour, wrong=0.0):
             return {
