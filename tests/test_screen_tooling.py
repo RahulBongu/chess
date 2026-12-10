@@ -1120,6 +1120,17 @@ class EvaluatorTests(unittest.TestCase):
         finally:
             shutil.rmtree(temp, ignore_errors=True)
 
+    def test_finalize_frame_has_no_start_gate(self):
+        probs = evaluator.perfect_start_probs()
+        metrics = evaluator.square_metrics(
+            probs, evaluator.parse_fen_to_classes(START_FEN)
+        )
+        finished = evaluator.finalize_frame(metrics)
+        self.assertEqual(finished["frames"], 1)
+        self.assertEqual(finished["start_gate"]["frames"], 0)
+        self.assertEqual(finished["start_gate"]["pass"], "0/0")
+        self.assertIsNone(finished["start_gate"]["mean_uncertain"])
+
     def test_cell_weighted_with_no_cells(self):
         self.assertEqual(evaluator.cell_weighted([]), {"cells": 0})
 
