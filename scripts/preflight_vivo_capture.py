@@ -10,10 +10,13 @@ It does not capture frames, install anything, or change the device. It only
 runs read-only adb commands and reads local files.
 
 Usage:
-  py -3 scripts/preflight_vivo_capture.py
-  py -3 scripts/preflight_vivo_capture.py --init-capture-root
+  py -3 scripts/preflight_vivo_capture.py --serial <android-serial>
+  py -3 scripts/preflight_vivo_capture.py --serial <android-serial> --init-capture-root
   py -3 scripts/preflight_vivo_capture.py --selftest
-  py -3 scripts/preflight_vivo_capture.py --json-out dist/preflight_i5.json
+  py -3 scripts/preflight_vivo_capture.py --serial <android-serial> --json-out dist/preflight_i5.json
+
+The device serial is never stored in this repo. Pass it with --serial or set
+ANDROID_SERIAL in the local shell environment.
 
 Exit codes: 0 ready, 1 self-test failure, 2 blocked (or adb missing).
 """
@@ -30,7 +33,6 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-EXPECTED_SERIAL = "10BE2A1B5Q00054"
 PACKAGE = "com.anonymous.aichessnavigator"
 PRODUCTION_MODEL_SHA256 = "4a78b7ad6145f2849f6d7ef18be6c1c4b124f909f984131f860820f90ddfffab"
 APK_ASSET_MODEL = "assets/rgb_square_classifier_v1.onnx"
@@ -113,7 +115,9 @@ def parse_devices(text: str) -> list[dict]:
             continue
         parts = stripped.split()
         if len(parts) >= 2:
-            devices.append({"serial": parts[0], "state": parts[1], "detail": " ".join(parts[2:])})
+            # Discard adb's product/model detail: preflight must not record
+            # phone-identifying metadata in its JSON evidence file.
+            devices.append({"serial": parts[0], "state": parts[1], "detail": ""})
     return devices
 
 
@@ -234,7 +238,7 @@ def evaluate_preflight(
             elif expected[0]["state"] != "device":
                 add("device", "block", f"device {serial} state is {expected[0]['state']!r}, not 'device'")
             else:
-                add("device", "ok", f"{serial} connected{(' (' + expected[0]['detail'] + ')') if expected[0]['detail'] else ''}")
+                add("device", "ok", f"{serial} connected")
             if other:
                 add("other-devices", "warn", f"other devices attached: {[d['serial'] for d in other]}")
         elif adb_available:
@@ -247,11 +251,6 @@ def evaluate_preflight(
     installed_path = None
     installed_hash = None
     if device_ready:
-        code, stdout, stderr = safe_adb(["-s", serial, "shell", "getprop", "ro.product.model"])
-        if code == 0:
-            add("device-model", "ok", stdout.decode("utf-8", "replace").strip() or "unknown model")
-        else:
-            add("device-model", "warn", "could not read ro.product.model")
         code, stdout, stderr = safe_adb(["-s", serial, "shell", "pm", "path", package])
         if code == 0:
             installed_path = parse_package_path(stdout.decode("utf-8", "replace"))
@@ -433,9 +432,7 @@ def selftest() -> int:
 
         def base_runner(args, timeout=60):
             if args == ["devices", "-l"]:
-                return 0, b"List of devices attached\ndevice-1\tdevice product:test model:VivoTest\n\n", b""
-            if args[-1] == "ro.product.model":
-                return 0, b"VivoTest\n", b""
+                return 0, b"List of devices attached\ndevice-1\tdevice product:test model:TestDevice\n\n", b""
             if "pm" in args and "path" in args:
                 return 0, b"package:/data/app/base.apk\n", b""
             if "sha256sum" in args:
@@ -490,8 +487,6 @@ def selftest() -> int:
         def no_package(args, timeout=60):
             if args == ["devices", "-l"]:
                 return 0, b"List of devices attached\ndevice-1\tdevice\n\n", b""
-            if args[-1] == "ro.product.model":
-                return 0, b"VivoTest\n", b""
             if "pm" in args and "path" in args:
                 return 0, b"", b""
             return 1, b"", b""
@@ -563,7 +558,11 @@ def selftest() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--serial", default=EXPECTED_SERIAL)
+    parser.add_argument(
+        "--serial",
+        default=os.environ.get("ANDROID_SERIAL"),
+        help="Android device serial (or set ANDROID_SERIAL); no serial is stored in the repo",
+    )
     parser.add_argument("--package", default=PACKAGE)
     parser.add_argument("--apk", default=str(APK_PATH))
     parser.add_argument("--asset-model", default=str(MODEL_ASSET_PATH))
@@ -582,6 +581,10 @@ def main() -> int:
 
     if args.selftest:
         return selftest()
+    if not args.serial:
+        parser.error(
+            "--serial or ANDROID_SERIAL is required; no device serial is stored in the repo"
+        )
 
     capture_root = Path(args.capture_root)
     if args.init_capture_root:

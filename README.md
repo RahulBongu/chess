@@ -128,7 +128,7 @@ npx expo lint
 - Added strict FEN validation in the bridge before passing positions to upstream `parse_fen`.
 - Created `ChalChessEngine` adapter implementing the `ChessEngine` interface with UCI PV-to-SAN conversion, mate-distance reporting, and illegal-move filtering.
 - Implemented `createDefaultEngine` in `src/chess/engineSelection.ts` with explicit heuristic fallback disclosure.
-- Verified native runtime on physical device (vivo V2336, Android 16) with 69 assertions, sub-millisecond cancellation (median 152 µs), and safe teardown under load.
+- Verified native runtime on physical device (Android ARM64 test device, Android 16) with 69 assertions, sub-millisecond cancellation (median 152 µs), and safe teardown under load.
 - Packaged into an offline release APK with zero network permissions (`android.permission.INTERNET` blocked).
 
 ## Milestone 3.6 additions
@@ -187,7 +187,7 @@ Board Study (`src/app/study.tsx`) provides offline position analysis for importe
 - **Embedded Native Engine (Chal v2.0.0):** Powered by an in-process JNI shared library (`libchal-engine.so`, 144,152 bytes) built from the MIT-licensed Chal v2.0.0 engine (commit `c5410b5`, released 2026-09-08). It includes embedded 49,346-byte NNUE evaluation weights in `src/net.h` with zero external file or network dependencies.
 - **Native Synchronization and Cancellation:** Uses C11 atomics (`atomic_int time_over_flag`) with acquire/release semantics in the engine loop. The JNI bridge serializes all search invocations with a mutex (`std::try_to_lock`), protects flag resets with monotonic search sequence IDs, and guarantees safe teardown without freeing native state while a search thread is active.
 - **Explicit Fallback Disclosure:** When the native library is unavailable (such as during web development or in environments without native binary support), the app automatically falls back to `HeuristicChessEngine` (2-ply depth) and surfaces a clear UI banner disclosing the fallback.
-- **Verification and Artifacts:** The native integration was verified on physical hardware (vivo V2336, Android 16 ARM64) across 69 runtime assertions covering engine accuracy, cancellation latency (median 152 µs), active teardown safety, and memory stability. Details, hashes, and reproduction steps are documented in [`modules/chal-engine/verification/README.md`](modules/chal-engine/verification/README.md).
+- **Verification and Artifacts:** The native integration was verified on physical hardware (Android ARM64 test device, Android 16 ARM64) across 69 runtime assertions covering engine accuracy, cancellation latency (median 152 µs), active teardown safety, and memory stability. Details, hashes, and reproduction steps are documented in [`modules/chal-engine/verification/README.md`](modules/chal-engine/verification/README.md).
 
 ## Features implemented
 

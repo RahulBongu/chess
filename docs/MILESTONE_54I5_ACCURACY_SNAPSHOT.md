@@ -60,7 +60,7 @@ this audit window.
   calibration, burst-averaged gate, frozen one-shot holdout.
 - `scripts/report_screen_benchmark_i5.py` — per-split accuracy report and
   machine-readable promotion verdict.
-- `scripts/preflight_vivo_capture.py` — vivo serial, APK hash, model hash,
+- `scripts/preflight_vivo_capture.py` — supplied device serial, APK hash, model hash,
   capture root and dump-target checks.
 - `scripts/verify_screen_benchmark_contract.py` — pins thresholds and runs
   every tool's self-test.
@@ -101,7 +101,7 @@ Offline guards now cover the full claims chain:
   falsely beating production on the brown baseline, no false board-exact
   claims, promotion tied to holdout wins on all three metrics without more
   wrong-colour home squares;
-- device readiness: vivo serial, installed APK hash, APK/asset model hash,
+- device readiness: supplied device serial, installed APK hash, APK/asset model hash,
   dump target writability, all three splits declared.
 
 None of these guards substitutes for the on-device automatic-start and first-ply
@@ -116,9 +116,9 @@ acceptance, which still require the vivo to be connected.
   it as "no data", not as a malformed result.
 - The accuracy guard reports a clear error for a non-object `results` field or
   missing production model instead of raising an attribute error.
-- Preflight converts mid-run adb failures into warning/block checks. A lost
-  connection while reading `ro.product.model` is reported without aborting the
-  remaining checks; a failed `pm path` or hash still blocks.
+- Preflight converts mid-run adb failures into warning/block checks without
+  aborting the remaining checks; a failed `pm path` or hash still blocks. It
+  does not read or record the phone model.
 - FEN labels with an en-passant target inconsistent with the side to move are
   rejected, as are castling rights without the matching king and rook.
 

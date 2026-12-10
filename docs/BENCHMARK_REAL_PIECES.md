@@ -191,7 +191,7 @@ Top-2 Accuracy (Unseen Physical):   >= 96.0%           56.77%                FAI
 King & Queen Recall:                >= 90.0%           K: 21.1%, Q: 5.5%     FAIL
 Abstention Minimum (>= 80%):        >= 80.0%           89.58%                PASS (>= 80%)
 Abstention Target (>= 90%):         >= 90.0%           89.58%                FAIL (< 90%)
-Target Device Latency (vivo V2336): <= 150 ms / board  UNVERIFIED            UNVERIFIED
+Target Device Latency (Android ARM64 test device): <= 150 ms / board  UNVERIFIED            UNVERIFIED
 Zero-Silent-Error Policy:           100.0%             100.0%                PASS
 Production Weight Isolation:        Strict Isolation   pieceModelWeights.ts  PASS
 Candidate Export Location:          Dedicated File     experimentalPiece...  PASS

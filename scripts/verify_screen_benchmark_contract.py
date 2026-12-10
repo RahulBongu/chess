@@ -310,7 +310,7 @@ def check_tooling_contract() -> None:
 
     preflight_text = texts.get("preflight", "")
     for snippet, label in (
-        ('EXPECTED_SERIAL = "10BE2A1B5Q00054"', "preflight vivo serial pinned"),
+        ('os.environ.get("ANDROID_SERIAL")', "preflight reads serial from environment"),
         ('PACKAGE = "com.anonymous.aichessnavigator"', "preflight package pinned"),
         (
             'PRODUCTION_MODEL_SHA256 = "4a78b7ad6145f2849f6d7ef18be6c1c4b124f909f984131f860820f90ddfffab"',

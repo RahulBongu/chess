@@ -371,7 +371,7 @@ class ManifestBuilderTests(unittest.TestCase):
         self.assertIn("0-100", manifest.brightness_error(-1))
 
     def test_device_error_requires_a_real_string(self):
-        self.assertIsNone(manifest.device_error("10BE2A1B5Q00054"))
+        self.assertIsNone(manifest.device_error("EXAMPLE123456"))
         self.assertIn("non-empty", manifest.device_error(""))
         self.assertIn("non-empty", manifest.device_error(123))
         self.assertIn("non-empty", manifest.device_error(None))
@@ -1252,7 +1252,7 @@ class PreflightTests(unittest.TestCase):
         self.assertIn("path separators", preflight.session_id_error("s/01"))
 
     def test_argument_errors_reject_obvious_typos(self):
-        self.assertEqual(preflight.argument_errors("10BE2A1B5Q00054", preflight.PACKAGE), [])
+        self.assertEqual(preflight.argument_errors("EXAMPLE123456", preflight.PACKAGE), [])
         self.assertTrue(preflight.argument_errors("", preflight.PACKAGE))
         self.assertTrue(preflight.argument_errors("bad serial", preflight.PACKAGE))
         self.assertTrue(preflight.argument_errors("serial", "not a package"))
@@ -1266,7 +1266,7 @@ class PreflightTests(unittest.TestCase):
 
     def test_parse_devices_records_unauthorized_state(self):
         devices = preflight.parse_devices(
-            "List of devices attached\n10BE2A1B5Q00054\tunauthorized\n\n"
+            "List of devices attached\nEXAMPLE123456\tunauthorized\n\n"
         )
         self.assertEqual(devices[0]["state"], "unauthorized")
 
@@ -1290,15 +1290,15 @@ class PreflightTests(unittest.TestCase):
         devices = preflight.parse_devices(
             "* daemon not running; starting now at tcp:5037\n"
             "List of devices attached\n"
-            "10BE2A1B5Q00054\tdevice product:vivo model:test\n\n"
+            "EXAMPLE123456\tdevice product:test model:test\n\n"
         )
         self.assertEqual(len(devices), 1)
-        self.assertEqual(devices[0]["serial"], "10BE2A1B5Q00054")
+        self.assertEqual(devices[0]["serial"], "EXAMPLE123456")
         self.assertEqual(devices[0]["state"], "device")
 
     def test_device_and_package_parsing(self):
         devices = preflight.parse_devices(
-            "List of devices attached\ndevice-1\tdevice product:vivo\nother\toffline\n\n"
+            "List of devices attached\ndevice-1\tdevice product:test\nother\toffline\n\n"
         )
         self.assertEqual([device["serial"] for device in devices], ["device-1", "other"])
         self.assertEqual(
@@ -1418,9 +1418,7 @@ class PreflightTests(unittest.TestCase):
 
             def runner(args, timeout=60):
                 if args == ["devices", "-l"]:
-                    return 0, b"List of devices attached\ndevice-1\tdevice product:vivo\n\n", b""
-                if args[-1] == "ro.product.model":
-                    return 0, b"VivoTest\n", b""
+                    return 0, b"List of devices attached\ndevice-1\tdevice product:test\n\n", b""
                 if "pm" in args and "path" in args:
                     return 0, b"package:/data/app/base.apk\n", b""
                 if "sha256sum" in args:
@@ -1507,14 +1505,14 @@ class PreflightTests(unittest.TestCase):
             self.assertTrue(any(check["name"] == "dump-target" for check in report["blockers"]))
 
             def adb_failure(args, timeout=60):
-                if "getprop" in args:
+                if "pm" in args and "path" in args:
                     raise preflight.PreflightError("adb connection lost")
                 return runner(args, timeout=timeout)
 
             report = run(run_adb=adb_failure)
+            self.assertFalse(report["ok"])
             self.assertTrue(
-                any(check["name"] == "device-model" and check["status"] == "warn"
-                    for check in report["checks"]),
+                any(check["name"] == "installed-apk" for check in report["blockers"]),
                 report["checks"],
             )
 

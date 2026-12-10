@@ -105,7 +105,7 @@ Top-2 Accuracy (Physical Set 4):   >= 96.0%           56.77%              63.80%
 Queen Recall (Physical Set 4):     >= 90.0%           5.47%               10.94%              12.50%           FAIL
 King Recall (Physical Set 4):      >= 90.0%           21.09%              24.22%              25.78%           FAIL
 Abstention Rate on Ambiguous:      >= 80.0% (90% tgt) 89.58%              88.28%              87.50%           PARTIAL (>=80%, <90%)
-Target Device Latency (vivo V2336):<= 150 ms / board  UNVERIFIED          UNVERIFIED          UNVERIFIED       UNVERIFIED
+Target Device Latency (Android ARM64 test device):<= 150 ms / board  UNVERIFIED          UNVERIFIED          UNVERIFIED       UNVERIFIED
 Zero-Silent-Error Enforcement:     100.0%             100.0%              100.0%              100.0%           PASS
 Production Weight Isolation:       pieceModelWeights  UNCHANGED           UNCHANGED           UNCHANGED        PASS
 ========================================================================================

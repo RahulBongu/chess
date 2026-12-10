@@ -110,7 +110,7 @@ not from the model:
  "position_id":"start","fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
  "corners_norm":[0.096,0.304,0.907,0.287,0.898,0.672,0.108,0.666],
  "orientation":"white_bottom","theme":"brown","brightness_pct":70,"distance":"nominal",
- "angle_deg":0,"source":"native-dump","device":"10BE2A1B5Q00054",
+ "angle_deg":0,"source":"native-dump","device":"<android-serial>",
  "apk_sha256":"<sha256>","captured_at":"2026-11-07T18:12:00+05:30"}
 ```
 
@@ -141,10 +141,12 @@ py -3 scripts/build_screen_capture_manifest.py --capture-root <dir> --out dist/c
 Before the first frame of a session, run:
 
 ```powershell
-py -3 scripts/preflight_vivo_capture.py --init-capture-root
+py -3 scripts/preflight_vivo_capture.py --serial <android-serial> --init-capture-root
 ```
 
-It blocks unless the expected vivo serial is connected and in `device` state,
+No device serial is stored in this repo: pass `--serial` or set
+`ANDROID_SERIAL` locally. It blocks unless that serial is connected and in
+`device` state,
 the installed APK hash equals the local release APK, the APK and asset model
 both equal the pinned `universal150` SHA-256, and the capture root has valid
 `sessions.json` and session directories. It only reads the device; it never
@@ -152,7 +154,7 @@ installs or captures. Fix every `[BLOCK]` before recording.
 
 `py -3 scripts/verify_screen_benchmark_contract.py` pins the evaluator,
 manifest builder, preflight and report tooling constants (uncertainty rule,
-start prior ceiling, contradiction rule, vivo serial, production model hash)
+start prior ceiling, contradiction rule, environment-provided device serial, production model hash)
 and runs each tool's self-test. It must pass before any result is quoted.
 
 After capture:

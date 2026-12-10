@@ -337,7 +337,7 @@ class LiveCameraView(
       .put("frame", "$name.png")
       .put("session_id", session)
       .put("source", "native-dump")
-      .put("device", android.os.Build.MODEL)
+      .put("device", "android-device")
       .put("captured_at", capturedAt)
       .put("timestamp_ms", timestampMs)
       .put("frame_size", org.json.JSONArray().put(width).put(height))

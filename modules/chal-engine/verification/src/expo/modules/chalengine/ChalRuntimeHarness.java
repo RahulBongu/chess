@@ -64,11 +64,7 @@ public final class ChalRuntimeHarness {
 
     startWatchdog();
 
-    out("DEVICE|model=" + Build.MODEL
-        + "|release=" + Build.VERSION.RELEASE
-        + "|sdk=" + Build.VERSION.SDK_INT
-        + "|abis=" + Arrays.toString(Build.SUPPORTED_ABIS)
-        + "|arch=" + System.getProperty("os.arch"));
+    out("DEVICE|redacted");
     out("MEMORY|start|" + memoryLine());
 
     ExecutorService workers = Executors.newCachedThreadPool();

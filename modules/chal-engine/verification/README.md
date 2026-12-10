@@ -8,7 +8,7 @@ host.
 
 ## Tested artifact
 
-- Device: vivo V2336, Android 16 (SDK 36), arm64-v8a.
+- Device: Android ARM64 test device, Android 16 (SDK 36), arm64-v8a.
 - Library: `modules/chal-engine/android/build/intermediates/stripped_native_libs/release/stripReleaseDebugSymbols/out/lib/arm64-v8a/libchal-engine.so`
 - Library SHA-256: `8d7c3c754c0b406bb3adad87bb38f8c125a132ac163b35f686496438f6836760`
 - The same bytes are packaged at `jni/arm64-v8a/libchal-engine.so` in
@@ -66,7 +66,7 @@ Run on the device:
 
 ```powershell
 $adb='C:\Users\rahul\AppData\Local\Android\Sdk\platform-tools\adb.exe'
-$dev='10BE2A1B5Q00054'
+$dev='<android-serial>'
 $lib='C:\dev\chess\modules\chal-engine\android\build\intermediates\stripped_native_libs\release\stripReleaseDebugSymbols\out\lib\arm64-v8a'
 & $adb -s $dev shell "mkdir -p /data/local/tmp/chal-verify-20261101"
 & $adb -s $dev push "$lib\libc++_shared.so" /data/local/tmp/chal-verify-20261101/
