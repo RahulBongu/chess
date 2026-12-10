@@ -976,6 +976,31 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(coverage["val_screen"]["conditions"]["theme"], {})
         self.assertEqual(warnings, [])
 
+    def test_add_to_groups_routes_one_frame_to_every_view(self):
+        groups = evaluator.structure_groups()
+        record = {
+            "session_id": "s05", "position_id": "e4", "theme": "green",
+            "brightness_pct": 70, "distance": "far", "angle_deg": 15,
+            "source": "screencap", "split": "val_screen",
+        }
+        probs = evaluator.perfect_start_probs()
+        metrics = evaluator.square_metrics(
+            probs, evaluator.parse_fen_to_classes(START_FEN)
+        )
+        evaluator.add_to_groups(groups, record, metrics, None)
+        self.assertEqual(groups["by_session"]["s05"]["frames"], 1)
+        self.assertEqual(groups["by_position"]["e4"]["frames"], 1)
+        self.assertEqual(groups["by_condition"]["theme"]["green"]["frames"], 1)
+        self.assertEqual(
+            groups["by_cell"][evaluator.cell_key(record)]["frames"], 1
+        )
+        self.assertEqual(
+            groups["by_condition"]["source"]["screencap"]["frames"], 1
+        )
+
+        other = evaluator.structure_groups()
+        self.assertEqual(other["by_session"], {})
+
     def test_cell_key_includes_session_position_and_condition(self):
         record = {
             "session_id": "s05", "position_id": "e4", "theme": "green",
