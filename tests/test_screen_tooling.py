@@ -1776,6 +1776,10 @@ class AccuracyGuardTests(unittest.TestCase):
         self.assertEqual(accuracy_guard.parse_fraction("19/32"), (19, 32))
         self.assertIsNone(accuracy_guard.parse_fraction("19"))
         self.assertIsNone(accuracy_guard.parse_fraction("a/32"))
+        self.assertIsNone(accuracy_guard.parse_fraction("-1/32"))
+        self.assertIsNone(accuracy_guard.parse_fraction("1/ 32"))
+        self.assertIsNone(accuracy_guard.parse_fraction(None))
+        self.assertEqual(accuracy_guard.parse_fraction("00/01"), (0, 1))
         impossible_fraction = json.loads(json.dumps(baseline))
         impossible_fraction["results"]["universal150_prod"]["brown_start_device"]["colour"] = "32/10"
         self.assertTrue(
