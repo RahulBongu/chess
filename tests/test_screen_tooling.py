@@ -1117,6 +1117,22 @@ class EvaluatorTests(unittest.TestCase):
             {"ece": None, "bins": []},
         )
 
+    def test_model_hashes_are_stable_for_distinct_files(self):
+        temp = Path(tempfile.mkdtemp(prefix="i5tool_modelhashes_"))
+        try:
+            first = temp / "first.onnx"
+            second = temp / "second.onnx"
+            first.write_bytes(b"first")
+            second.write_bytes(b"second")
+            hashes = evaluator.model_hashes(
+                {"first": str(first), "second": str(second)}
+            )
+            self.assertEqual(hashes["first"], evaluator.sha256_file(first))
+            self.assertEqual(hashes["second"], evaluator.sha256_file(second))
+            self.assertNotEqual(hashes["first"], hashes["second"])
+        finally:
+            shutil.rmtree(temp, ignore_errors=True)
+
     def test_calibration_source_and_holdout_guards(self):
         self.assertEqual(evaluator.expected_calibration_error([(1.0, True)] * 50)["ece"], 0.0)
         self.assertAlmostEqual(evaluator.expected_calibration_error([(1.0, False)] * 50)["ece"], 1.0)
