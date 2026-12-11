@@ -91,9 +91,12 @@ class ChessSquareClassifier(private val context: Context) {
     )
     val homography = squareToQuadrilateral(corners) ?: return null
 
-    var outIndex = 0
+    // Write directly in the ONNX graph's NCHW layout. The previous HWC ->
+    // CHW transpose allocated and copied a full 64-square batch on every frame.
+    val planeSize = INPUT_SIZE * INPUT_SIZE
     for (row in 0 until 8) {
       for (column in 0 until 8) {
+        val squareBase = (row * 8 + column) * 3 * planeSize
         for (y in 0 until INPUT_SIZE) {
           val v = (
             row + SQUARE_INSET + (y + 0.5) / INPUT_SIZE * TRAINING_CROP_RATIO
@@ -102,41 +105,21 @@ class ChessSquareClassifier(private val context: Context) {
             val u = (
               column + SQUARE_INSET + (x + 0.5) / INPUT_SIZE * TRAINING_CROP_RATIO
             ) / 8.0
+            val planeIndex = y * INPUT_SIZE + x
             val denominator = homography.g * u + homography.h * v + 1.0
             if (denominator == 0.0) {
-              input[outIndex] = 0f
-              input[outIndex + 1] = 0f
-              input[outIndex + 2] = 0f
-              outIndex += 3
+              input[squareBase + planeIndex] = 0f
+              input[squareBase + planeSize + planeIndex] = 0f
+              input[squareBase + 2 * planeSize + planeIndex] = 0f
               continue
             }
             val px = (homography.a * u + homography.b * v + homography.c) / denominator
             val py = (homography.d * u + homography.e * v + homography.f) / denominator
-            sampleRgb(rgba, width, height, px, py, outIndex)
-            outIndex += 3
+            sampleRgb(rgba, width, height, px, py, squareBase + planeIndex)
           }
         }
       }
     }
-
-    // The ONNX graph declares a (batch, 3, H, W) NCHW input tensor, but
-    // sampleRgb writes pixel-major RGB triplets. Transpose HWC -> CHW once
-    // per batch so cousins such as white_pawn and black_king are not
-    // scrambled into each other's channels and spatial coordinates.
-    val transposedInput = FloatArray(SQUARE_COUNT * 3 * INPUT_SIZE * INPUT_SIZE)
-    var transposedIndex = 0
-    for (square in 0 until SQUARE_COUNT) {
-      val squareBase = square * 3 * INPUT_SIZE * INPUT_SIZE
-      for (channel in 0 until 3) {
-        for (planeIndex in 0 until INPUT_SIZE * INPUT_SIZE) {
-          val sourceIndex = squareBase + planeIndex * 3 + channel
-          transposedInput[transposedIndex] = input[sourceIndex]
-          transposedIndex += 1
-        }
-      }
-    }
-    java.util.Arrays.fill(input, 0f)
-    System.arraycopy(transposedInput, 0, input, 0, transposedInput.size)
     val cropPrepMs = System.currentTimeMillis() - prepStart
     val onnxStart = System.currentTimeMillis()
     val scores = runInput() ?: return null
@@ -200,7 +183,8 @@ class ChessSquareClassifier(private val context: Context) {
         (rgba[topRight + channel].toInt() and 0xFF) * fx
       val bottom = (rgba[bottomLeft + channel].toInt() and 0xFF) * (1 - fx) +
         (rgba[bottomRight + channel].toInt() and 0xFF) * fx
-      input[outIndex + channel] = (((top * (1 - fy) + bottom * fy) / 127.5) - 1.0).toFloat()
+      input[outIndex + channel * INPUT_SIZE * INPUT_SIZE] =
+        (((top * (1 - fy) + bottom * fy) / 127.5) - 1.0).toFloat()
     }
   }
 
