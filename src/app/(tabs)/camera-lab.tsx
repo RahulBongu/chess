@@ -10,7 +10,10 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import { LiveCameraView } from '../../../modules/live-camera/src';
+import {
+  LiveCameraView,
+  type LiveCameraViewHandle,
+} from '../../../modules/live-camera/src';
 
 type LabMode = 'idle' | 'A' | 'B' | 'C';
 
@@ -24,7 +27,7 @@ export default function CameraLabScreen() {
   const [frameCount, setFrameCount] = useState(0);
   const [lastEvent, setLastEvent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const cameraRef = useRef<any>(null);
+  const cameraRef = useRef<LiveCameraViewHandle | null>(null);
   const busyRef = useRef(false);
 
   const previewWidth = Math.min(windowWidth - 24, 420);
@@ -191,16 +194,44 @@ export default function CameraLabScreen() {
         {error ? <Text style={styles.error}>{error}</Text> : null}
 
         <View style={styles.controls}>
-          <Pressable style={mode === 'idle' ? styles.primaryButton : styles.disabledButton} onPress={startModeA} disabled={mode !== 'idle'}>
+          <Pressable
+            style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
+            onPress={startModeA}
+            disabled={mode !== 'idle'}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: mode !== 'idle' }}
+            accessibilityLabel="Mode A: Expo preview"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Mode A: Expo preview</Text>
           </Pressable>
-          <Pressable style={mode === 'idle' ? styles.primaryButton : styles.disabledButton} onPress={startModeB} disabled={mode !== 'idle'}>
+          <Pressable
+            style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
+            onPress={startModeB}
+            disabled={mode !== 'idle'}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: mode !== 'idle' }}
+            accessibilityLabel="Mode B: CameraX preview"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Mode B: CameraX preview</Text>
           </Pressable>
-          <Pressable style={mode === 'idle' ? styles.primaryButton : styles.disabledButton} onPress={startModeC} disabled={mode !== 'idle'}>
+          <Pressable
+            style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
+            onPress={startModeC}
+            disabled={mode !== 'idle'}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: mode !== 'idle' }}
+            accessibilityLabel="Mode C: CameraX with analysis"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Mode C: CameraX + analysis</Text>
           </Pressable>
-          <Pressable style={mode === 'idle' ? styles.disabledButton : styles.secondaryButton} onPress={stop} disabled={mode === 'idle'}>
+          <Pressable
+            style={mode === 'idle' ? styles.disabledButton : styles.secondaryButton}
+            onPress={stop}
+            disabled={mode === 'idle'}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: mode === 'idle' }}
+            accessibilityLabel="Stop camera lab mode"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Stop</Text>
           </Pressable>
         </View>
