@@ -445,7 +445,12 @@ export default function BoardReviewScreen() {
           <View style={styles.imageCard}>
             <View style={styles.imageHeaderRow}>
               <Text style={styles.sectionHeader}>Attached Camera Capture (Raw Preview)</Text>
-              <Pressable style={styles.discardButton} onPress={handleDiscardImage}>
+              <Pressable
+                style={styles.discardButton}
+                onPress={handleDiscardImage}
+                accessibilityRole="button"
+                accessibilityLabel="Discard attached camera image"
+                hitSlop={8}>
                 <Text style={styles.discardButtonText}>Discard Image</Text>
               </Pressable>
             </View>
@@ -498,19 +503,44 @@ export default function BoardReviewScreen() {
 
         {/* Orientation and Reset Controls */}
         <View style={styles.controlsRow}>
-          <Pressable style={styles.secondaryButton} onPress={handleToggleOrientation}>
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleToggleOrientation}
+            accessibilityRole="button"
+            accessibilityLabel="Toggle board orientation"
+            accessibilityValue={{
+              text: orientation === 'white-bottom' ? 'White at bottom' : 'Black at bottom',
+            }}
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>
               {orientation === 'white-bottom' ? 'View: White at Bottom' : 'View: Black at Bottom'}
             </Text>
           </Pressable>
-          <Pressable style={styles.secondaryButton} onPress={handleResetDraft}>
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleResetDraft}
+            accessibilityRole="button"
+            accessibilityLabel="Clear board"
+            accessibilityHint="Remove every piece from the draft board"
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>Clear Board</Text>
           </Pressable>
-          <Pressable style={styles.secondaryButton} onPress={handleLoadStartingPosition}>
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleLoadStartingPosition}
+            accessibilityRole="button"
+            accessibilityLabel="Load initial setup"
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>Initial Setup</Text>
           </Pressable>
           {confirmedSquares.size < 64 ? (
-            <Pressable style={styles.secondaryButton} onPress={handleConfirmAll}>
+            <Pressable
+              style={styles.secondaryButton}
+              onPress={handleConfirmAll}
+              accessibilityRole="button"
+              accessibilityLabel="Confirm all squares"
+              accessibilityHint="Accept every suggested square as shown"
+              hitSlop={8}>
               <Text style={styles.secondaryButtonText}>Confirm All</Text>
             </Pressable>
           ) : null}
@@ -549,7 +579,19 @@ export default function BoardReviewScreen() {
                       },
                       isSelected ? styles.cellSelected : null,
                     ]}
-                    onPress={() => handleSquarePress(squareName)}>
+                    onPress={() => handleSquarePress(squareName)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${squareName}${
+                      piece
+                        ? ` ${piece === piece.toUpperCase() ? 'white' : 'black'} ${piece.toLowerCase()}`
+                        : ' empty'
+                    }${isConfirmed ? ', confirmed' : ', unconfirmed'}`}
+                    accessibilityState={{ selected: isSelected }}
+                    accessibilityHint={
+                      isSelected
+                        ? 'Selected. Choose a piece from the palette'
+                        : 'Select this square, then choose a piece'
+                    }>
                     <Text
                       style={[
                         styles.pieceGlyph,
@@ -634,7 +676,11 @@ export default function BoardReviewScreen() {
                     isSelected ? styles.paletteButtonActive : null,
                     isSuggested && !isSelected ? styles.paletteButtonSuggested : null,
                   ]}
-                  onPress={() => handlePaletteSelect(item.symbol)}>
+                  onPress={() => handlePaletteSelect(item.symbol)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Place ${item.label}${isSuggested ? ', suggested' : ''}`}
+                  accessibilityState={{ selected: Boolean(isSelected) }}
+                  hitSlop={8}>
                   <Text style={styles.paletteGlyph}>{item.glyph}</Text>
                   <Text style={styles.paletteLabel}>
                     {item.label.replace('White ', 'W ').replace('Black ', 'B ')}
@@ -655,12 +701,20 @@ export default function BoardReviewScreen() {
           <View style={styles.toggleRow}>
             <Pressable
               style={[styles.toggleButton, turn === 'w' ? styles.toggleButtonActive : null]}
-              onPress={() => setTurn('w')}>
+              onPress={() => setTurn('w')}
+              accessibilityRole="button"
+              accessibilityLabel="White to move"
+              accessibilityState={{ selected: turn === 'w' }}
+              hitSlop={8}>
               <Text style={turn === 'w' ? styles.toggleTextActive : styles.toggleText}>White to move</Text>
             </Pressable>
             <Pressable
               style={[styles.toggleButton, turn === 'b' ? styles.toggleButtonActive : null]}
-              onPress={() => setTurn('b')}>
+              onPress={() => setTurn('b')}
+              accessibilityRole="button"
+              accessibilityLabel="Black to move"
+              accessibilityState={{ selected: turn === 'b' }}
+              hitSlop={8}>
               <Text style={turn === 'b' ? styles.toggleTextActive : styles.toggleText}>Black to move</Text>
             </Pressable>
           </View>
@@ -670,22 +724,38 @@ export default function BoardReviewScreen() {
           <View style={styles.toggleRow}>
             <Pressable
               style={[styles.checkbox, castlingK ? styles.checkboxActive : null]}
-              onPress={() => setCastlingK((v) => !v)}>
+              onPress={() => setCastlingK((v) => !v)}
+              accessibilityRole="checkbox"
+              accessibilityLabel="White king-side castling rights"
+              accessibilityState={{ checked: castlingK }}
+              hitSlop={8}>
               <Text style={castlingK ? styles.checkboxTextActive : styles.checkboxText}>K (White O-O)</Text>
             </Pressable>
             <Pressable
               style={[styles.checkbox, castlingQ ? styles.checkboxActive : null]}
-              onPress={() => setCastlingQ((v) => !v)}>
+              onPress={() => setCastlingQ((v) => !v)}
+              accessibilityRole="checkbox"
+              accessibilityLabel="White queen-side castling rights"
+              accessibilityState={{ checked: castlingQ }}
+              hitSlop={8}>
               <Text style={castlingQ ? styles.checkboxTextActive : styles.checkboxText}>Q (White O-O-O)</Text>
             </Pressable>
             <Pressable
               style={[styles.checkbox, castlingSmallK ? styles.checkboxActive : null]}
-              onPress={() => setCastlingSmallK((v) => !v)}>
+              onPress={() => setCastlingSmallK((v) => !v)}
+              accessibilityRole="checkbox"
+              accessibilityLabel="Black king-side castling rights"
+              accessibilityState={{ checked: castlingSmallK }}
+              hitSlop={8}>
               <Text style={castlingSmallK ? styles.checkboxTextActive : styles.checkboxText}>k (Black O-O)</Text>
             </Pressable>
             <Pressable
               style={[styles.checkbox, castlingSmallQ ? styles.checkboxActive : null]}
-              onPress={() => setCastlingSmallQ((v) => !v)}>
+              onPress={() => setCastlingSmallQ((v) => !v)}
+              accessibilityRole="checkbox"
+              accessibilityLabel="Black queen-side castling rights"
+              accessibilityState={{ checked: castlingSmallQ }}
+              hitSlop={8}>
               <Text style={castlingSmallQ ? styles.checkboxTextActive : styles.checkboxText}>q (Black O-O-O)</Text>
             </Pressable>
           </View>
@@ -700,6 +770,8 @@ export default function BoardReviewScreen() {
                 onChangeText={setEnPassantInput}
                 placeholder="'-' or square"
                 autoCapitalize="none"
+                accessibilityLabel="En passant target square"
+                accessibilityHint="Use a square such as e3, or a dash for none"
               />
             </View>
             <View style={styles.metaInputBox}>
@@ -709,6 +781,7 @@ export default function BoardReviewScreen() {
                 value={halfmoveInput}
                 onChangeText={setHalfmoveInput}
                 keyboardType="numeric"
+                accessibilityLabel="Halfmove clock"
               />
             </View>
             <View style={styles.metaInputBox}>
@@ -718,6 +791,7 @@ export default function BoardReviewScreen() {
                 value={fullmoveInput}
                 onChangeText={setFullmoveInput}
                 keyboardType="numeric"
+                accessibilityLabel="Fullmove number"
               />
             </View>
           </View>
@@ -765,7 +839,11 @@ export default function BoardReviewScreen() {
             <Pressable
               style={validationResult.valid ? styles.primaryButton : styles.disabledButton}
               onPress={handleUseForLive}
-              disabled={!validationResult.valid}>
+              disabled={!validationResult.valid}
+              accessibilityRole="button"
+              accessibilityLabel="Use this position in live camera"
+              accessibilityState={{ disabled: !validationResult.valid }}
+              hitSlop={8}>
               <Text style={styles.primaryButtonText}>
                 {validationResult.valid
                   ? 'Use This Position in Live Camera'
@@ -776,7 +854,11 @@ export default function BoardReviewScreen() {
           <Pressable
             style={validationResult.valid ? styles.primaryButton : styles.disabledButton}
             onPress={handleSendToStudy}
-            disabled={!validationResult.valid}>
+            disabled={!validationResult.valid}
+            accessibilityRole="button"
+            accessibilityLabel="Send position to Board Study"
+            accessibilityState={{ disabled: !validationResult.valid }}
+            hitSlop={8}>
             <Text style={styles.primaryButtonText}>
               {validationResult.valid ? 'Send Position to Board Study' : 'Resolve Errors to Send to Study'}
             </Text>
