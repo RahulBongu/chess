@@ -48,6 +48,10 @@ import {
   type TemporalFusionOptions,
 } from './temporalFusion.ts';
 
+function isChessSquare(value: string): value is ChessSquare {
+  return /^[a-h][1-8]$/.test(value);
+}
+
 export type TrackingSource = 'detector' | 'motion' | 'hold' | 'none';
 
 /**
@@ -906,7 +910,16 @@ export class LiveGuidanceCoordinator {
 
     // 6. Construct human instruction text
     let instruction = 'Point camera at the board.';
-    const bestMove = analysisEligible ? this.currentAnalysis?.bestMove ?? null : null;
+    const rawBestMove = analysisEligible ? this.currentAnalysis?.bestMove ?? null : null;
+    const bestMove: RecognizedMove | null =
+      rawBestMove && isChessSquare(rawBestMove.from) && isChessSquare(rawBestMove.to)
+        ? {
+            from: rawBestMove.from,
+            to: rawBestMove.to,
+            san: rawBestMove.san,
+            promotion: rawBestMove.promotion,
+          }
+        : null;
 
     if (trackingState === 'lost' || trackingState === 'uncalibrated') {
       instruction = 'Locating board... Keep all 4 corners in view.';
@@ -984,14 +997,7 @@ export class LiveGuidanceCoordinator {
       turn,
       fen: currentFen,
       instruction,
-      bestMove: bestMove
-        ? {
-            from: bestMove.from as any,
-            to: bestMove.to as any,
-            san: bestMove.san,
-            promotion: bestMove.promotion,
-          }
-        : null,
+      bestMove,
       evaluationScore: recognitionUsable ? this.currentAnalysis?.score ?? null : null,
       engineName: this.engineSelection.engineName,
       isEngineAnalyzing: this.isAnalyzing && analysisEligible,
@@ -1081,8 +1087,8 @@ export class LiveGuidanceCoordinator {
     };
   }
 
-  private getPieceNameAtSquare(square: string): string {
-    const piece = this.recognizer.getGame().pieceAt(square as any);
+  private getPieceNameAtSquare(square: ChessSquare): string {
+    const piece = this.recognizer.getGame().pieceAt(square);
     if (!piece) return 'piece';
     switch (piece.type) {
       case 'p':

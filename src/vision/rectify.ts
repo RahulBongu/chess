@@ -503,7 +503,9 @@ export function rectifyMat(
     const solveMethod = DecompTypes?.DECOMP_LU ?? 0;
     transformMat = OpenCV.getPerspectiveTransform(srcVector, dstVector, solveMethod);
 
-    const channels = (src as any)?.channels ?? 3;
+    const rawChannels = (src as { channels?: unknown }).channels;
+    const channels =
+      typeof rawChannels === 'number' && Number.isFinite(rawChannels) ? rawChannels : 3;
     const dataType =
       channels === 1
         ? (DataTypes?.CV_8UC1 ?? 0)
