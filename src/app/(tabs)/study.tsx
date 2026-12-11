@@ -203,13 +203,25 @@ export default function StudyScreen() {
           multiline
           autoCapitalize="none"
           autoCorrect={false}
+          accessibilityLabel="FEN or PGN input"
+          accessibilityHint="Paste a chess position or game, then choose Import"
         />
 
         <View style={styles.controls}>
-          <Pressable style={styles.primaryButton} onPress={handleImport}>
+          <Pressable
+            style={styles.primaryButton}
+            onPress={handleImport}
+            accessibilityRole="button"
+            accessibilityLabel="Import FEN or PGN"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Import</Text>
           </Pressable>
-          <Pressable style={styles.secondaryButton} onPress={handleClear}>
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleClear}
+            accessibilityRole="button"
+            accessibilityLabel="Clear imported position"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Clear</Text>
           </Pressable>
         </View>
@@ -221,7 +233,11 @@ export default function StudyScreen() {
             <Pressable
               style={isAnalyzing ? styles.disabledButton : styles.primaryButton}
               onPress={handleAnalyze}
-              disabled={isAnalyzing}>
+              disabled={isAnalyzing}
+              accessibilityRole="button"
+              accessibilityLabel={isAnalyzing ? 'Analyzing position' : 'Analyze current position'}
+              accessibilityState={{ disabled: isAnalyzing, busy: isAnalyzing }}
+              hitSlop={8}>
               <Text style={styles.buttonText}>{isAnalyzing ? 'Analyzing...' : 'Analyze'}</Text>
             </Pressable>
           </View>
@@ -279,25 +295,41 @@ export default function StudyScreen() {
               <Pressable
                 style={canGoBack ? styles.secondaryButton : styles.disabledButton}
                 onPress={() => canGoBack && setCurrentIndex(0)}
-                disabled={!canGoBack}>
+                disabled={!canGoBack}
+                accessibilityRole="button"
+                accessibilityLabel="Go to first position"
+                accessibilityState={{ disabled: !canGoBack }}
+                hitSlop={8}>
                 <Text style={styles.buttonText}>First</Text>
               </Pressable>
               <Pressable
                 style={canGoBack ? styles.secondaryButton : styles.disabledButton}
                 onPress={() => canGoBack && setCurrentIndex((value) => value - 1)}
-                disabled={!canGoBack}>
+                disabled={!canGoBack}
+                accessibilityRole="button"
+                accessibilityLabel="Go to previous position"
+                accessibilityState={{ disabled: !canGoBack }}
+                hitSlop={8}>
                 <Text style={styles.buttonText}>Prev</Text>
               </Pressable>
               <Pressable
                 style={canGoForward ? styles.secondaryButton : styles.disabledButton}
                 onPress={() => canGoForward && setCurrentIndex((value) => value + 1)}
-                disabled={!canGoForward}>
+                disabled={!canGoForward}
+                accessibilityRole="button"
+                accessibilityLabel="Go to next position"
+                accessibilityState={{ disabled: !canGoForward }}
+                hitSlop={8}>
                 <Text style={styles.buttonText}>Next</Text>
               </Pressable>
               <Pressable
                 style={canGoForward ? styles.secondaryButton : styles.disabledButton}
                 onPress={() => canGoForward && setCurrentIndex(positions.length - 1)}
-                disabled={!canGoForward}>
+                disabled={!canGoForward}
+                accessibilityRole="button"
+                accessibilityLabel="Go to last position"
+                accessibilityState={{ disabled: !canGoForward }}
+                hitSlop={8}>
                 <Text style={styles.buttonText}>Last</Text>
               </Pressable>
             </View>
