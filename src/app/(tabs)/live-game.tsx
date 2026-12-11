@@ -813,7 +813,12 @@ export default function LiveGameScreen() {
           <Text style={styles.body}>
             Hold phone and aim at your chessboard. Live guidance overlays optimal moves onto physical squares.
           </Text>
-          <Pressable style={styles.primaryButton} onPress={handleStart}>
+          <Pressable
+            style={styles.primaryButton}
+            onPress={handleStart}
+            accessibilityRole="button"
+            accessibilityLabel="Enable camera and start live guidance"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Enable Camera & Start</Text>
           </Pressable>
         </View>
@@ -897,7 +902,9 @@ export default function LiveGameScreen() {
               style={styles.turnBadge}
               onPress={toggleTurn}
               accessibilityRole="button"
-              accessibilityLabel="Change side to move">
+              accessibilityLabel="Change side to move"
+              accessibilityHint="Toggle whether White or Black is to move"
+              hitSlop={8}>
               <Text style={styles.turnText}>
                 {guidance?.turn === 'w' ? 'WHITE TO MOVE' : 'BLACK TO MOVE'} ⇄
               </Text>
@@ -910,7 +917,7 @@ export default function LiveGameScreen() {
               </View>
             ) : null}
           </View>
-          <Text style={styles.instructionBanner}>
+          <Text style={styles.instructionBanner} accessibilityLiveRegion="polite">
             {guidance?.instruction ?? status}
           </Text>
           {guidance && guidance.positionState !== 'POSITION_CONFIRMED' ? (
@@ -1039,7 +1046,10 @@ export default function LiveGameScreen() {
               style={StyleSheet.absoluteFill}
               onPress={(event) =>
                 handleCalibrationTap(event.nativeEvent.locationX, event.nativeEvent.locationY)
-              }>
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Tap board corner ${Math.min(calibrationPoints.length + 1, 4)} of 4`}
+              accessibilityHint="Tap a playing-area corner of the board, not the frame">
               <View style={styles.calibrationBanner} pointerEvents="none">
                 <Text style={styles.calibrationBannerText}>
                   Tap corner {Math.min(calibrationPoints.length + 1, 4)}/4 · playing-area corners,
@@ -1068,17 +1078,32 @@ export default function LiveGameScreen() {
         <View style={styles.controlsRow}>
           <Pressable
             style={active ? styles.secondaryButton : styles.primaryButton}
-            onPress={active ? handleStop : handleStart}>
+            onPress={active ? handleStop : handleStart}
+            accessibilityRole="button"
+            accessibilityLabel={active ? 'Stop camera' : 'Start camera'}
+            accessibilityState={{ disabled: !active && !permission?.granted }}
+            hitSlop={8}>
             <Text style={styles.buttonText}>{active ? 'Stop Camera' : 'Start Camera'}</Text>
           </Pressable>
 
-          <Pressable style={styles.utilityButton} onPress={toggleOrientation}>
+          <Pressable
+            style={styles.utilityButton}
+            onPress={toggleOrientation}
+            accessibilityRole="button"
+            accessibilityLabel="Toggle board orientation"
+            accessibilityValue={{ text: orientation === 'white_bottom' ? 'White bottom' : 'Black bottom' }}
+            hitSlop={8}>
             <Text style={styles.utilityButtonText}>
               {orientation === 'white_bottom' ? 'White Bottom' : 'Black Bottom'}
             </Text>
           </Pressable>
 
-          <Pressable style={styles.utilityButton} onPress={handleAssistCorners}>
+          <Pressable
+            style={styles.utilityButton}
+            onPress={handleAssistCorners}
+            accessibilityRole="button"
+            accessibilityLabel={calibrating ? 'Cancel corner calibration' : 'Assist corners'}
+            hitSlop={8}>
             <Text style={styles.utilityButtonText}>
               {calibrating ? 'Cancel Corners' : 'Assist Corners'}
             </Text>
@@ -1087,6 +1112,10 @@ export default function LiveGameScreen() {
           {active && guidance?.startReady && !guidance.positionConfirmed ? (
             <Pressable
               style={styles.primaryButton}
+              accessibilityRole="button"
+              accessibilityLabel="Confirm standard starting position"
+              accessibilityHint="Only use when the physical board is the untouched starting position"
+              hitSlop={8}
               onPress={() => {
                 const ok = coordinatorRef.current?.confirmStartingPosition() ?? false;
                 if (ok) {
@@ -1103,6 +1132,12 @@ export default function LiveGameScreen() {
           {active && !guidance?.positionConfirmed ? (
             <Pressable
               style={styles.utilityButton}
+              accessibilityRole="button"
+              accessibilityLabel="Toggle initialization mode"
+              accessibilityValue={{
+                text: guidance?.initializationMode === 'standard_start' ? 'Standard start' : 'Custom board',
+              }}
+              hitSlop={8}
               onPress={() => {
                 const current = coordinatorRef.current?.getInitializationMode() ?? 'standard_start';
                 const nextMode = current === 'standard_start' ? 'arbitrary_position' : 'standard_start';
@@ -1120,22 +1155,42 @@ export default function LiveGameScreen() {
           ) : null}
 
           {active ? (
-            <Pressable style={styles.utilityButton} onPress={handleEditPosition}>
+            <Pressable
+              style={styles.utilityButton}
+              onPress={handleEditPosition}
+              accessibilityRole="button"
+              accessibilityLabel="Set position manually"
+              hitSlop={8}>
               <Text style={styles.utilityButtonText}>Set Position</Text>
             </Pressable>
           ) : null}
 
           {manualCalibrated ? (
-            <Pressable style={styles.utilityButton} onPress={handleResumeAutoDetect}>
+            <Pressable
+              style={styles.utilityButton}
+              onPress={handleResumeAutoDetect}
+              accessibilityRole="button"
+              accessibilityLabel="Resume automatic board detection"
+              hitSlop={8}>
               <Text style={styles.utilityButtonText}>Auto Detect</Text>
             </Pressable>
           ) : null}
 
-          <Pressable style={styles.utilityButton} onPress={handleGoToReview}>
+          <Pressable
+            style={styles.utilityButton}
+            onPress={handleGoToReview}
+            accessibilityRole="button"
+            accessibilityLabel="Review and fix recognized position"
+            hitSlop={8}>
             <Text style={styles.utilityButtonText}>Review / Fix</Text>
           </Pressable>
 
-          <Pressable style={styles.utilityButton} onPress={() => setNoticesVisible(true)}>
+          <Pressable
+            style={styles.utilityButton}
+            onPress={() => setNoticesVisible(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Show third-party licences"
+            hitSlop={8}>
             <Text style={styles.utilityButtonText}>Licences</Text>
           </Pressable>
         </View>
@@ -1158,6 +1213,9 @@ export default function LiveGameScreen() {
                 <Pressable
                   key={piece}
                   style={styles.promotionButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Promote to ${label}`}
+                  hitSlop={8}
                   onPress={() => {
                     const ok = coordinatorRef.current?.getRecognizer().confirmPromotion(piece);
                     setStatus(
@@ -1338,7 +1396,12 @@ export default function LiveGameScreen() {
             <ScrollView style={styles.noticeScroll}>
               <Text style={styles.noticeText}>{THIRD_PARTY_NOTICES}</Text>
             </ScrollView>
-            <Pressable style={styles.primaryButton} onPress={() => setNoticesVisible(false)}>
+            <Pressable
+              style={styles.primaryButton}
+              onPress={() => setNoticesVisible(false)}
+              accessibilityRole="button"
+              accessibilityLabel="Close third-party notices"
+              hitSlop={8}>
               <Text style={styles.buttonText}>Close</Text>
             </Pressable>
           </View>
