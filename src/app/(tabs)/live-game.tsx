@@ -227,7 +227,7 @@ export default function LiveGameScreen() {
       diagnostics.noteNativeTracking(native.analyzedFrames, native.droppedFrames);
       diagnostics.counters.trackingEventsReceived += 1;
       const received = diagnostics.counters.trackingEventsReceived;
-      if (received <= 3 || received % 50 === 0) {
+      if (__DEV__ && (received <= 3 || received % 50 === 0)) {
         console.log(
           `[LiveCameraDiag] tracking rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
         );
@@ -300,7 +300,7 @@ export default function LiveGameScreen() {
       diagnostics.noteNativeDetection(native.analyzedFrames, native.droppedFrames);
       diagnostics.counters.detectionEventsReceived += 1;
       const received = diagnostics.counters.detectionEventsReceived;
-      if (received <= 3 || received % 25 === 0) {
+      if (__DEV__ && (received <= 3 || received % 25 === 0)) {
         console.log(
           `[LiveCameraDiag] detection rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
         );
