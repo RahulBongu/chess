@@ -135,31 +135,55 @@ export default function ChessScreen() {
         </View>
 
         <View style={styles.controls}>
-          <Pressable style={styles.button} onPress={handleUndo}>
+          <Pressable
+            style={styles.button}
+            onPress={handleUndo}
+            accessibilityRole="button"
+            accessibilityLabel="Undo last move"
+            accessibilityState={{ disabled: history.length === 0 }}
+            hitSlop={8}>
             <Text style={styles.buttonText}>Undo</Text>
           </Pressable>
-          <Pressable style={[styles.button, styles.secondaryButton]} onPress={handleRestart}>
+          <Pressable
+            style={[styles.button, styles.secondaryButton]}
+            onPress={handleRestart}
+            accessibilityRole="button"
+            accessibilityLabel="Restart game"
+            accessibilityHint="Reset the board to the starting position"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Restart</Text>
           </Pressable>
           <Pressable
             style={[styles.button, styles.setupButton]}
-            onPress={() => router.push('/camera-setup')}>
+            onPress={() => router.push('/camera-setup')}
+            accessibilityRole="button"
+            accessibilityLabel="Open camera and board setup"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Camera / Board Setup</Text>
           </Pressable>
           <Pressable
             style={[styles.button, styles.liveButton]}
-            onPress={handleOpenLiveGame}>
+            onPress={handleOpenLiveGame}
+            accessibilityRole="button"
+            accessibilityLabel="Open live game"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Live Game</Text>
           </Pressable>
           <Pressable
             style={[styles.button, styles.setupButton]}
-            onPress={() => router.push('/study')}>
+            onPress={() => router.push('/study')}
+            accessibilityRole="button"
+            accessibilityLabel="Open board study"
+            hitSlop={8}>
             <Text style={styles.buttonText}>Board Study</Text>
           </Pressable>
           {typeof __DEV__ !== 'undefined' && __DEV__ ? (
             <Pressable
               style={[styles.button, styles.setupButton]}
-              onPress={() => router.push('/camera-lab')}>
+              onPress={() => router.push('/camera-lab')}
+              accessibilityRole="button"
+              accessibilityLabel="Open camera lab diagnostics"
+              hitSlop={8}>
               <Text style={styles.buttonText}>Camera Lab</Text>
             </Pressable>
           ) : null}
@@ -198,14 +222,22 @@ export default function ChessScreen() {
                 <Pressable
                   key={piece}
                   style={styles.promotionButton}
-                  onPress={() => handlePromotion(piece)}>
+                  onPress={() => handlePromotion(piece)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Promote to ${piece === 'q' ? 'queen' : piece === 'r' ? 'rook' : piece === 'b' ? 'bishop' : 'knight'}`}
+                  hitSlop={8}>
                   <Text style={styles.promotionGlyph}>
                     {PIECE_GLYPHS[`w${piece}`]}
                   </Text>
                 </Pressable>
               ))}
             </View>
-            <Pressable style={styles.cancelButton} onPress={() => setPendingPromotion(null)}>
+            <Pressable
+              style={styles.cancelButton}
+              onPress={() => setPendingPromotion(null)}
+              accessibilityRole="button"
+              accessibilityLabel="Cancel promotion"
+              hitSlop={8}>
               <Text style={styles.cancelText}>Cancel</Text>
             </Pressable>
           </View>

@@ -55,7 +55,17 @@ export function ChessBoard({
                   { width: squareSize, height: squareSize, backgroundColor },
                 ]}
                 accessibilityRole="button"
-                accessibilityLabel={`${square}${piece ? ` ${piece.color} ${piece.type}` : ''}`}>
+                accessibilityLabel={`${square}${piece ? ` ${piece.color} ${piece.type}` : ''}`}
+                accessibilityState={{ selected: isSelected }}
+                accessibilityHint={
+                  isLegal
+                    ? piece
+                      ? 'Legal capture destination'
+                      : 'Legal move destination'
+                    : piece
+                      ? 'Select this piece'
+                      : 'Empty square'
+                }>
                 {isLegal && !piece ? <View style={styles.legalDot} /> : null}
                 {isLegal && piece ? <View style={styles.legalCaptureRing} /> : null}
                 {piece ? (
