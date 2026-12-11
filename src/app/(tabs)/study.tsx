@@ -45,12 +45,19 @@ export default function StudyScreen() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [moves, setMoves] = useState<string[]>([]);
   const lastImportedFenRef = useRef<string | null>(null);
+  const routeStateRef = useRef<StudyRouteState>({
+    input: '',
+    positions: [],
+    moves: [],
+    currentIndex: 0,
+    error: null,
+    lastImportedFen: null,
+  });
 
+  // Keep a ref mirror so the route-import effect below can run only when the
+  // route FEN changes, without capturing stale React state in its closure.
   useEffect(() => {
-    if (!routeFen || typeof routeFen !== 'string') {
-      return;
-    }
-    const currentRouteState: StudyRouteState = {
+    routeStateRef.current = {
       input,
       positions,
       moves,
@@ -58,6 +65,13 @@ export default function StudyScreen() {
       error,
       lastImportedFen: lastImportedFenRef.current,
     };
+  });
+
+  useEffect(() => {
+    if (!routeFen || typeof routeFen !== 'string') {
+      return;
+    }
+    const currentRouteState = routeStateRef.current;
     const { state: nextState, updated } = handleStudyRouteFen(currentRouteState, routeFen);
     if (updated) {
       lastImportedFenRef.current = nextState.lastImportedFen;
@@ -66,7 +80,7 @@ export default function StudyScreen() {
       setPositions(nextState.positions);
       setMoves(nextState.moves);
       setCurrentIndex(nextState.currentIndex);
-    } else if (nextState.error && nextState.error !== error) {
+    } else if (nextState.error && nextState.error !== currentRouteState.error) {
       setError(nextState.error);
     }
   }, [routeFen]);
