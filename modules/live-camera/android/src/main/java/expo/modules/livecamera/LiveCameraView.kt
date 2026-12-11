@@ -40,6 +40,8 @@ class LiveCameraView(
     private const val GRAY_DOWNSAMPLE = 4
     private const val ANALYSIS_WIDTH = 1280
     private const val ANALYSIS_HEIGHT = 960
+    private const val MAX_CAPTURE_DUMP_FRAMES = 5000
+    private val CAPTURE_SESSION_PATTERN = Regex("^[A-Za-z0-9][A-Za-z0-9_-]*$")
   }
 
   private val previewView = PreviewView(context).apply {
@@ -209,6 +211,13 @@ class LiveCameraView(
       captureDumpSession = null
       return
     }
+    if (!CAPTURE_SESSION_PATTERN.matches(session)) {
+      android.util.Log.w(
+        "LiveCameraDiag",
+        "capture dump ignored: session must be a plain token",
+      )
+      return
+    }
     captureDumpSession = session
     dumpSeq.set(0)
     android.util.Log.i("LiveCameraDiag", "capture dump started session=$session")
@@ -269,10 +278,20 @@ class LiveCameraView(
     if (!captureDumpAllowed || scores == null || corners == null || corners.size != 8) {
       return
     }
+    val seq = dumpSeq.getAndIncrement()
+    if (seq >= MAX_CAPTURE_DUMP_FRAMES) {
+      dumpDroppedCount.incrementAndGet()
+      if (seq == MAX_CAPTURE_DUMP_FRAMES) {
+        android.util.Log.w(
+          "LiveCameraDiag",
+          "capture dump frame cap reached; further frames dropped",
+        )
+      }
+      return
+    }
     val rgbaCopy = rgba.copyOf()
     val cornersCopy = corners.copyOf()
     val scoresCopy = scores.copyOf()
-    val seq = dumpSeq.getAndIncrement()
     val timestampMs = System.currentTimeMillis()
     try {
       dumpExecutor.execute {
