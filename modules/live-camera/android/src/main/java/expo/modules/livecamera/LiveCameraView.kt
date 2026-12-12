@@ -85,7 +85,7 @@ class LiveCameraView(
   // reproduce the device path bit-for-bit. DEBUG ONLY: the dump is hard-gated
   // on ApplicationInfo.FLAG_DEBUGGABLE, so a release APK can never write frames
   // even if the session prop is set. See docs/VIVO_SCREEN_CAPTURE_PROTOCOL_54I5.md.
-  private val captureDumpAllowed: Boolean by lazy {
+  private val debuggableBuild: Boolean by lazy {
     (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
   }
 
@@ -203,7 +203,7 @@ class LiveCameraView(
    * builds. Frames are written to i5capture/<session>/ under app external files.
    */
   fun setCaptureDumpSession(session: String) {
-    if (!captureDumpAllowed) {
+    if (!debuggableBuild) {
       android.util.Log.w("LiveCameraDiag", "capture dump ignored: not a debuggable build")
       return
     }
@@ -275,7 +275,7 @@ class LiveCameraView(
     requestId: Int,
   ) {
     val session = captureDumpSession ?: return
-    if (!captureDumpAllowed || scores == null || corners == null || corners.size != 8) {
+    if (!debuggableBuild || scores == null || corners == null || corners.size != 8) {
       return
     }
     val seq = dumpSeq.getAndIncrement()
@@ -615,7 +615,7 @@ class LiveCameraView(
           val base64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
           val rotationDegrees = imageProxy.imageInfo.rotationDegrees
           val analyzed = analysisAnalyzedCount.get()
-          if (analyzed <= 3 || analyzed % 25 == 0) {
+          if (debuggableBuild && (analyzed <= 3 || analyzed % 25 == 0)) {
             android.util.Log.i(
               "LiveCameraDiag",
               "detection analysed=$analyzed skipped=${analysisDroppedCount.get()} ${grayWidth}x${grayHeight}"
@@ -717,7 +717,7 @@ class LiveCameraView(
           val base64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
           val rotationDegrees = imageProxy.imageInfo.rotationDegrees
           val analyzed = trackingAnalyzedCount.get()
-          if (analyzed <= 3 || analyzed % 50 == 0) {
+          if (debuggableBuild && (analyzed <= 3 || analyzed % 50 == 0)) {
             android.util.Log.i(
               "LiveCameraDiag",
               "tracking analysed=$analyzed skipped=${trackingDroppedCount.get()} ${outputWidth}x${outputHeight}"
