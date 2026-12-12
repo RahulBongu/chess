@@ -16,7 +16,8 @@ import {
 import { deleteCachedCapture } from '@/vision/imageLifecycle';
 import { resolveCameraAvailability } from '@/camera/availability';
 import { detectBoardFromBase64 } from '@/vision/detectBoard';
-import type { CandidateDiagnostic } from '@/vision/types';import { SafeAreaView } from 'react-native-safe-area-context';
+import type { CandidateDiagnostic } from '@/vision/types';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   NormalizedPoint,
@@ -462,16 +463,31 @@ export default function CameraSetupScreen() {
           {permanentlyDenied ? (
             <>
               <Text style={styles.warning}>Camera permission was denied. Enable it in system settings, then return to this screen.</Text>
-              <Pressable style={styles.primaryButton} onPress={handleOpenSettings} accessibilityRole="button">
+              <Pressable
+                style={styles.primaryButton}
+                onPress={handleOpenSettings}
+                accessibilityRole="button"
+                accessibilityLabel="Open system camera settings"
+                hitSlop={8}>
                 <Text style={styles.buttonText}>Open settings</Text>
               </Pressable>
             </>
           ) : (
-            <Pressable style={styles.primaryButton} onPress={handleEnableCamera} accessibilityRole="button">
+            <Pressable
+              style={styles.primaryButton}
+              onPress={handleEnableCamera}
+              accessibilityRole="button"
+              accessibilityLabel="Enable camera"
+              hitSlop={8}>
               <Text style={styles.buttonText}>Enable camera</Text>
             </Pressable>
           )}
-          <Pressable style={styles.secondaryButton} onPress={handleReturnToBoard} accessibilityRole="button">
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleReturnToBoard}
+            accessibilityRole="button"
+            accessibilityLabel="Return to chessboard"
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>Return to chessboard</Text>
           </Pressable>
         </ScrollView>
@@ -485,7 +501,12 @@ export default function CameraSetupScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.title}>Camera / Board Setup</Text>
           <Text style={styles.warning}>No camera is available in this browser.</Text>
-          <Pressable style={styles.secondaryButton} onPress={handleReturnToBoard} accessibilityRole="button">
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleReturnToBoard}
+            accessibilityRole="button"
+            accessibilityLabel="Return to chessboard"
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>Return to chessboard</Text>
           </Pressable>
         </ScrollView>
@@ -516,7 +537,13 @@ export default function CameraSetupScreen() {
                 style={StyleSheet.absoluteFill}
                 resizeMode="contain"
               />
-              <Pressable style={StyleSheet.absoluteFill} onPress={handleImagePress} accessibilityLabel="Detected board image" />
+              <Pressable
+                style={StyleSheet.absoluteFill}
+                onPress={handleImagePress}
+                accessibilityRole="button"
+                accessibilityLabel="Detected board image"
+                accessibilityHint="Tap to move the selected corner"
+              />
               {(() => {
                 const displayWidth = capturedDisplaySize?.width ?? previewWidth;
                 const displayHeight = capturedDisplaySize?.height ?? previewHeight;
@@ -563,7 +590,11 @@ export default function CameraSetupScreen() {
                       <Pressable
                         key={`detected-point-${index}`}
                         onPress={() => setSelectedCorner(index)}
+                        accessibilityRole="button"
                         accessibilityLabel={`Corner ${index + 1}, ${CORNER_LABELS[index] ?? 'board corner'}`}
+                        accessibilityState={{ selected: selectedCorner === index }}
+                        accessibilityHint="Select this corner, then tap the image to move it"
+                        hitSlop={8}
                         style={[
                           styles.marker,
                           selectedCorner === index && styles.selectedMarker,
@@ -627,20 +658,30 @@ export default function CameraSetupScreen() {
                     setDetectedCorners(sorted);
                     setStatusMessage('Corners sorted clockwise starting from top-left.');
                   }}
-                  accessibilityRole="button">
+                  accessibilityRole="button"
+                  accessibilityLabel="Sort corners clockwise"
+                  hitSlop={8}>
                   <Text style={styles.secondaryButtonText}>Sort corners clockwise</Text>
                 </Pressable>
               </View>
             ) : null}
             <View style={styles.controls}>
-              <Pressable style={styles.secondaryButton} onPress={handleRetake} accessibilityRole="button">
+              <Pressable
+                style={styles.secondaryButton}
+                onPress={handleRetake}
+                accessibilityRole="button"
+                accessibilityLabel="Retake image"
+                hitSlop={8}>
                 <Text style={styles.secondaryButtonText}>Retake image</Text>
               </Pressable>
               <Pressable
                 style={isValidCalibration(detectedCorners).valid ? styles.primaryButton : styles.disabledButton}
                 onPress={handleConfirmDetection}
                 disabled={!isValidCalibration(detectedCorners).valid}
-                accessibilityRole="button">
+                accessibilityRole="button"
+                accessibilityLabel="Confirm detected calibration"
+                accessibilityState={{ disabled: !isValidCalibration(detectedCorners).valid }}
+                hitSlop={8}>
                 <Text style={styles.buttonText}>Confirm calibration</Text>
               </Pressable>
             </View>
@@ -659,7 +700,13 @@ export default function CameraSetupScreen() {
                 onMountError={handleCameraMountError}
               />
             ) : null}
-            <Pressable style={StyleSheet.absoluteFill} onPress={handlePreviewPress} accessibilityLabel="Calibration preview" />
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={handlePreviewPress}
+              accessibilityRole="button"
+              accessibilityLabel="Calibration preview"
+              accessibilityHint={`Tap to place corner ${Math.min(points.length + 1, 4)} of 4`}
+            />
             {renderOverlay()}
             {isScreenFocused && !cameraReady && !cameraError ? (
               <View style={styles.previewStatus}>
@@ -681,7 +728,10 @@ export default function CameraSetupScreen() {
             style={isDetecting || !cameraReady ? styles.disabledButton : styles.primaryButton}
             onPress={handleAutoDetect}
             disabled={isDetecting || !cameraReady}
-            accessibilityRole="button">
+            accessibilityRole="button"
+            accessibilityLabel={isDetecting ? 'Detecting board' : 'Auto-detect board'}
+            accessibilityState={{ disabled: isDetecting || !cameraReady, busy: isDetecting }}
+            hitSlop={8}>
             <Text style={styles.buttonText}>{isDetecting ? 'Detecting...' : 'Auto-detect board'}</Text>
           </Pressable>
         ) : null}
@@ -698,10 +748,24 @@ export default function CameraSetupScreen() {
         </View>
 
         <View style={styles.controls}>
-          <Pressable style={styles.secondaryButton} onPress={handleUndo} disabled={points.length === 0} accessibilityRole="button">
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleUndo}
+            disabled={points.length === 0}
+            accessibilityRole="button"
+            accessibilityLabel="Undo last corner"
+            accessibilityState={{ disabled: points.length === 0 }}
+            hitSlop={8}>
             <Text style={points.length === 0 ? styles.disabledText : styles.secondaryButtonText}>Undo last corner</Text>
           </Pressable>
-          <Pressable style={styles.secondaryButton} onPress={handleReset} disabled={points.length === 0} accessibilityRole="button">
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleReset}
+            disabled={points.length === 0}
+            accessibilityRole="button"
+            accessibilityLabel="Reset calibration corners"
+            accessibilityState={{ disabled: points.length === 0 }}
+            hitSlop={8}>
             <Text style={points.length === 0 ? styles.disabledText : styles.secondaryButtonText}>Reset calibration</Text>
           </Pressable>
         </View>
@@ -718,7 +782,9 @@ export default function CameraSetupScreen() {
                 setPoints(sorted);
                 setStatusMessage('Corners sorted clockwise starting from top-left.');
               }}
-              accessibilityRole="button">
+              accessibilityRole="button"
+              accessibilityLabel="Sort corners clockwise"
+              hitSlop={8}>
               <Text style={styles.secondaryButtonText}>Sort corners clockwise</Text>
             </Pressable>
           </View>
@@ -728,12 +794,20 @@ export default function CameraSetupScreen() {
           style={isValidCalibration(points).valid ? styles.primaryButton : styles.disabledButton}
           onPress={handleConfirm}
           disabled={!isValidCalibration(points).valid}
-          accessibilityRole="button">
+          accessibilityRole="button"
+          accessibilityLabel="Confirm manual calibration"
+          accessibilityState={{ disabled: !isValidCalibration(points).valid }}
+          hitSlop={8}>
           <Text style={styles.buttonText}>Confirm calibration</Text>
         </Pressable>
 
         {cameraError ? (
-          <Pressable style={styles.secondaryButton} onPress={handleRetryCamera} accessibilityRole="button">
+          <Pressable
+            style={styles.secondaryButton}
+            onPress={handleRetryCamera}
+            accessibilityRole="button"
+            accessibilityLabel="Retry camera"
+            hitSlop={8}>
             <Text style={styles.secondaryButtonText}>Retry camera</Text>
           </Pressable>
         ) : null}
@@ -770,7 +844,9 @@ export default function CameraSetupScreen() {
                   router.push('/board-review');
                 }
               }}
-              accessibilityRole="button">
+              accessibilityRole="button"
+              accessibilityLabel="Review and reconstruct position"
+              hitSlop={8}>
               <Text style={styles.buttonText}>Review & Reconstruct Position</Text>
             </Pressable>
           </View>
@@ -779,11 +855,18 @@ export default function CameraSetupScreen() {
         <Pressable
           style={styles.secondaryButton}
           onPress={() => router.push('/board-review')}
-          accessibilityRole="button">
+          accessibilityRole="button"
+          accessibilityLabel="Open manual position review"
+          hitSlop={8}>
           <Text style={styles.secondaryButtonText}>Open Manual Position Review</Text>
         </Pressable>
 
-        <Pressable style={styles.secondaryButton} onPress={handleReturnToBoard} accessibilityRole="button">
+        <Pressable
+          style={styles.secondaryButton}
+          onPress={handleReturnToBoard}
+          accessibilityRole="button"
+          accessibilityLabel="Return to chessboard"
+          hitSlop={8}>
           <Text style={styles.secondaryButtonText}>Return to chessboard</Text>
         </Pressable>
       </ScrollView>
