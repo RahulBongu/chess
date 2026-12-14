@@ -457,7 +457,13 @@ export default function BoardReviewScreen() {
             <Text style={styles.rawCaptureSubtitle}>
               Raw camera capture. Rectification and perspective warping are in-memory.
             </Text>
-            <Image source={{ uri: attachedImageUri }} style={styles.sourceImage} resizeMode="contain" />
+            <Image
+              source={{ uri: attachedImageUri }}
+              style={styles.sourceImage}
+              resizeMode="contain"
+              accessibilityRole="image"
+              accessibilityLabel="Attached camera capture, raw preview"
+            />
           </View>
         ) : (
           <View style={styles.manualCard}>
