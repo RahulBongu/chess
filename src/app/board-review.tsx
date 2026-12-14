@@ -68,6 +68,8 @@ function placementFromFen(fen: string | undefined): {
 
 function getOpenCV(): any | null {
   try {
+    // Optional native module: loaded lazily so web/no-native environments degrade instead of crashing at import time.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('react-native-fast-opencv');
   } catch {
     return null;
@@ -204,6 +206,9 @@ export default function BoardReviewScreen() {
           return;
         }
 
+        // Lazy native load: this screen also renders on web, where the
+        // file-system implementation is unavailable at import time.
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
         const { File } = require('expo-file-system');
         const file = new File(params.imageUri);
         const base64 = await file.base64();
