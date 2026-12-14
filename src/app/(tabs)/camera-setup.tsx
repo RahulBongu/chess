@@ -536,6 +536,8 @@ export default function CameraSetupScreen() {
                 source={{ uri: capturedImage.uri }}
                 style={StyleSheet.absoluteFill}
                 resizeMode="contain"
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
               />
               <Pressable
                 style={StyleSheet.absoluteFill}
