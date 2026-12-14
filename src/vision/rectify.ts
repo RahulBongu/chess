@@ -37,6 +37,8 @@ export interface RectificationOptions {
 
 function getOpenCV(): any | null {
   try {
+    // Optional native module: loaded lazily so web/no-native environments degrade instead of crashing at import time.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require('react-native-fast-opencv');
   } catch {
     return null;
