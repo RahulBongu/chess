@@ -34,8 +34,10 @@ export function deleteCachedCapture(uri: string | null | undefined): boolean {
     }
   }
 
-  // React Native / Expo environment
+  // React Native / Expo environment. Loaded lazily so importing this module
+  // in Node/tests or web never touches the native file-system implementation.
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { File } = require('expo-file-system');
     const file = new File(trimmed);
     if (file.exists) {
