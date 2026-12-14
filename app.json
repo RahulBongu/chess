@@ -2,6 +2,7 @@
   "expo": {
     "name": "AI Chess Navigator",
     "slug": "ai-chess-navigator",
+    "description": "Play, set up, track, and analyse a physical chessboard entirely on-device with the camera.",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -31,6 +32,7 @@
     },
     "web": {
       "output": "static",
+      "shortName": "AI Chess",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
