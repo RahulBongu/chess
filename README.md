@@ -103,6 +103,16 @@ npx expo-doctor
 npx expo lint
 ```
 
+## Cloud builds (EAS)
+
+Build profiles are defined in `eas.json`:
+
+- `development` — development-client build for internal use.
+- `preview` — internal Android APK for device testing.
+- `production` — Android App Bundle with automatic version-code increment.
+
+Run with the EAS CLI, for example `npx eas-cli@latest build --profile preview --platform android`. Local Gradle builds and the debug-keystore test APK described above remain separate from EAS signing.
+
 ## Project structure
 
 - `src/app/` — Expo Router routes and screens
@@ -115,8 +125,8 @@ npx expo lint
 - `modules/live-camera/` — Android CameraX live camera and bundled ONNX square classifier
 - `modules/chal-engine/` — Android JNI bridge to the embedded Chal engine
 - `models/` — candidate and production ONNX square classifiers
-- `scripts/` — capture, benchmark, evaluation, training, and contract-check tooling
-- `docs/` — milestone audits, capture protocols, and accuracy snapshots
+- `scripts/` — capture, benchmark, evaluation, training, and contract-check tooling (indexed in `scripts/README.md`)
+- `docs/` — milestone audits, capture protocols, and accuracy snapshots (indexed in `docs/README.md`)
 - `tests/` — chess, calibration, camera, vision, navigation, and screen-tooling tests
 
 ## Milestone 3.7 additions
