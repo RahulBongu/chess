@@ -291,6 +291,7 @@ export default function StudyScreen() {
                 legalDestinations={[]}
                 onSquarePress={() => {}}
                 boardSize={boardSize}
+                interactive={false}
               />
             </View>
 

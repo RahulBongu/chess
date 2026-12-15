@@ -10,6 +10,12 @@ interface ChessBoardProps {
   legalDestinations: ChessSquare[];
   onSquarePress: (square: ChessSquare) => void;
   boardSize: number;
+  /**
+   * When false, squares render as readable text elements instead of
+   * buttons. Use for display-only boards (e.g. Board Study analysis),
+   * where 64 no-op buttons would trap screen-reader focus.
+   */
+  interactive?: boolean;
 }
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
@@ -21,6 +27,7 @@ export function ChessBoard({
   legalDestinations,
   onSquarePress,
   boardSize,
+  interactive = true,
 }: ChessBoardProps) {
   const squareSize = Math.floor(boardSize / 8);
   const legalSet = new Set(legalDestinations);
@@ -46,6 +53,45 @@ export function ChessBoard({
                   ? ChessColors.lightSquare
                   : ChessColors.darkSquare;
 
+            const squareContent = (
+              <>
+                {isLegal && !piece ? <View style={styles.legalDot} /> : null}
+                {isLegal && piece ? <View style={styles.legalCaptureRing} /> : null}
+                {piece ? (
+                  <Text
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
+                    style={[
+                      styles.piece,
+                      {
+                        fontSize: Math.round(squareSize * 0.72),
+                        color: piece.color === 'w' ? ChessColors.whitePiece : ChessColors.blackPiece,
+                        textShadowColor: piece.color === 'w' ? '#000000' : '#FFFFFF',
+                        textShadowOffset: { width: 0, height: 0 },
+                        textShadowRadius: 2,
+                      },
+                    ]}>
+                    {PIECE_GLYPHS[`${piece.color}${piece.type}`]}
+                  </Text>
+                ) : null}
+              </>
+            );
+
+            if (!interactive) {
+              return (
+                <View
+                  key={square}
+                  style={[
+                    styles.square,
+                    { width: squareSize, height: squareSize, backgroundColor },
+                  ]}
+                  accessibilityRole="text"
+                  accessibilityLabel={squareAccessibilityLabel(square, piece)}>
+                  {squareContent}
+                </View>
+              );
+            }
+
             return (
               <Pressable
                 key={square}
@@ -66,25 +112,7 @@ export function ChessBoard({
                       ? 'Select this piece'
                       : 'Empty square'
                 }>
-                {isLegal && !piece ? <View style={styles.legalDot} /> : null}
-                {isLegal && piece ? <View style={styles.legalCaptureRing} /> : null}
-                {piece ? (
-                  <Text
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                    style={[
-                      styles.piece,
-                      {
-                        fontSize: Math.round(squareSize * 0.72),
-                        color: piece.color === 'w' ? ChessColors.whitePiece : ChessColors.blackPiece,
-                        textShadowColor: piece.color === 'w' ? '#000000' : '#FFFFFF',
-                        textShadowOffset: { width: 0, height: 0 },
-                        textShadowRadius: 2,
-                      },
-                    ]}>
-                    {PIECE_GLYPHS[`${piece.color}${piece.type}`]}
-                  </Text>
-                ) : null}
+                {squareContent}
               </Pressable>
             );
           })}
