@@ -11,6 +11,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import type { Mat } from 'react-native-fast-opencv';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { deleteCachedCapture } from '@/vision/imageLifecycle';
@@ -66,11 +67,17 @@ function placementFromFen(fen: string | undefined): {
   }
 }
 
-function getOpenCV(): any | null {
+type BoardReviewOpenCV = {
+  Mat: {
+    createFromBase64: (base64: string) => Mat;
+  };
+};
+
+function getOpenCV(): BoardReviewOpenCV | null {
   try {
     // Optional native module: loaded lazily so web/no-native environments degrade instead of crashing at import time.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('react-native-fast-opencv');
+    return require('react-native-fast-opencv') as BoardReviewOpenCV;
   } catch {
     return null;
   }
@@ -215,7 +222,7 @@ export default function BoardReviewScreen() {
         if (!base64 || !active) return;
 
         const { Mat } = opencv;
-        let src: any = null;
+        let src: Mat | null = null;
         let releaseRectified: (() => void) | null = null;
 
         try {
