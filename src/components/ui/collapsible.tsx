@@ -29,6 +29,8 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
             weight="bold"
             tintColor={theme.text}
             style={{ transform: [{ rotate: isOpen ? '-90deg' : '90deg' }] }}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
           />
         </ThemedView>
 
