@@ -9,6 +9,7 @@
     "scheme": "aichessnavigator",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "com.anonymous.aichessnavigator",
       "icon": "./assets/expo.icon"
     },
     "android": {
