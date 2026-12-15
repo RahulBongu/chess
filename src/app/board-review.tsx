@@ -506,7 +506,9 @@ export default function BoardReviewScreen() {
             {recognitionStatus ? (
               <View style={styles.recognitionStatusBox}>
                 {isRecognizing ? <ActivityIndicator size="small" color="#2B6CB0" /> : null}
-                <Text style={styles.recognitionStatusText}>{recognitionStatus}</Text>
+                <Text style={styles.recognitionStatusText} accessibilityLiveRegion="polite">
+                  {recognitionStatus}
+                </Text>
               </View>
             ) : null}
           </View>
@@ -816,7 +818,7 @@ export default function BoardReviewScreen() {
           </View>
 
           {validationResult.errors.length > 0 ? (
-            <View style={styles.errorContainer}>
+            <View style={styles.errorContainer} accessibilityLiveRegion="polite">
               <Text style={styles.errorHeader}>Position Errors (Must resolve to send to Study):</Text>
               {validationResult.errors.map((err, i) => (
                 <Text key={`err-${i}`} style={styles.errorItem}>
