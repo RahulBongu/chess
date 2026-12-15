@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { ChessColors, PIECE_GLYPHS } from '@/theme/chess';
+import { ChessColors, PIECE_GLYPHS, squareAccessibilityLabel } from '@/theme/chess';
 import type { ChessGame, ChessSquare } from '@/chess';
 
 interface ChessBoardProps {
@@ -14,14 +14,6 @@ interface ChessBoardProps {
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1] as const;
-const PIECE_NAMES: Record<string, string> = {
-  p: 'pawn',
-  n: 'knight',
-  b: 'bishop',
-  r: 'rook',
-  q: 'queen',
-  k: 'king',
-};
 
 export function ChessBoard({
   game,
@@ -63,7 +55,7 @@ export function ChessBoard({
                   { width: squareSize, height: squareSize, backgroundColor },
                 ]}
                 accessibilityRole="button"
-                accessibilityLabel={`${square}${piece ? `, ${piece.color === 'w' ? 'White' : 'Black'} ${PIECE_NAMES[piece.type] ?? piece.type}` : ''}`}
+                accessibilityLabel={squareAccessibilityLabel(square, piece)}
                 accessibilityState={{ selected: isSelected }}
                 accessibilityHint={
                   isLegal

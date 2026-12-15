@@ -10,6 +10,35 @@ export const ChessColors = {
   blackPiece: '#111111',
 } as const;
 
+export const PIECE_NAMES: Record<string, string> = {
+  p: 'pawn',
+  n: 'knight',
+  b: 'bishop',
+  r: 'rook',
+  q: 'queen',
+  k: 'king',
+};
+
+export type SquarePieceLike = {
+  color: string;
+  type: string;
+};
+
+/**
+ * Screen-reader label for a board square, e.g. "e4, White pawn".
+ * Empty squares are labelled with the square name only; the square's
+ * hint conveys whether it is an empty or legal destination square.
+ */
+export function squareAccessibilityLabel(
+  square: string,
+  piece: SquarePieceLike | null | undefined,
+): string {
+  if (!piece) return square;
+  const colorName = piece.color === 'w' ? 'White' : 'Black';
+  const pieceName = PIECE_NAMES[piece.type] ?? piece.type;
+  return `${square}, ${colorName} ${pieceName}`;
+}
+
 export const PIECE_GLYPHS: Record<string, string> = {
   wp: '♙',
   wn: '♘',
