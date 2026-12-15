@@ -33,6 +33,7 @@
     },
     "web": {
       "output": "static",
+      "lang": "en",
       "shortName": "AI Chess",
       "favicon": "./assets/images/favicon.png"
     },
