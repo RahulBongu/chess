@@ -1,0 +1,5 @@
+# Keep committed text content LF-normalized. Windows checkouts may still
+# convert on checkout depending on core.autocrlf, but blobs stay LF so
+# diffs do not churn line endings. Binary assets (images, ONNX models)
+# are detected by Git and left untouched.
+* text=auto eol=lf
