@@ -15,11 +15,20 @@ import { CANONICAL_BOARD_SIZE } from './rectify.ts';
 
 export type AnyImageData = GrayscaleImage | RgbImage;
 
-function getOpenCV(): any | null {
+type OpenCVSubset = {
+  OpenCV: {
+    submat: (mat: Mat, rect: unknown) => Mat;
+  };
+  Rect: {
+    create: (x: number, y: number, width: number, height: number) => unknown;
+  };
+};
+
+function getOpenCV(): OpenCVSubset | null {
   try {
     // Optional native module: loaded lazily so web/no-native environments degrade instead of crashing at import time.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('react-native-fast-opencv');
+    return require('react-native-fast-opencv') as OpenCVSubset;
   } catch {
     return null;
   }
@@ -451,8 +460,8 @@ export function extractSquareMats(
   const { OpenCV, Rect } = opencv;
 
   const cellSize = canonicalSize / 8;
-  const squareMats: Record<string, any> = {};
-  const allocated: any[] = [];
+  const squareMats: Record<string, Mat> = {};
+  const allocated: Mat[] = [];
 
   const releaseAll = () => {
     for (const mat of allocated) {
