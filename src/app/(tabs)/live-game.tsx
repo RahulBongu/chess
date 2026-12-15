@@ -1051,7 +1051,10 @@ export default function LiveGameScreen() {
               accessibilityLabel={`Tap board corner ${Math.min(calibrationPoints.length + 1, 4)} of 4`}
               accessibilityHint="Tap a playing-area corner of the board, not the frame">
               <View style={styles.calibrationBanner} pointerEvents="none">
-                <Text style={styles.calibrationBannerText}>
+                <Text
+                  style={styles.calibrationBannerText}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants">
                   Tap corner {Math.min(calibrationPoints.length + 1, 4)}/4 · playing-area corners,
                   not the board frame
                 </Text>
