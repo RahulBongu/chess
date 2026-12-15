@@ -115,12 +115,16 @@ export default function ChessScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.title}>AI Chess Navigator</Text>
+          <Text style={styles.title} accessibilityRole="header">
+            AI Chess Navigator
+          </Text>
           <Text style={styles.subtitle}>Local chessboard — on-device analysis is available in Board Study</Text>
         </View>
 
         <View style={styles.statusCard}>
-          <Text style={styles.statusText}>{statusLabel}</Text>
+          <Text style={styles.statusText} accessibilityLiveRegion="polite">
+            {statusLabel}
+          </Text>
           <Text style={styles.statusMeta}>Move {Math.ceil(game.moveCount() / 2) || 1} · {history.length} plies</Text>
         </View>
 
