@@ -37,7 +37,9 @@ export default function HelpScreen() {
       contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
       <ThemedView style={styles.container}>
         <ThemedView style={styles.titleContainer}>
-          <ThemedText type="subtitle">Help &amp; About</ThemedText>
+          <ThemedText type="subtitle" accessibilityRole="header">
+            Help &amp; About
+          </ThemedText>
           <ThemedText style={styles.centerText} themeColor="textSecondary">
             AI Chess Navigator helps you play, set up, track, and analyse a
             physical chessboard entirely on your device.
