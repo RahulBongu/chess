@@ -44,4 +44,20 @@ describe('documentation index links', () => {
     const orphaned = documents.filter((name) => !linked.has(name));
     assert.deepEqual(orphaned, [], 'every docs/*.md file must be linked from the index');
   });
+
+  it('4. scripts/README.md indexes every Python script in scripts/', () => {
+    const scriptsDir = path.resolve('scripts');
+    const scriptsIndexPath = path.join(scriptsDir, 'README.md');
+    assert.equal(fs.existsSync(scriptsIndexPath), true, 'scripts/README.md must exist');
+    const content = fs.readFileSync(scriptsIndexPath, 'utf8');
+    const scriptNames = fs
+      .readdirSync(scriptsDir)
+      .filter((name) => name.endsWith('.py'));
+    assert.ok(
+      scriptNames.length >= 30,
+      `expected at least 30 scripts to index, found ${scriptNames.length}`,
+    );
+    const missing = scriptNames.filter((name) => !content.includes(name));
+    assert.deepEqual(missing, [], 'every scripts/*.py file must be named in the scripts index');
+  });
 });
