@@ -78,6 +78,8 @@ export function ChessBoard({
                 {isLegal && piece ? <View style={styles.legalCaptureRing} /> : null}
                 {piece ? (
                   <Text
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
                     style={[
                       styles.piece,
                       {
