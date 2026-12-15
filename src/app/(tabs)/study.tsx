@@ -226,7 +226,11 @@ export default function StudyScreen() {
           </Pressable>
         </View>
 
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {error ? (
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {error}
+          </Text>
+        ) : null}
 
         {game ? (
           <View style={styles.controls}>
@@ -250,7 +254,7 @@ export default function StudyScreen() {
                 ? 'Chal 2.0.0 suggestion'
                 : 'Heuristic fallback suggestion'}
             </Text>
-            <Text style={styles.body}>
+            <Text style={styles.body} accessibilityLiveRegion="polite">
               {displayedAnalysis.bestMove
                 ? `Suggested move: ${displayedAnalysis.bestMove.san} (${displayedAnalysis.bestMove.from} to ${displayedAnalysis.bestMove.to})`
                 : 'No legal move available.'}
@@ -272,7 +276,11 @@ export default function StudyScreen() {
           </View>
         ) : null}
 
-        {displayedAnalysisError ? <Text style={styles.error}>{displayedAnalysisError}</Text> : null}
+        {displayedAnalysisError ? (
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {displayedAnalysisError}
+          </Text>
+        ) : null}
 
         {game ? (
           <>
@@ -286,7 +294,7 @@ export default function StudyScreen() {
               />
             </View>
 
-            <Text style={styles.status}>
+            <Text style={styles.status} accessibilityLiveRegion="polite">
               Position {currentIndex + 1} of {positions.length}
               {current?.moveSan ? ` — ${current.moveSan}` : ''}
             </Text>
