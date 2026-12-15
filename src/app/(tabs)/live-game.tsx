@@ -800,7 +800,9 @@ export default function LiveGameScreen() {
   if (!permission) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <Text style={styles.status}>Checking camera permission...</Text>
+        <Text style={styles.status} accessibilityLiveRegion="polite">
+          Checking camera permission...
+        </Text>
       </SafeAreaView>
     );
   }
