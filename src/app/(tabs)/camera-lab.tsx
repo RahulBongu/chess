@@ -155,7 +155,9 @@ export default function CameraLabScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>Camera Lab</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          Camera Lab
+        </Text>
         <Text style={styles.body}>
           Temporary diagnostic modes. Only one camera mode may be active. No frames are saved.
         </Text>
@@ -191,7 +193,11 @@ export default function CameraLabScreen() {
         <Text style={styles.body}>Analysis ready: {analysisReady ? 'yes' : 'no'}</Text>
         <Text style={styles.body}>Analyzed frames: {frameCount}</Text>
         {lastEvent ? <Text style={styles.body}>{lastEvent}</Text> : null}
-        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {error ? (
+          <Text style={styles.error} accessibilityLiveRegion="polite">
+            {error}
+          </Text>
+        ) : null}
 
         <View style={styles.controls}>
           <Pressable
