@@ -612,7 +612,11 @@ export default function CameraSetupScreen() {
                 );
               })()}
             </View>
-            {detectionMessage ? <Text style={styles.status}>{detectionMessage}</Text> : null}
+            {detectionMessage ? (
+              <Text style={styles.status} accessibilityLiveRegion="polite">
+                {detectionMessage}
+              </Text>
+            ) : null}
             {detectionConfidence !== null ? (
               <Text style={styles.status}>
                 Detection score: {detectionConfidence.toFixed(2)} (heuristic quality, not a probability)
@@ -717,7 +721,10 @@ export default function CameraSetupScreen() {
             ) : null}
             {cameraError ? (
               <View style={styles.previewStatus}>
-                <Text style={styles.previewStatusText} numberOfLines={6}>
+                <Text
+                  style={styles.previewStatusText}
+                  numberOfLines={6}
+                  accessibilityLiveRegion="polite">
                   {cameraError}
                 </Text>
               </View>
@@ -738,7 +745,9 @@ export default function CameraSetupScreen() {
           </Pressable>
         ) : null}
 
-        <Text style={styles.status}>{statusMessage}</Text>
+        <Text style={styles.status} accessibilityLiveRegion="polite">
+          {statusMessage}
+        </Text>
 
         <View style={styles.cornerProgress}>
           {CORNER_LABELS.map((label, index) => (
