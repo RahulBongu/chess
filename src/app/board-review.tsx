@@ -447,7 +447,9 @@ export default function BoardReviewScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Position Review</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          Position Review
+        </Text>
         <Text style={styles.body}>
           Review and confirm each square. Automatic suggestions are generated from camera captures and require your confirmation.
         </Text>
