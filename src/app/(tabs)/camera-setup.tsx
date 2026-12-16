@@ -444,7 +444,9 @@ export default function CameraSetupScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
-          <Text style={styles.title}>Camera / Board Setup</Text>
+          <Text style={styles.title} accessibilityRole="header">
+          Camera / Board Setup
+        </Text>
           <Text style={styles.body}>Loading camera permission status...</Text>
         </View>
       </SafeAreaView>
@@ -456,7 +458,9 @@ export default function CameraSetupScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>Camera / Board Setup</Text>
+          <Text style={styles.title} accessibilityRole="header">
+          Camera / Board Setup
+        </Text>
           <Text style={styles.body}>
             Camera access is requested only when you tap Enable camera. A still image is captured only when you tap Auto-detect board. The image is processed locally on this device by OpenCV; it is not uploaded or saved to your gallery. The temporary JPEG may remain in the app&apos;s private cache while you review it, and the app deletes it after retake, confirmation, or leaving this screen.
           </Text>
@@ -499,7 +503,9 @@ export default function CameraSetupScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.title}>Camera / Board Setup</Text>
+          <Text style={styles.title} accessibilityRole="header">
+          Camera / Board Setup
+        </Text>
           <Text style={styles.warning}>No camera is available in this browser.</Text>
           <Pressable
             style={styles.secondaryButton}
@@ -517,7 +523,9 @@ export default function CameraSetupScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Camera / Board Setup</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          Camera / Board Setup
+        </Text>
         <Text style={styles.body}>
           Position the phone so the entire 8 × 8 board is visible. Auto-detect captures one still image and processes it locally on this device. It checks the rectangular boundary and the alternating-square pattern inside it. You can also tap the outer corners in this order: top-left, top-right, bottom-right, bottom-left.
         </Text>
