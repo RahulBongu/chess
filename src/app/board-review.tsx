@@ -836,7 +836,7 @@ export default function BoardReviewScreen() {
               ))}
             </View>
           ) : (
-            <View style={styles.validContainer}>
+            <View style={styles.validContainer} accessibilityLiveRegion="polite">
               <Text style={styles.validText}>
                 ✓ Position is structurally valid ({validationResult.details?.legalMoveCount ?? 0} legal moves)
               </Text>
