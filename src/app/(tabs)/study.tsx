@@ -175,7 +175,9 @@ export default function StudyScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Board Study</Text>
+        <Text style={styles.title} accessibilityRole="header">
+          Board Study
+        </Text>
         <Text style={styles.body}>
           Paste a FEN position or PGN game. Everything is parsed locally and offline.
         </Text>
