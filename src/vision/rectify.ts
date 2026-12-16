@@ -35,11 +35,44 @@ export interface RectificationOptions {
   canonicalSize?: number;
 }
 
-function getOpenCV(): any | null {
+type RectifyPoint2f = { release?: () => void };
+type RectifyPoint2fVector = { push: (point: unknown) => void; release?: () => void };
+type RectifySize = { release?: () => void };
+type RectifyScalar = { release?: () => void };
+
+type RectifyOpenCV = {
+  OpenCV: {
+    getPerspectiveTransform: (src: unknown, dst: unknown, method: number) => Mat;
+    warpPerspective: (
+      src: Mat,
+      dst: Mat,
+      transform: Mat,
+      size: unknown,
+      interpolation: number,
+      borderMode: number,
+      borderValue: unknown,
+    ) => void;
+    Point2f?: { create: (x: number, y: number) => RectifyPoint2f };
+    Point2fVector?: { create: () => RectifyPoint2fVector };
+    Size?: { create: (width: number, height: number) => RectifySize };
+    Scalar?: { create: (...values: number[]) => RectifyScalar };
+  };
+  Mat: { create: (width: number, height: number, type: number) => Mat };
+  DataTypes?: { CV_8UC1?: number; CV_8UC3?: number; CV_8UC4?: number };
+  Size?: { create: (width: number, height: number) => RectifySize };
+  InterpolationFlags?: { INTER_LINEAR?: number };
+  Point2f?: { create: (x: number, y: number) => RectifyPoint2f };
+  Point2fVector?: { create: () => RectifyPoint2fVector };
+  DecompTypes?: { DECOMP_LU?: number };
+  BorderTypes?: { BORDER_CONSTANT?: number };
+  Scalar?: { create: (...values: number[]) => RectifyScalar };
+};
+
+function getOpenCV(): RectifyOpenCV | null {
   try {
     // Optional native module: loaded lazily so web/no-native environments degrade instead of crashing at import time.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    return require('react-native-fast-opencv');
+    return require('react-native-fast-opencv') as RectifyOpenCV;
   } catch {
     return null;
   }
@@ -438,7 +471,7 @@ export function rectifyMat(
   src: Mat,
   corners: DetectedCorner[],
   targetSize = CANONICAL_BOARD_SIZE,
-  opencvModule?: any,
+  opencvModule?: RectifyOpenCV,
 ): { rectified: Mat; release: () => void } {
   const opencv = opencvModule ?? getOpenCV();
   if (!opencv) {
@@ -459,14 +492,14 @@ export function rectifyMat(
 
   const ordered = validateAndOrderCorners(corners);
 
-  let srcVector: any = null;
-  let dstVector: any = null;
-  let transformMat: any = null;
-  let dstMat: any = null;
-  let sizeObj: any = null;
-  let borderScalar: any = null;
-  const srcPoints: any[] = [];
-  const dstPoints: any[] = [];
+  let srcVector: RectifyPoint2fVector | null = null;
+  let dstVector: RectifyPoint2fVector | null = null;
+  let transformMat: Mat | null = null;
+  let dstMat: Mat | null = null;
+  let sizeObj: RectifySize | null = null;
+  let borderScalar: RectifyScalar | null = null;
+  const srcPoints: RectifyPoint2f[] = [];
+  const dstPoints: RectifyPoint2f[] = [];
 
   try {
     const Point2fClass = Point2f ?? OpenCV?.Point2f;
