@@ -923,7 +923,7 @@ export default function LiveGameScreen() {
             {guidance?.instruction ?? status}
           </Text>
           {guidance && guidance.positionState !== 'POSITION_CONFIRMED' ? (
-            <Text style={styles.warningText}>
+            <Text style={styles.warningText} accessibilityLiveRegion="polite">
               {guidance.positionState === 'POSITION_CANDIDATE'
                 ? 'Position candidate: engine output and arrows stay off until confirmed.'
                 : guidance.positionConfirmed
