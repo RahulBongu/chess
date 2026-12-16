@@ -263,7 +263,7 @@ export default function BoardReviewScreen() {
             // Safe release
           }
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         if (active) {
           setRecognitionStatus(
             err instanceof Error
