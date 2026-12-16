@@ -40,7 +40,7 @@ type RectifyPoint2fVector = { push: (point: unknown) => void; release?: () => vo
 type RectifySize = { release?: () => void };
 type RectifyScalar = { release?: () => void };
 
-type RectifyOpenCV = {
+export type RectifyOpenCV = {
   OpenCV: {
     getPerspectiveTransform: (src: unknown, dst: unknown, method: number) => Mat;
     warpPerspective: (
@@ -507,8 +507,8 @@ export function rectifyMat(
     const SizeClass = Size ?? OpenCV?.Size;
     const ScalarClass = Scalar ?? OpenCV?.Scalar;
 
-    if (!Point2fClass || !Point2fVectorClass) {
-      throw new Error('Point2f or Point2fVector is not available in OpenCV module.');
+    if (!Point2fClass || !Point2fVectorClass || !SizeClass) {
+      throw new Error('Point2f, Point2fVector, or Size is not available in OpenCV module.');
     }
 
     srcVector = Point2fVectorClass.create();

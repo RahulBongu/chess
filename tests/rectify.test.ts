@@ -17,6 +17,7 @@ import {
   rectifyGrayscaleBuffer,
   rectifyMat,
   validateAndOrderCorners,
+  type RectifyOpenCV,
 } from '../src/vision/rectify.ts';
 import { squareToQuadrilateral } from '../src/vision/boardEvidence.ts';
 import type { DetectedCorner } from '../src/vision/types.ts';
@@ -456,7 +457,12 @@ describe('perspective rectification and alignment [synthetic fixtures only]', ()
     };
 
     const dummySrc = new MockMat(1000, 1000, 16);
-    const result = rectifyMat(dummySrc as any, SYNTHETIC_AXIS_ALIGNED, 800, mockModule);
+    const result = rectifyMat(
+      dummySrc as any,
+      SYNTHETIC_AXIS_ALIGNED,
+      800,
+      mockModule as unknown as RectifyOpenCV,
+    );
 
     assert.ok(result.rectified, 'Rectified mat must be returned');
     assert.equal(result.rectified.rows, 800);
@@ -565,7 +571,12 @@ describe('perspective rectification and alignment [synthetic fixtures only]', ()
 
     let caughtError: any = null;
     try {
-      rectifyMat(new MockMat(100, 100, 16) as any, SYNTHETIC_AXIS_ALIGNED, 800, failingMock);
+      rectifyMat(
+        new MockMat(100, 100, 16) as any,
+        SYNTHETIC_AXIS_ALIGNED,
+        800,
+        failingMock as unknown as RectifyOpenCV,
+      );
     } catch (err) {
       caughtError = err;
     }
