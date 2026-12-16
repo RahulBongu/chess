@@ -10,6 +10,9 @@ type ExpoConfig = {
   description?: string;
   scheme?: string;
   icon?: string;
+  ios?: {
+    bundleIdentifier?: string;
+  };
   android?: {
     package?: string;
     adaptiveIcon?: {
@@ -18,7 +21,7 @@ type ExpoConfig = {
       monochromeImage?: string;
     };
   };
-  web?: { favicon?: string; shortName?: string };
+  web?: { favicon?: string; lang?: string; shortName?: string };
   plugins?: Array<string | [string, Record<string, unknown>]>;
 };
 
@@ -42,6 +45,12 @@ describe('app and EAS configuration invariants', () => {
     assert.equal(expo.scheme, 'aichessnavigator');
     assert.ok(expo.description && expo.description.length > 0, 'app description must be set');
     assert.ok(expo.android?.package?.includes('.'), 'Android package id must be configured');
+    assert.equal(
+      expo.ios?.bundleIdentifier,
+      expo.android?.package,
+      'iOS bundle identifier must mirror the Android package id',
+    );
+    assert.equal(expo.web?.lang, 'en', 'web language must be declared');
   });
 
   it('2. every configured icon and splash asset exists on disk', () => {
