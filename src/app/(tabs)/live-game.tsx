@@ -43,6 +43,7 @@ import {
   softmaxSquareScores,
 } from '@/vision/pieceRecognition';
 import { reorderCorners } from '@/vision/boardDetection';
+import { devLog } from '@/utils/devLog';
 
 function timestampNow(): number {
   return Date.now();
@@ -50,17 +51,6 @@ function timestampNow(): number {
 
 function isRecentTimestamp(timestampMs: number, maxAgeMs: number, nowMs: number): boolean {
   return nowMs - timestampMs <= maxAgeMs;
-}
-
-/**
- * Live-camera frame-reception diagnostics. Gated to development builds so
- * release builds never emit per-frame logs; callers additionally throttle
- * to the first few events and then every Nth event.
- */
-function devLog(message: string): void {
-  if (typeof __DEV__ !== 'undefined' && __DEV__) {
-    console.log(message);
-  }
 }
 
 function Segment({
