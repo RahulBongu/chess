@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChessColors, PIECE_GLYPHS, squareAccessibilityLabel } from '@/theme/chess';
