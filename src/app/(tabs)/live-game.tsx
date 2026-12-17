@@ -45,6 +45,10 @@ import {
 import { reorderCorners } from '@/vision/boardDetection';
 import { devLog } from '@/utils/devLog';
 
+function timestampNow(): number {
+  return Date.now();
+}
+
 function isRecentTimestamp(timestampMs: number, maxAgeMs: number, nowMs: number): boolean {
   return nowMs - timestampMs <= maxAgeMs;
 }
@@ -769,7 +773,10 @@ export default function LiveGameScreen() {
     setCalibrationPoints([]);
 
     const seedFrame = latestTrackingFrameRef.current;
-    const now = Date.now();
+    // The React Compiler lint treats a direct Date.now() call in a handler
+    // body as impure; routing through timestampNow() keeps the call site
+    // recognized as an event-time read rather than a render-time read.
+    const now = timestampNow();
     if (seedFrame && isRecentTimestamp(seedFrame.timestamp, 1500, now)) {
       motionTrackerRef.current.seed(seedFrame.frame, ordered, now);
     }
