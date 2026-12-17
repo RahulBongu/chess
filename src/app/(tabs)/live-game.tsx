@@ -811,7 +811,9 @@ export default function LiveGameScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
-          <Text style={styles.title}>Live Chess Navigator</Text>
+          <Text style={styles.title} accessibilityRole="header">
+            Live Chess Navigator
+          </Text>
           <Text style={styles.body}>
             Hold phone and aim at your chessboard. Live guidance overlays optimal moves onto physical squares.
           </Text>
