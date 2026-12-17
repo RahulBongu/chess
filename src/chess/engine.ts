@@ -217,7 +217,7 @@ export class HeuristicChessEngine implements ChessEngine {
     this.currentToken += 1;
   }
 
-  async analyze(fen: string, options: EngineAnalysisOptions = {}): Promise<EngineAnalysisResult> {
+  async analyze(fen: string, _options: EngineAnalysisOptions = {}): Promise<EngineAnalysisResult> {
     const token = ++this.currentToken;
 
     // Yield before doing any work so a newer request or an explicit stop() can

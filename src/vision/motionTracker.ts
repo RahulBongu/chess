@@ -267,7 +267,7 @@ function buildGradients(pyramid: { data: Float32Array; width: number; height: nu
 
 function trackPoint(
   oldPyramid: { data: Float32Array; width: number; height: number }[],
-  oldGradients: { gx: Float32Array; gy: Float32Array }[],
+  _oldGradients: { gx: Float32Array; gy: Float32Array }[],
   newPyramid: { data: Float32Array; width: number; height: number }[],
   newGradients: { gx: Float32Array; gy: Float32Array }[],
   startX: number,

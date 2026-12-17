@@ -345,7 +345,7 @@ export function insetCorners(corners: DetectedCorner[], scale: number): Detected
 
 export function normalizePoints(points: DetectedCorner[], size: VisionSize): DetectedCorner[] {
   if (size.width <= 0 || size.height <= 0) {
-    return points.map((point) => ({ x: 0, y: 0 }));
+    return points.map(() => ({ x: 0, y: 0 }));
   }
 
   return points.map((point) => ({
