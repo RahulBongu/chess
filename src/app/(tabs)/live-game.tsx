@@ -45,10 +45,6 @@ import {
 import { reorderCorners } from '@/vision/boardDetection';
 import { devLog } from '@/utils/devLog';
 
-function timestampNow(): number {
-  return Date.now();
-}
-
 function isRecentTimestamp(timestampMs: number, maxAgeMs: number, nowMs: number): boolean {
   return nowMs - timestampMs <= maxAgeMs;
 }
@@ -773,7 +769,7 @@ export default function LiveGameScreen() {
     setCalibrationPoints([]);
 
     const seedFrame = latestTrackingFrameRef.current;
-    const now = timestampNow();
+    const now = Date.now();
     if (seedFrame && isRecentTimestamp(seedFrame.timestamp, 1500, now)) {
       motionTrackerRef.current.seed(seedFrame.frame, ordered, now);
     }
