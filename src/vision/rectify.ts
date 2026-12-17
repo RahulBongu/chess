@@ -240,7 +240,7 @@ export function computeReprojectionError(
  * projects their bounds back to source coordinates, and assigns algebraic names.
  */
 export function computeSquareRegions(
-  forwardH: Homography3x3,
+  _forwardH: Homography3x3,
   inverseH: Homography3x3,
   view: BoardViewOrientation = 'white-bottom',
   canonicalSize = CANONICAL_BOARD_SIZE,
