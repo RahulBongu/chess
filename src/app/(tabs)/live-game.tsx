@@ -52,6 +52,17 @@ function isRecentTimestamp(timestampMs: number, maxAgeMs: number, nowMs: number)
   return nowMs - timestampMs <= maxAgeMs;
 }
 
+/**
+ * Live-camera frame-reception diagnostics. Gated to development builds so
+ * release builds never emit per-frame logs; callers additionally throttle
+ * to the first few events and then every Nth event.
+ */
+function devLog(message: string): void {
+  if (typeof __DEV__ !== 'undefined' && __DEV__) {
+    console.log(message);
+  }
+}
+
 function Segment({
   from,
   to,
@@ -227,8 +238,8 @@ export default function LiveGameScreen() {
       diagnostics.noteNativeTracking(native.analyzedFrames, native.droppedFrames);
       diagnostics.counters.trackingEventsReceived += 1;
       const received = diagnostics.counters.trackingEventsReceived;
-      if (__DEV__ && (received <= 3 || received % 50 === 0)) {
-        console.log(
+      if (received <= 3 || received % 50 === 0) {
+        devLog(
           `[LiveCameraDiag] tracking rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
         );
       }
@@ -300,8 +311,8 @@ export default function LiveGameScreen() {
       diagnostics.noteNativeDetection(native.analyzedFrames, native.droppedFrames);
       diagnostics.counters.detectionEventsReceived += 1;
       const received = diagnostics.counters.detectionEventsReceived;
-      if (__DEV__ && (received <= 3 || received % 25 === 0)) {
-        console.log(
+      if (received <= 3 || received % 25 === 0) {
+        devLog(
           `[LiveCameraDiag] detection rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
         );
       }
