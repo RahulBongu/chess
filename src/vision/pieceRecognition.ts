@@ -569,7 +569,7 @@ function isStartingSquareUncertain(observation: SquareObservation): boolean {
  */
 export function verifyStartingPosition(
   observations: SquareObservation[],
-  orientation: BoardOrientation = 'white_bottom',
+  _orientation: BoardOrientation = 'white_bottom',
   options: StartingPositionVerificationOptions = {},
 ): StartingPositionVerification {
   const maxUncertainSquares = Math.max(0, Math.floor(options.maxUncertainSquares ?? 0));
