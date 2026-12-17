@@ -220,7 +220,9 @@ export default function ChessScreen() {
       <Modal visible={Boolean(pendingPromotion)} transparent animationType="fade">
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Promote pawn</Text>
+            <Text style={styles.modalTitle} accessibilityRole="header">
+            Promote pawn
+          </Text>
             <View style={styles.promotionRow}>
               {PROMOTION_OPTIONS.map((piece) => (
                 <Pressable
