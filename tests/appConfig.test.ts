@@ -67,9 +67,17 @@ describe('app and EAS configuration invariants', () => {
     assert.ok(splashPlugin, 'expo-splash-screen config plugin must be present');
     const splash = splashPlugin[1];
     assertAssetExists(splash.image as string, 'splash image');
-    const dark = splash.dark as { image?: string } | undefined;
+    const dark = splash.dark as { image?: string; backgroundColor?: string } | undefined;
     assert.ok(dark?.image, 'dark splash image must be configured');
     assertAssetExists(dark!.image, 'dark splash image');
+
+    const splashBackground = splash.backgroundColor as string;
+    assert.ok(dark?.backgroundColor, 'dark splash background must be configured');
+    assert.notEqual(
+      dark!.backgroundColor,
+      splashBackground,
+      'dark splash background must differ from the light splash background',
+    );
   });
 
   it('3. web short name respects the 12-character PWA limit', () => {
