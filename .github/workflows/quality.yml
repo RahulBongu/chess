@@ -39,7 +39,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Typecheck (unused source locals)
-        run: npx tsc --noEmit --noUnusedLocals --noUnusedParameters src/**/*.ts src/**/*.tsx
+        run: npx tsc -p tsconfig.src.json
 
       - name: Lint
         run: pnpm lint
