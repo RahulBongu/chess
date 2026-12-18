@@ -351,7 +351,6 @@ export class LiveGuidanceCoordinator {
   private startUsedPrior = false;
   private startPriorResolvedSquares: string[] = [];
   private startGate: StartGateDiagnostics | null = null;
-  private positionState: LivePositionState = 'REACQUIRING_BOARD';
   private fusionResetCounts: FusionResetCounts = emptyFusionResetCounts();
   private lastFusionReset: FusionResetEvent | null = null;
   /** Cause of the current continuous loss/occlusion episode, if any. */
@@ -848,8 +847,6 @@ export class LiveGuidanceCoordinator {
     } else {
       positionState = 'POSITION_CONFIRMED';
     }
-    this.positionState = positionState;
-
     // Engine analysis, evaluation and arrows are only exposed while the
     // position is confirmed AND the current coordinate mapping is fresh.
     // The legacy occupancy-only path (no classifier evidence, position known
@@ -1228,7 +1225,6 @@ export class LiveGuidanceCoordinator {
     this.lastFrameSharpness = null;
     this.lastFrameMeanLuminance = null;
     this.lastAlignmentConfidence = null;
-    this.positionState = fen ? 'POSITION_CONFIRMED' : 'REACQUIRING_BOARD';
   }
 }
 
