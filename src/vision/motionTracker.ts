@@ -755,7 +755,6 @@ export class BoardMotionTracker {
   private readonly options: Required<MotionTrackOptions>;
   private prevPyramid: { data: Float32Array; width: number; height: number }[] | null = null;
   private prevGradients: { gx: Float32Array; gy: Float32Array }[] | null = null;
-  private prevCornersNorm: [Point2D, Point2D, Point2D, Point2D] | null = null;
   private prevCornersPx: [Point2D, Point2D, Point2D, Point2D] | null = null;
   private frameWidth = 0;
   private frameHeight = 0;
@@ -806,7 +805,6 @@ export class BoardMotionTracker {
     }
     this.prevPyramid = buildPyramid(frame, this.options.pyramidLevels);
     this.prevGradients = buildGradients(this.prevPyramid);
-    this.prevCornersNorm = normalizedCorners.map((p) => ({ x: p.x, y: p.y })) as [Point2D, Point2D, Point2D, Point2D];
     this.prevCornersPx = cornersPx as [Point2D, Point2D, Point2D, Point2D];
     this.frameWidth = frame.width;
     this.frameHeight = frame.height;
@@ -819,7 +817,6 @@ export class BoardMotionTracker {
   reset(): void {
     this.prevPyramid = null;
     this.prevGradients = null;
-    this.prevCornersNorm = null;
     this.prevCornersPx = null;
     this.frameWidth = 0;
     this.frameHeight = 0;
@@ -1000,7 +997,6 @@ export class BoardMotionTracker {
     this.prevPyramid = pyramid;
     this.prevGradients = gradients;
     this.prevCornersPx = pixels;
-    this.prevCornersNorm = normalized;
     this.state = 'tracking';
     this.lastGoodTimeMs = now;
     this.sinceGoodMs = undefined;
