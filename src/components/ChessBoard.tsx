@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChessColors, PIECE_GLYPHS, squareAccessibilityLabel } from '@/theme/chess';
+import { Spacing } from '@/constants/theme';
 import type { ChessGame, ChessSquare } from '@/chess';
 
 interface ChessBoardProps {
@@ -136,7 +137,7 @@ function findKingSquare(game: ChessGame, color: 'w' | 'b'): ChessSquare | null {
 
 const styles = StyleSheet.create({
   board: {
-    borderRadius: 8,
+    borderRadius: Spacing.two,
     overflow: 'hidden',
     borderWidth: 2,
     borderColor: '#333333',
