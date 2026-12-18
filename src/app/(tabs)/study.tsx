@@ -17,6 +17,7 @@ import type { EngineAnalysisResult } from '@/chess/engine';
 import { createDefaultEngine, type EngineSelection } from '@/chess/engineSelection';
 import { importStudyInput, type StudyPosition } from '@/study/studyGame';
 import { handleStudyRouteFen, type StudyRouteState } from '@/study/studyRouteHandler';
+import { ScreenChrome, Spacing } from '@/constants/theme';
 
 function formatEvaluation(result: EngineAnalysisResult): string {
   if (result.terminal === 'checkmate') {
@@ -360,16 +361,16 @@ export default function StudyScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  content: { padding: 16, gap: 12, alignItems: 'center' },
+  content: { padding: Spacing.three, gap: Spacing.two, alignItems: 'center' },
   title: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
   body: { fontSize: 13, textAlign: 'center', opacity: 0.8 },
   status: { fontSize: 14, textAlign: 'center', fontWeight: '600' },
-  error: { fontSize: 13, textAlign: 'center', color: '#B00020', fontWeight: '600' },
+  error: { fontSize: 13, textAlign: 'center', color: ScreenChrome.error, fontWeight: '600' },
   input: {
     width: '100%',
     minHeight: 120,
     borderWidth: 1,
-    borderColor: '#B0BEC5',
+    borderColor: ScreenChrome.disabled,
     borderRadius: 10,
     padding: 10,
     fontSize: 13,
@@ -387,11 +388,11 @@ const styles = StyleSheet.create({
   engineName: { fontSize: 14, fontWeight: '700', textAlign: 'center' },
   engineDetail: { fontSize: 12, textAlign: 'center', opacity: 0.75 },
   fallbackText: { fontSize: 12, textAlign: 'center', color: '#8A4B00', fontWeight: '600' },
-  controls: { width: '100%', flexDirection: 'row', gap: 8, justifyContent: 'center', flexWrap: 'wrap' },
-  primaryButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#208AEF', minWidth: 120, alignItems: 'center' },
-  secondaryButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#6C757D', minWidth: 90, alignItems: 'center' },
-  disabledButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#B0BEC5', minWidth: 90, alignItems: 'center' },
-  buttonText: { color: '#FFFFFF', fontWeight: '600', fontSize: 14 },
+  controls: { width: '100%', flexDirection: 'row', gap: Spacing.two, justifyContent: 'center', flexWrap: 'wrap' },
+  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: 120, alignItems: 'center' },
+  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: 90, alignItems: 'center' },
+  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: 90, alignItems: 'center' },
+  buttonText: { color: ScreenChrome.onPrimary, fontWeight: '600', fontSize: 14 },
   card: { width: '100%', padding: 12, borderRadius: 12, backgroundColor: '#F4F4F6', gap: 6 },
   cardTitle: { fontSize: 16, fontWeight: '700' },
 });
