@@ -19,6 +19,8 @@ import { detectBoardFromBase64 } from '@/vision/detectBoard';
 import type { CandidateDiagnostic } from '@/vision/types';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScreenChrome, Spacing } from '@/constants/theme';
+
 import {
   NormalizedPoint,
   addCalibrationPoint,
@@ -898,16 +900,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: 16,
-    gap: 12,
+    padding: Spacing.three,
+    gap: Spacing.two,
     alignItems: 'center',
   },
   centered: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    gap: 12,
+    padding: Spacing.four,
+    gap: Spacing.two,
   },
   title: {
     fontSize: 22,
@@ -922,7 +924,7 @@ const styles = StyleSheet.create({
   warning: {
     fontSize: 14,
     textAlign: 'center',
-    color: '#B00020',
+    color: ScreenChrome.error,
     fontWeight: '600',
   },
   status: {
@@ -934,7 +936,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#000000',
+    backgroundColor: ScreenChrome.previewBackground,
   },
   previewStatus: {
     ...StyleSheet.absoluteFill,
@@ -943,11 +945,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.45)',
   },
   previewStatusText: {
-    color: '#FFFFFF',
+    color: ScreenChrome.onPrimary,
     fontSize: 14,
     fontWeight: '600',
     textAlign: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: Spacing.three,
   },
   segment: {
     position: 'absolute',
@@ -980,14 +982,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    gap: 8,
+    gap: Spacing.two,
   },
   cornerProgressItem: {
     width: '48%',
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    padding: 8,
+    gap: Spacing.two,
+    padding: Spacing.two,
     borderRadius: 8,
     backgroundColor: '#F4F4F6',
   },
@@ -1009,23 +1011,23 @@ const styles = StyleSheet.create({
   controls: {
     width: '100%',
     flexDirection: 'row',
-    gap: 8,
+    gap: Spacing.two,
     justifyContent: 'center',
     flexWrap: 'wrap',
   },
   primaryButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
     borderRadius: 10,
-    backgroundColor: '#208AEF',
+    backgroundColor: ScreenChrome.primary,
     minWidth: 180,
     alignItems: 'center',
   },
   disabledButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
     borderRadius: 10,
-    backgroundColor: '#B0BEC5',
+    backgroundColor: ScreenChrome.disabled,
     minWidth: 180,
     alignItems: 'center',
   },
@@ -1033,17 +1035,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 10,
-    backgroundColor: '#6C757D',
+    backgroundColor: ScreenChrome.secondary,
     minWidth: 150,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: ScreenChrome.onPrimary,
     fontWeight: '600',
     fontSize: 14,
   },
   secondaryButtonText: {
-    color: '#FFFFFF',
+    color: ScreenChrome.onPrimary,
     fontWeight: '600',
     fontSize: 14,
   },
@@ -1054,10 +1056,10 @@ const styles = StyleSheet.create({
   },
   successCard: {
     width: '100%',
-    padding: 12,
+    padding: Spacing.two,
     borderRadius: 12,
     backgroundColor: '#E8F5E9',
-    gap: 4,
+    gap: Spacing.one,
   },
   successTitle: {
     fontSize: 16,
