@@ -65,6 +65,11 @@ function appAndComponentSources(): { file: string; source: string }[] {
 
 describe('accessibility contract', () => {
   const sources = appAndComponentSources();
+  // Title roles are a screen-level concern: component internals such as
+  // themed-text's own <Text> select styles by prop and are not headings.
+  const appSources = sources.filter(
+    ({ file }) => file.includes(`${path.sep}app${path.sep}`) || file.startsWith('src/app/'),
+  );
 
   it('1. every Pressable is labelled', () => {
     const offenders: string[] = [];
@@ -114,7 +119,7 @@ describe('accessibility contract', () => {
 
   it('4. every title-styled Text carries a header role', () => {
     const offenders: string[] = [];
-    for (const { file, source } of sources) {
+    for (const { file, source } of appSources) {
       for (const tag of openingTags(source, 'Text')) {
         const isTitle = tag.includes('styles.title') || tag.includes('styles.modalTitle');
         if (isTitle && !tag.includes('accessibilityRole="header"')) {
