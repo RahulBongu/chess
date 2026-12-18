@@ -112,7 +112,26 @@ describe('accessibility contract', () => {
     assert.ok(headerCount >= 7, `expected at least 7 header roles, found ${headerCount}`);
   });
 
-  it('4. dynamic status surfaces use polite live regions', () => {
+  it('4. every title-styled Text carries a header role', () => {
+    const offenders: string[] = [];
+    for (const { file, source } of sources) {
+      for (const tag of openingTags(source, 'Text')) {
+        const isTitle = tag.includes('styles.title') || tag.includes('styles.modalTitle');
+        if (isTitle && !tag.includes('accessibilityRole="header"')) {
+          offenders.push(`${file}: ${tag.slice(0, 90)}`);
+        }
+      }
+      for (const tag of openingTags(source, 'ThemedText')) {
+        const isTitle = tag.includes('type="title"') || tag.includes('type="subtitle"');
+        if (isTitle && !tag.includes('accessibilityRole="header"')) {
+          offenders.push(`${file}: ${tag.slice(0, 90)}`);
+        }
+      }
+    }
+    assert.deepEqual(offenders, [], 'title-styled text must use a header role');
+  });
+
+  it('5. dynamic status surfaces use polite live regions', () => {
     const combined = sources.map(({ source }) => source).join('\n');
     const liveCount = (combined.match(/accessibilityLiveRegion="polite"/g) ?? []).length;
     assert.ok(liveCount >= 8, `expected at least 8 polite live regions, found ${liveCount}`);
