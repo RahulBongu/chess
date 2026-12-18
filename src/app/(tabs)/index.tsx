@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChessBoard } from '@/components/ChessBoard';
 import { ChessGame, type ChessSquare, type PromotionPiece } from '@/chess';
 import { PIECE_GLYPHS } from '@/theme/chess';
+import { ScreenChrome, Spacing } from '@/constants/theme';
 
 const PROMOTION_OPTIONS: PromotionPiece[] = ['q', 'r', 'b', 'n'];
 
@@ -258,14 +259,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: 12,
-    gap: 12,
+    padding: Spacing.two,
+    gap: Spacing.two,
     alignItems: 'center',
   },
   header: {
     width: '100%',
     alignItems: 'center',
-    gap: 4,
+    gap: Spacing.one,
   },
   title: {
     fontSize: 24,
@@ -278,7 +279,7 @@ const styles = StyleSheet.create({
   },
   statusCard: {
     width: '100%',
-    padding: 12,
+    padding: Spacing.two,
     borderRadius: 12,
     backgroundColor: '#EAF1F8',
     alignItems: 'center',
@@ -300,17 +301,17 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: Spacing.two,
     justifyContent: 'center',
   },
   button: {
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 10,
-    backgroundColor: '#208AEF',
+    backgroundColor: ScreenChrome.primary,
   },
   secondaryButton: {
-    backgroundColor: '#6C757D',
+    backgroundColor: ScreenChrome.secondary,
   },
   setupButton: {
     backgroundColor: '#7B5EA7',
@@ -319,13 +320,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#1B8A5A',
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: ScreenChrome.onPrimary,
     fontWeight: '600',
     fontSize: 14,
   },
   card: {
     width: '100%',
-    padding: 12,
+    padding: Spacing.two,
     borderRadius: 12,
     backgroundColor: '#F4F4F6',
     gap: 6,
