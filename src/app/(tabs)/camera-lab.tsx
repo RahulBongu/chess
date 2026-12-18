@@ -246,22 +246,24 @@ export default function CameraLabScreen() {
   );
 }
 
+import { ScreenChrome, Spacing } from '@/constants/theme';
+
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
-  content: { padding: 16, gap: 12, alignItems: 'center' },
+  content: { padding: Spacing.three, gap: Spacing.two, alignItems: 'center' },
   title: { fontSize: 22, fontWeight: '700', textAlign: 'center' },
   body: { fontSize: 13, textAlign: 'center', opacity: 0.8 },
   status: { fontSize: 14, textAlign: 'center', fontWeight: '600' },
-  error: { fontSize: 13, textAlign: 'center', color: '#B00020', fontWeight: '600' },
+  error: { fontSize: 13, textAlign: 'center', color: ScreenChrome.error, fontWeight: '600' },
   previewContainer: {
     position: 'relative',
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#000000',
+    backgroundColor: ScreenChrome.previewBackground,
   },
-  controls: { width: '100%', flexDirection: 'row', gap: 8, justifyContent: 'center', flexWrap: 'wrap' },
-  primaryButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#208AEF', minWidth: 170, alignItems: 'center' },
-  secondaryButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#6C757D', minWidth: 120, alignItems: 'center' },
-  disabledButton: { paddingHorizontal: 16, paddingVertical: 12, borderRadius: 10, backgroundColor: '#B0BEC5', minWidth: 120, alignItems: 'center' },
-  buttonText: { color: '#FFFFFF', fontWeight: '600', fontSize: 14 },
+  controls: { width: '100%', flexDirection: 'row', gap: Spacing.two, justifyContent: 'center', flexWrap: 'wrap' },
+  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: 170, alignItems: 'center' },
+  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: 120, alignItems: 'center' },
+  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: 120, alignItems: 'center' },
+  buttonText: { color: ScreenChrome.onPrimary, fontWeight: '600', fontSize: 14 },
 });

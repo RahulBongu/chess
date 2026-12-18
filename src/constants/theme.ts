@@ -26,6 +26,22 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+/**
+ * Shared screen chrome colors used by the utility screens (Camera Lab and
+ * Board Study). Values are intentionally theme-agnostic: these screens
+ * render on the default background in both light and dark mode.
+ */
+export const ScreenChrome = {
+  primary: '#208AEF',
+  secondary: '#6C757D',
+  disabled: '#B0BEC5',
+  onPrimary: '#FFFFFF',
+  error: '#B00020',
+  previewBackground: '#000000',
+} as const;
+
+export type ScreenChromeColor = keyof typeof ScreenChrome;
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
