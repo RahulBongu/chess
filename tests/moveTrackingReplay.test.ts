@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ChessGame, STARTING_FEN, type ChessSquare } from '../src/chess/ChessGame.ts';
+import { STARTING_FEN, type ChessSquare } from '../src/chess/ChessGame.ts';
 import {
   PIECE_CLASS_INDEX,
   PIECE_CLASSES,
@@ -12,8 +12,6 @@ import {
 } from '../src/vision/pieceRecognition.ts';
 import { MoveRecognizer, type SquareObservation } from '../src/vision/moveRecognizer.ts';
 import { algebraicToColRow, type BoardOrientation } from '../src/vision/perspectiveOverlay.ts';
-import { LiveGuidanceCoordinator } from '../src/vision/liveGuidance.ts';
-
 function pieceClassAt(fen: string, square: ChessSquare): PieceClass {
   const placement = fen.split(' ')[0];
   const ranks = placement.split('/');
