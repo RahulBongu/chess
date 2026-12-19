@@ -389,7 +389,7 @@ test('non-board rectangular objects are rejected despite a strong boundary', () 
     outside: 10,
     noise: 2,
     seed: 13,
-    valueAt: (u, v) => 180 - 30 * v,
+    valueAt: (_u, v) => 180 - 30 * v,
   });
 
   const result = assertBoardRejected(image, corners, 'non-board rectangle');
