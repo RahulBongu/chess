@@ -5,12 +5,8 @@ import { describe, it } from 'node:test';
 import {
   CANONICAL_BOARD_SIZE,
   CANONICAL_SQUARE_SIZE,
-  GRID_DIMENSION,
   assessOrientation,
-  computeForwardAndInverseHomography,
   computeRectifiedBoardGeometry,
-  computeReprojectionError,
-  computeSquareRegions,
   enumerateCandidateCornerOrderings,
   invertSquareHomography,
   projectPointWithHomography,
