@@ -5,8 +5,6 @@ import { describe, it } from 'node:test';
 import {
   checkPieceInvariantConflict,
   classifyPieceFromPatch,
-  DEFAULT_PIECE_CONFIDENCE_THRESHOLD,
-  DEFAULT_PIECE_MARGIN_THRESHOLD,
   extractPieceHogFeatures,
   HOG_FEATURE_DIMENSION,
   validatePieceClassifierModel,
@@ -16,11 +14,9 @@ import type { PieceClassifierModel, PieceType } from '../src/vision/types.ts';
 import {
   defaultPieceClassifierModel,
   getDefaultPieceClassifierModel,
-  PIECE_CLASSES,
   PIECE_MODEL_VERSION,
 } from '../src/vision/pieceModelWeights.ts';
 import {
-  experimentalPieceClassifierModel,
   getExperimentalPieceClassifierModel,
 } from '../src/vision/experimentalPieceModelWeights.ts';
 
