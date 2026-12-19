@@ -17,7 +17,7 @@ function readSpacingScale(source: string): number[] {
   const start = source.indexOf(anchor);
   if (start < 0) return [];
   const rest = source.slice(start + anchor.length);
-  const end = rest.indexOf('} as const');
+  const end = rest.indexOf('} as const;');
   const block = end >= 0 ? rest.slice(0, end) : rest;
   return [...block.matchAll(/:\s*(\d+)/g)].map((match) => Number(match[1]));
 }
