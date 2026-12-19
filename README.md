@@ -96,9 +96,10 @@ The flag is evaluated when Expo generates the native project, so set it for both
 ```bash
 pnpm typecheck
 pnpm test
-pnpm test:python
+pnpm test:python   # capture pipeline, screen tooling, and model-registry tests
 py -3 scripts/verify_screen_benchmark_contract.py
 py -3 scripts/check_screen_accuracy_regression.py --require
+npx tsc -p tsconfig.src.json   # unused source locals/parameters (source-only gate)
 npx expo-doctor
 npx expo lint
 ```
