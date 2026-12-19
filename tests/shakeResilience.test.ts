@@ -28,13 +28,6 @@ import {
   type FrameQuality,
 } from '../src/vision/temporalFusion.ts';
 
-const PERSPECTIVE_CORNERS: Point2D[] = [
-  { x: 100, y: 50 },
-  { x: 300, y: 50 },
-  { x: 380, y: 350 },
-  { x: 20, y: 350 },
-];
-
 const NORMALIZED_CORNERS: Point2D[] = [
   { x: 0.1, y: 0.1 },
   { x: 0.9, y: 0.1 },
