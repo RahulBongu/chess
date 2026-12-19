@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  MIN_DETECTION_CONFIDENCE,
   confidenceFromScore,
   isInBounds,
   isSelfIntersecting,
