@@ -23,7 +23,7 @@ const PERSPECTIVE_CORNERS: Point2D[] = [
 ];
 
 class MockEngine implements ChessEngine {
-  private stopped = false;
+  stopped = false;
 
   async analyze(fen: string): Promise<EngineAnalysisResult> {
     return {
