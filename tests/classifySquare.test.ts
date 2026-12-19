@@ -3,14 +3,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  computeBoardSurfaceStats,
   classifyRectifiedBoard,
-  classifySquareFeatures,
-  extractSquareFeatures,
   extractSquareMats,
   getPixelLuminanceAndRgb,
 } from '../src/vision/classifySquare.ts';
-import { CANONICAL_BOARD_SIZE, computeRectifiedBoardGeometry } from '../src/vision/rectify.ts';
+import { computeRectifiedBoardGeometry } from '../src/vision/rectify.ts';
 import type { DetectedCorner, RgbImage } from '../src/vision/types.ts';
 import type { GrayscaleImage } from '../src/vision/boardEvidence.ts';
 
