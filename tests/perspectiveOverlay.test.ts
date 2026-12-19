@@ -7,7 +7,6 @@ import {
   colRowToAlgebraic,
   computeMoveArrowGeometry,
   computePerspectiveGridLines,
-  computeSquarePerspectiveCenter,
   computeSquarePerspectiveQuad,
   getBoardHomography,
   type Point2D,
