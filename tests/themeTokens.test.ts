@@ -56,7 +56,7 @@ describe('theme tokens', () => {
 
   it('1. spacing scale is strictly increasing and positive', () => {
     const values = spacingValues;
-    assert.equal(values.length, 6);
+    assert.equal(values.length, 7);
     for (let i = 0; i < values.length; i += 1) {
       assert.ok(values[i] > 0, `Spacing value at index ${i} must be positive`);
       if (i > 0) {
