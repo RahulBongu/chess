@@ -8,7 +8,6 @@ import path from 'node:path';
 import {
   deleteCachedCapture,
   setCustomFileClient,
-  type FileSystemClient,
 } from '../src/vision/imageLifecycle.ts';
 
 describe('camera image ownership and lifecycle management', { concurrency: 1 }, () => {
@@ -35,7 +34,6 @@ describe('camera image ownership and lifecycle management', { concurrency: 1 }, 
     let isHandedOff = false;
 
     // User taps "Review & Reconstruct Position" -> Ownership transferred!
-    const transferredUri = capturedImageUri;
     isHandedOff = true;
     capturedImageUri = null; // Camera relinquishes reference
 
