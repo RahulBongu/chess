@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   cancelText: {
-    color: '#208AEF',
+    color: ScreenChrome.primary,
     fontWeight: '600',
   },
 });
