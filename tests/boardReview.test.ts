@@ -6,7 +6,6 @@ import {
   buildPositionFen,
   normalizePlacementInput,
   type ChessPieceSymbol,
-  type SquareEntry,
 } from '../src/vision/fenBuilder.ts';
 import {
   recognizeBoardFromRectifiedImage,
@@ -22,11 +21,6 @@ import { importStudyInput } from '../src/study/studyGame.ts';
 import { handleStudyRouteFen, createInitialStudyRouteState } from '../src/study/studyRouteHandler.ts';
 import { createDefaultEngine } from '../src/chess/engineSelection.ts';
 import { ChessGame } from '../src/chess/ChessGame.ts';
-
-const ALL_12_PIECES: ChessPieceSymbol[] = [
-  'P', 'N', 'B', 'R', 'Q', 'K',
-  'p', 'n', 'b', 'r', 'q', 'k',
-];
 
 describe('board review and study handoff integration', () => {
   it('supports all 12 piece symbols and empty-square selections', () => {
