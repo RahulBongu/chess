@@ -4,11 +4,7 @@ import { describe, it } from 'node:test';
 
 import {
   REACHABILITY_DISCLAIMER,
-  buildPlacementFen,
   buildPositionFen,
-  isValidSquareName,
-  normalizeCastling,
-  normalizePlacementInput,
 } from '../src/vision/fenBuilder.ts';
 
 // Helper to create starting position dictionary
