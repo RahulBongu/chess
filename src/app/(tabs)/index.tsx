@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#EAF1F8',
     alignItems: 'center',
-    gap: 2,
+    gap: Spacing.half,
   },
   statusText: {
     fontSize: 16,
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
     padding: Spacing.two,
     borderRadius: 12,
     backgroundColor: '#F4F4F6',
-    gap: 6,
+    gap: Spacing.two,
   },
   cardTitle: {
     fontSize: 16,
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
   historyList: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: Spacing.two,
   },
   historyItem: {
     fontSize: 13,
