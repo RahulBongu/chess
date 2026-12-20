@@ -230,7 +230,8 @@ export default function LiveGameScreen() {
       const received = diagnostics.counters.trackingEventsReceived;
       if (received <= 3 || received % 50 === 0) {
         devLog(
-          `[LiveCameraDiag] tracking rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
+          `tracking rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
+          'LiveCameraDiag',
         );
       }
 
@@ -303,7 +304,8 @@ export default function LiveGameScreen() {
       const received = diagnostics.counters.detectionEventsReceived;
       if (received <= 3 || received % 25 === 0) {
         devLog(
-          `[LiveCameraDiag] detection rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
+          `detection rx=${received} native=${native.analyzedFrames ?? '—'} skipped=${native.droppedFrames ?? '—'} size=${native.width}x${native.height}`,
+          'LiveCameraDiag',
         );
       }
 

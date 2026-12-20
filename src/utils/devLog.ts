@@ -6,9 +6,9 @@
  * should still throttle high-frequency messages (for example, log the
  * first few events and then every Nth event).
  */
-export function devLog(message: string): void {
+export function devLog(message: string, label?: string): void {
   if (typeof __DEV__ !== 'undefined' && __DEV__) {
-    console.log(message);
+    console.log(label ? `[${label}] ${message}` : message);
   }
 }
 

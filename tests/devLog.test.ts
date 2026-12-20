@@ -31,9 +31,9 @@ describe('devLog gate', () => {
     };
     globalRef.__DEV__ = true;
     try {
-      devLog('diagnostic probe');
+      devLog('frame received', 'LiveCameraDiag');
       assert.equal(isDevLogEnabled(), true);
-      assert.deepEqual(captured, ['diagnostic probe']);
+      assert.deepEqual(captured, ['[LiveCameraDiag] frame received']);
     } finally {
       console.log = originalLog;
       if (hadDev) {
