@@ -21,7 +21,7 @@ type ExpoConfig = {
       monochromeImage?: string;
     };
   };
-  web?: { favicon?: string; lang?: string; shortName?: string };
+  web?: { favicon?: string; lang?: string; themeColor?: string; shortName?: string };
   plugins?: Array<string | [string, Record<string, unknown>]>;
 };
 
@@ -51,6 +51,11 @@ describe('app and EAS configuration invariants', () => {
       'iOS bundle identifier must mirror the Android package id',
     );
     assert.equal(expo.web?.lang, 'en', 'web language must be declared');
+    assert.match(
+      expo.web?.themeColor ?? '',
+      /^#[0-9A-Fa-f]{6}$/,
+      'web themeColor must be a six-digit hex color',
+    );
   });
 
   it('2. every configured icon and splash asset exists on disk', () => {
