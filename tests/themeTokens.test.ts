@@ -75,7 +75,7 @@ describe('theme tokens', () => {
     }
   });
 
-  it('3. the shared chrome hex literals are not re-declared in utility screens', () => {
+  it('3. the shared chrome hex literals are not re-declared in app screens', () => {
     // #FFFFFF and #000000 also occur legitimately (text on colored buttons,
     // preview backgrounds), so only the distinctive chrome values are
     // guarded here; black/white are allowed screen-local values.
@@ -83,14 +83,11 @@ describe('theme tokens', () => {
       (value) => value.toUpperCase() !== '#FFFFFF' && value.toUpperCase() !== '#000000',
     );
     assert.ok(distinctive.length >= 4, 'expected several distinctive chrome colors');
-    const utilityScreens = [
-      path.resolve('src/app/(tabs)/camera-lab.tsx'),
-      path.resolve('src/app/(tabs)/study.tsx'),
-      path.resolve('src/app/(tabs)/camera-setup.tsx'),
-      path.resolve('src/app/(tabs)/index.tsx'),
+    const guardedFiles = [
+      ...sourcesUnder(path.resolve('src/app')).map(({ file }) => path.resolve(file)),
       path.resolve('src/components/animated-icon.tsx'),
     ];
-    for (const file of utilityScreens) {
+    for (const file of guardedFiles) {
       const source = fs.readFileSync(file, 'utf8');
       for (const value of distinctive) {
         assert.equal(
