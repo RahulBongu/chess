@@ -522,6 +522,9 @@ export default function CameraSetupScreen() {
     );
   }
 
+  const manualValidation = isValidCalibration(points);
+  const detectedValidation = isValidCalibration(detectedCorners);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -662,10 +665,10 @@ export default function CameraSetupScreen() {
               Screen-space order: 1 Top-left · 2 Top-right · 3 Bottom-right · 4 Bottom-left.
               This order is a geometric convention, not proof of which physical side is White.
             </Text>
-            {detectedCorners.length === 4 && !isValidCalibration(detectedCorners).valid ? (
+            {detectedCorners.length === 4 && !detectedValidation.valid ? (
               <View style={styles.centeredSection}>
                 <Text style={styles.warning}>
-                  {isValidCalibration(detectedCorners).reason ?? 'The quadrilateral is invalid.'}
+                  {detectedValidation.reason ?? 'The quadrilateral is invalid.'}
                 </Text>
                 <Pressable
                   style={styles.secondaryButton}
@@ -691,12 +694,12 @@ export default function CameraSetupScreen() {
                 <Text style={styles.secondaryButtonText}>Retake image</Text>
               </Pressable>
               <Pressable
-                style={isValidCalibration(detectedCorners).valid ? styles.primaryButton : styles.disabledButton}
+                style={detectedValidation.valid ? styles.primaryButton : styles.disabledButton}
                 onPress={handleConfirmDetection}
-                disabled={!isValidCalibration(detectedCorners).valid}
+                disabled={!detectedValidation.valid}
                 accessibilityRole="button"
                 accessibilityLabel="Confirm detected calibration"
-                accessibilityState={{ disabled: !isValidCalibration(detectedCorners).valid }}
+                accessibilityState={{ disabled: !detectedValidation.valid }}
                 hitSlop={8}>
                 <Text style={styles.buttonText}>Confirm calibration</Text>
               </Pressable>
@@ -791,10 +794,10 @@ export default function CameraSetupScreen() {
           </Pressable>
         </View>
 
-        {points.length === 4 && !isValidCalibration(points).valid ? (
+        {points.length === 4 && !manualValidation.valid ? (
           <View style={styles.centeredSection}>
             <Text style={styles.warning}>
-              {isValidCalibration(points).reason ?? 'The quadrilateral is invalid.'}
+              {manualValidation.reason ?? 'The quadrilateral is invalid.'}
             </Text>
             <Pressable
               style={styles.secondaryButton}
@@ -812,12 +815,12 @@ export default function CameraSetupScreen() {
         ) : null}
 
         <Pressable
-          style={isValidCalibration(points).valid ? styles.primaryButton : styles.disabledButton}
+          style={manualValidation.valid ? styles.primaryButton : styles.disabledButton}
           onPress={handleConfirm}
-          disabled={!isValidCalibration(points).valid}
+          disabled={!manualValidation.valid}
           accessibilityRole="button"
           accessibilityLabel="Confirm manual calibration"
-          accessibilityState={{ disabled: !isValidCalibration(points).valid }}
+          accessibilityState={{ disabled: !manualValidation.valid }}
           hitSlop={8}>
           <Text style={styles.buttonText}>Confirm calibration</Text>
         </Pressable>
