@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChessBoard } from '@/components/ChessBoard';
 import { ChessGame, type ChessSquare, type PromotionPiece } from '@/chess';
-import { PIECE_GLYPHS } from '@/theme/chess';
+import { PIECE_GLYPHS, PIECE_NAMES } from '@/theme/chess';
 import { ScreenChrome, Spacing } from '@/constants/theme';
 
 const PROMOTION_OPTIONS: PromotionPiece[] = ['q', 'r', 'b', 'n'];
@@ -231,9 +231,12 @@ export default function ChessScreen() {
                   style={styles.promotionButton}
                   onPress={() => handlePromotion(piece)}
                   accessibilityRole="button"
-                  accessibilityLabel={`Promote to ${piece === 'q' ? 'queen' : piece === 'r' ? 'rook' : piece === 'b' ? 'bishop' : 'knight'}`}
+                  accessibilityLabel={`Promote to ${PIECE_NAMES[piece]}`}
                   hitSlop={8}>
-                  <Text style={styles.promotionGlyph}>
+                  <Text
+                    style={styles.promotionGlyph}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants">
                     {PIECE_GLYPHS[`w${piece}`]}
                   </Text>
                 </Pressable>
