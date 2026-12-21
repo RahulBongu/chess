@@ -38,6 +38,7 @@ import {
 import type { BoardViewOrientation, DetectedCorner } from '@/vision/types';
 import { ChessGame, type ChessSquare } from '@/chess/ChessGame';
 import { setPendingLivePosition } from '@/vision/pendingLivePosition';
+import { pieceFromSymbol, pieceGlyphForSymbol, squareAccessibilityLabel } from '@/theme/chess';
 
 /** Builds the board editor state from a fully round-trippable FEN. */
 function placementFromFen(fen: string | undefined): {
@@ -82,21 +83,6 @@ function getOpenCV(): BoardReviewOpenCV | null {
     return null;
   }
 }
-
-const PIECE_GLYPHS: Record<ChessPieceSymbol, string> = {
-  K: '♔',
-  Q: '♕',
-  R: '♖',
-  B: '♗',
-  N: '♘',
-  P: '♙',
-  k: '♚',
-  q: '♛',
-  r: '♜',
-  b: '♝',
-  n: '♞',
-  p: '♟',
-};
 
 const PALETTE_OPTIONS: { label: string; symbol: ChessPieceSymbol | null; glyph: string }[] = [
   { label: 'Empty', symbol: null, glyph: '·' },
@@ -603,10 +589,8 @@ export default function BoardReviewScreen() {
                     ]}
                     onPress={() => handleSquarePress(squareName)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${squareName}${
-                      piece
-                        ? ` ${piece === piece.toUpperCase() ? 'white' : 'black'} ${piece.toLowerCase()}`
-                        : ' empty'
+                    accessibilityLabel={`${squareAccessibilityLabel(squareName, pieceFromSymbol(piece))}${
+                      piece ? '' : ', empty'
                     }${isConfirmed ? ', confirmed' : ', unconfirmed'}`}
                     accessibilityState={{ selected: isSelected }}
                     accessibilityHint={
@@ -615,6 +599,8 @@ export default function BoardReviewScreen() {
                         : 'Select this square, then choose a piece'
                     }>
                     <Text
+                      accessibilityElementsHidden
+                      importantForAccessibility="no-hide-descendants"
                       style={[
                         styles.pieceGlyph,
                         {
@@ -622,15 +608,23 @@ export default function BoardReviewScreen() {
                           color: piece && piece === piece.toUpperCase() ? '#FFFFFF' : '#1C1C1C',
                         },
                       ]}>
-                      {piece ? PIECE_GLYPHS[piece] : ''}
+                      {pieceGlyphForSymbol(piece)}
                     </Text>
                     {/* Unconfirmed badge */}
                     {!isConfirmed && piece ? (
-                      <View style={styles.unconfirmedBadge}>
+                      <View
+                        style={styles.unconfirmedBadge}
+                        accessibilityElementsHidden
+                        importantForAccessibility="no-hide-descendants">
                         <Text style={styles.unconfirmedText}>?</Text>
                       </View>
                     ) : null}
-                    <Text style={styles.coordinateLabel}>{squareName}</Text>
+                    <Text
+                      style={styles.coordinateLabel}
+                      accessibilityElementsHidden
+                      importantForAccessibility="no-hide-descendants">
+                      {squareName}
+                    </Text>
                   </Pressable>
                 );
               })}
