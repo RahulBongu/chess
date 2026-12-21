@@ -38,6 +38,28 @@ export function squareAccessibilityLabel(
   return `${square}, ${colorName} ${pieceName}`;
 }
 
+/**
+ * Parses a single-character FEN piece symbol (e.g. 'P', 'k') into the
+ * `{ color, type }` shape used by board labels and glyphs.
+ */
+export function pieceFromSymbol(symbol: string | null | undefined): SquarePieceLike | null {
+  if (!symbol || symbol.length !== 1) return null;
+  const type = symbol.toLowerCase();
+  if (!(type in PIECE_NAMES)) return null;
+  const color = symbol === symbol.toUpperCase() ? 'w' : 'b';
+  return { color, type };
+}
+
+/**
+ * Unicode glyph for a single-character FEN piece symbol, or an empty string
+ * when the square is empty or the symbol is unrecognized.
+ */
+export function pieceGlyphForSymbol(symbol: string | null | undefined): string {
+  const piece = pieceFromSymbol(symbol);
+  if (!piece) return '';
+  return PIECE_GLYPHS[`${piece.color}${piece.type}`] ?? '';
+}
+
 export const PIECE_GLYPHS: Record<string, string> = {
   wp: '♙',
   wn: '♘',

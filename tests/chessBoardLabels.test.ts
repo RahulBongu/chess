@@ -2,7 +2,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { PIECE_NAMES, squareAccessibilityLabel } from '../src/theme/chess.ts';
+import {
+  PIECE_GLYPHS,
+  PIECE_NAMES,
+  pieceFromSymbol,
+  pieceGlyphForSymbol,
+  squareAccessibilityLabel,
+} from '../src/theme/chess.ts';
 
 describe('board square accessibility labels', () => {
   it('labels an empty square with its name only', () => {
@@ -26,5 +32,32 @@ describe('board square accessibility labels', () => {
 
   it('falls back to the raw type code for an unknown piece type', () => {
     assert.equal(squareAccessibilityLabel('c3', { color: 'w', type: 'x' }), 'c3, White x');
+  });
+});
+
+describe('FEN symbol helpers', () => {
+  it('parses white and black piece symbols and rejects invalid inputs', () => {
+    assert.deepEqual(pieceFromSymbol('P'), { color: 'w', type: 'p' });
+    assert.deepEqual(pieceFromSymbol('k'), { color: 'b', type: 'k' });
+    assert.equal(pieceFromSymbol(null), null);
+    assert.equal(pieceFromSymbol(undefined), null);
+    assert.equal(pieceFromSymbol(''), null);
+    assert.equal(pieceFromSymbol('x'), null);
+    assert.equal(pieceFromSymbol('wq'), null);
+  });
+
+  it('maps every FEN piece symbol to the shared PIECE_GLYPHS table', () => {
+    for (const type of Object.keys(PIECE_NAMES)) {
+      assert.equal(pieceGlyphForSymbol(type.toUpperCase()), PIECE_GLYPHS[`w${type}`]);
+      assert.equal(pieceGlyphForSymbol(type), PIECE_GLYPHS[`b${type}`]);
+    }
+    assert.equal(pieceGlyphForSymbol(null), '');
+    assert.equal(pieceGlyphForSymbol('z'), '');
+  });
+
+  it('formats accessible square labels from FEN symbols', () => {
+    assert.equal(squareAccessibilityLabel('e4', pieceFromSymbol('P')), 'e4, White pawn');
+    assert.equal(squareAccessibilityLabel('e8', pieceFromSymbol('k')), 'e8, Black king');
+    assert.equal(squareAccessibilityLabel('d4', pieceFromSymbol(null)), 'd4');
   });
 });
