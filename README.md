@@ -118,10 +118,15 @@ Run with the EAS CLI, for example `npx eas-cli@latest build --profile preview --
 
 - `src/app/` — Expo Router routes and screens
 - `src/calibration/` — four-corner geometry, ordering, and validation
+- `src/camera/` — platform-aware camera availability helpers
 - `src/chess/` — authoritative chess game state and domain helpers
 - `src/components/` — reusable UI components, including `ChessBoard`
-- `src/theme/` — design tokens
+- `src/constants/` — shared app theme colors, spacing tokens, and third-party notices
+- `src/hooks/` — color-scheme and theme hooks
+- `src/study/` — FEN/PGN import and route-handoff helpers
+- `src/theme/` — chess board colors, piece glyphs, and accessibility labels
 - `src/types/` — ambient type declarations
+- `src/utils/` — shared utilities, including the dev-gated logger
 - `src/vision/` — OpenCV board detection, boundary and 8 × 8 pattern evidence, scoring, coordinate normalization, live recognition, temporal fusion, and move reconciliation
 - `modules/live-camera/` — Android CameraX live camera and bundled ONNX square classifier
 - `modules/chal-engine/` — Android JNI bridge to the embedded Chal engine
@@ -193,7 +198,7 @@ Run with the EAS CLI, for example `npx eas-cli@latest build --profile preview --
 
 ## Offline chess analysis (Chal v2.0.0 & Heuristic Fallback)
 
-Board Study (`src/app/study.tsx`) provides offline position analysis for imported FEN and PGN games:
+Board Study (`src/app/(tabs)/study.tsx`) provides offline position analysis for imported FEN and PGN games:
 
 - **Embedded Native Engine (Chal v2.0.0):** Powered by an in-process JNI shared library (`libchal-engine.so`, 144,152 bytes) built from the MIT-licensed Chal v2.0.0 engine (commit `c5410b5`, released 2026-09-08). It includes embedded 49,346-byte NNUE evaluation weights in `src/net.h` with zero external file or network dependencies.
 - **Native Synchronization and Cancellation:** Uses C11 atomics (`atomic_int time_over_flag`) with acquire/release semantics in the engine loop. The JNI bridge serializes all search invocations with a mutex (`std::try_to_lock`), protects flag resets with monotonic search sequence IDs, and guarantees safe teardown without freeing native state while a search thread is active.
