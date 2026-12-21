@@ -14,7 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ChessBoard } from '@/components/ChessBoard';
 import { ChessGame, type ChessSquare, type PromotionPiece } from '@/chess';
-import { PIECE_GLYPHS, PIECE_NAMES } from '@/theme/chess';
+import { ChessColors, PIECE_GLYPHS, PIECE_NAMES } from '@/theme/chess';
 import { ScreenChrome, Spacing } from '@/constants/theme';
 
 const PROMOTION_OPTIONS: PromotionPiece[] = ['q', 'r', 'b', 'n'];
@@ -308,8 +308,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   button: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
     borderRadius: 10,
     backgroundColor: ScreenChrome.primary,
   },
@@ -363,11 +363,11 @@ const styles = StyleSheet.create({
   },
   modalCard: {
     width: '80%',
-    padding: 20,
+    padding: Spacing.three,
     borderRadius: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: ScreenChrome.onPrimary,
     alignItems: 'center',
-    gap: 12,
+    gap: Spacing.two,
   },
   modalTitle: {
     fontSize: 18,
@@ -375,7 +375,7 @@ const styles = StyleSheet.create({
   },
   promotionRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Spacing.two,
   },
   promotionButton: {
     width: 56,
@@ -387,11 +387,11 @@ const styles = StyleSheet.create({
   },
   promotionGlyph: {
     fontSize: 34,
-    color: '#111111',
+    color: ChessColors.blackPiece,
   },
   cancelButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
   },
   cancelText: {
     color: ScreenChrome.primary,
