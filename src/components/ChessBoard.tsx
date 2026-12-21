@@ -31,6 +31,7 @@ export function ChessBoard({
 }: ChessBoardProps) {
   const squareSize = Math.floor(boardSize / 8);
   const legalSet = new Set(legalDestinations);
+  const kingInCheckSquare = game.isCheck() ? findKingSquare(game, game.turn()) : null;
 
   return (
     <View style={[styles.board, { width: squareSize * 8, height: squareSize * 8 }]}>
@@ -42,8 +43,7 @@ export function ChessBoard({
             const isLight = (file.charCodeAt(0) - 97 + rank) % 2 === 0;
             const isSelected = selectedSquare === square;
             const isLegal = legalSet.has(square);
-            const isKingInCheck =
-              piece?.type === 'k' && piece.color === game.turn() && game.isCheck() && square === findKingSquare(game, piece.color);
+            const isKingInCheck = square === kingInCheckSquare;
 
             const backgroundColor = isSelected
               ? ChessColors.selected
