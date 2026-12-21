@@ -103,6 +103,16 @@ const PALETTE_OPTIONS: { label: string; symbol: ChessPieceSymbol | null; glyph: 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const;
 const RANKS = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
 
+function createEmptySquares(): Record<string, ChessPieceSymbol | null> {
+  const map: Record<string, ChessPieceSymbol | null> = {};
+  for (const f of FILES) {
+    for (const r of RANKS) {
+      map[`${f}${r}`] = null;
+    }
+  }
+  return map;
+}
+
 export default function BoardReviewScreen() {
   const { width } = useWindowDimensions();
   const params = useLocalSearchParams<{
@@ -154,13 +164,7 @@ export default function BoardReviewScreen() {
     if (fromFen) {
       return fromFen.squares;
     }
-    const map: Record<string, ChessPieceSymbol | null> = {};
-    for (const f of FILES) {
-      for (const r of RANKS) {
-        map[`${f}${r}`] = null;
-      }
-    }
-    return map;
+    return createEmptySquares();
   });
 
   // Track which squares have been confirmed by the user
@@ -354,13 +358,7 @@ export default function BoardReviewScreen() {
   };
 
   const handleResetDraft = () => {
-    const cleared: Record<string, ChessPieceSymbol | null> = {};
-    for (const f of FILES) {
-      for (const r of RANKS) {
-        cleared[`${f}${r}`] = null;
-      }
-    }
-    setSquares(cleared);
+    setSquares(createEmptySquares());
     setConfirmedSquares(new Set());
     setSelectedSquare('e4');
   };
