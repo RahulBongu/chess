@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScreenChrome, Spacing } from '@/constants/theme';
 import {
   LiveCameraView,
   type LiveCameraViewHandle,
@@ -245,8 +246,6 @@ export default function CameraLabScreen() {
     </SafeAreaView>
   );
 }
-
-import { ScreenChrome, Spacing } from '@/constants/theme';
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1 },
