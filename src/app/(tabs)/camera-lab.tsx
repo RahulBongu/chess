@@ -50,7 +50,7 @@ export default function CameraLabScreen() {
     setLastEvent(`${timestamp()}: stop requested`);
   }, []);
 
-  const startModeA = useCallback(async () => {
+  const startMode = useCallback(async (nextMode: Exclude<LabMode, 'idle'>) => {
     if (mode !== 'idle') {
       return;
     }
@@ -63,42 +63,8 @@ export default function CameraLabScreen() {
         return;
       }
     }
-    setMode('A');
-    setLastEvent(`${timestamp()}: Mode A started`);
-  }, [mode, permission, requestPermission, resetDiagnostics]);
-
-  const startModeB = useCallback(async () => {
-    if (mode !== 'idle') {
-      return;
-    }
-    resetDiagnostics();
-    if (!permission?.granted) {
-      const result = await requestPermission();
-      if (!result.granted) {
-        setError('Camera permission denied.');
-        setLastEvent(`${timestamp()}: permission denied`);
-        return;
-      }
-    }
-    setMode('B');
-    setLastEvent(`${timestamp()}: Mode B started`);
-  }, [mode, permission, requestPermission, resetDiagnostics]);
-
-  const startModeC = useCallback(async () => {
-    if (mode !== 'idle') {
-      return;
-    }
-    resetDiagnostics();
-    if (!permission?.granted) {
-      const result = await requestPermission();
-      if (!result.granted) {
-        setError('Camera permission denied.');
-        setLastEvent(`${timestamp()}: permission denied`);
-        return;
-      }
-    }
-    setMode('C');
-    setLastEvent(`${timestamp()}: Mode C started`);
+    setMode(nextMode);
+    setLastEvent(`${timestamp()}: Mode ${nextMode} started`);
   }, [mode, permission, requestPermission, resetDiagnostics]);
 
   const handleFrame = useCallback(async (event: { nativeEvent: { base64: string; width: number; height: number } }) => {
@@ -203,7 +169,7 @@ export default function CameraLabScreen() {
         <View style={styles.controls}>
           <Pressable
             style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
-            onPress={startModeA}
+            onPress={() => startMode('A')}
             disabled={mode !== 'idle'}
             accessibilityRole="button"
             accessibilityState={{ disabled: mode !== 'idle' }}
@@ -213,7 +179,7 @@ export default function CameraLabScreen() {
           </Pressable>
           <Pressable
             style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
-            onPress={startModeB}
+            onPress={() => startMode('B')}
             disabled={mode !== 'idle'}
             accessibilityRole="button"
             accessibilityState={{ disabled: mode !== 'idle' }}
@@ -223,7 +189,7 @@ export default function CameraLabScreen() {
           </Pressable>
           <Pressable
             style={mode === 'idle' ? styles.primaryButton : styles.disabledButton}
-            onPress={startModeC}
+            onPress={() => startMode('C')}
             disabled={mode !== 'idle'}
             accessibilityRole="button"
             accessibilityState={{ disabled: mode !== 'idle' }}
