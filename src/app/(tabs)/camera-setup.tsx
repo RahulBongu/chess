@@ -533,7 +533,7 @@ export default function CameraSetupScreen() {
         </Text>
 
         {capturedImage ? (
-          <View style={{ gap: 8, alignItems: 'center' }}>
+          <View style={styles.centeredSection}>
             <View
               style={[
                 styles.previewContainer,
@@ -663,7 +663,7 @@ export default function CameraSetupScreen() {
               This order is a geometric convention, not proof of which physical side is White.
             </Text>
             {detectedCorners.length === 4 && !isValidCalibration(detectedCorners).valid ? (
-              <View style={{ gap: 6, alignItems: 'center' }}>
+              <View style={styles.centeredSection}>
                 <Text style={styles.warning}>
                   {isValidCalibration(detectedCorners).reason ?? 'The quadrilateral is invalid.'}
                 </Text>
@@ -792,7 +792,7 @@ export default function CameraSetupScreen() {
         </View>
 
         {points.length === 4 && !isValidCalibration(points).valid ? (
-          <View style={{ gap: 6, alignItems: 'center' }}>
+          <View style={styles.centeredSection}>
             <Text style={styles.warning}>
               {isValidCalibration(points).reason ?? 'The quadrilateral is invalid.'}
             </Text>
@@ -845,7 +845,7 @@ export default function CameraSetupScreen() {
               </Text>
             ))}
             <Pressable
-              style={[styles.primaryButton, { marginTop: 8 }]}
+              style={[styles.primaryButton, styles.reviewButton]}
               onPress={() => {
                 const uriToTransfer = capturedImageUriRef.current ?? capturedImage?.uri;
                 if (uriToTransfer) {
@@ -1032,12 +1032,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   secondaryButton: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
     borderRadius: 10,
     backgroundColor: ScreenChrome.secondary,
     minWidth: 150,
     alignItems: 'center',
+  },
+  centeredSection: {
+    gap: Spacing.two,
+    alignItems: 'center',
+  },
+  reviewButton: {
+    marginTop: Spacing.two,
   },
   buttonText: {
     color: ScreenChrome.onPrimary,
