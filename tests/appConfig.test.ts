@@ -21,7 +21,13 @@ type ExpoConfig = {
       monochromeImage?: string;
     };
   };
-  web?: { favicon?: string; lang?: string; themeColor?: string; shortName?: string };
+  web?: {
+    favicon?: string;
+    lang?: string;
+    themeColor?: string;
+    backgroundColor?: string;
+    shortName?: string;
+  };
   plugins?: Array<string | [string, Record<string, unknown>]>;
 };
 
@@ -55,6 +61,16 @@ describe('app and EAS configuration invariants', () => {
       expo.web?.themeColor ?? '',
       /^#[0-9A-Fa-f]{6}$/,
       'web themeColor must be a six-digit hex color',
+    );
+    assert.match(
+      expo.web?.backgroundColor ?? '',
+      /^#[0-9A-Fa-f]{6}$/,
+      'web backgroundColor must be a six-digit hex color',
+    );
+    assert.equal(
+      expo.web?.backgroundColor,
+      expo.web?.themeColor,
+      'web backgroundColor must match themeColor',
     );
   });
 
