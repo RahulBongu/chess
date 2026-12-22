@@ -104,6 +104,7 @@ describe('accessibility contract', () => {
       'AI Chess Navigator',
       'Help &amp; About',
       'Promote pawn',
+      'Third-party notices',
     ];
     const combined = sources.map(({ source }) => source).join('\n');
     for (const heading of expectedHeadings) {
@@ -114,7 +115,7 @@ describe('accessibility contract', () => {
       );
     }
     const headerCount = (combined.match(/accessibilityRole="header"/g) ?? []).length;
-    assert.ok(headerCount >= 7, `expected at least 7 header roles, found ${headerCount}`);
+    assert.ok(headerCount >= 8, `expected at least 8 header roles, found ${headerCount}`);
   });
 
   it('4. every title-styled Text carries a header role', () => {
@@ -136,7 +137,21 @@ describe('accessibility contract', () => {
     assert.deepEqual(offenders, [], 'title-styled text must use a header role');
   });
 
-  it('5. dynamic status surfaces use polite live regions', () => {
+  it('5. decorative glyph text is hidden from the accessibility tree', () => {
+    const offenders: string[] = [];
+    const glyphStyles = ['promotionGlyph', 'paletteGlyph'];
+    for (const { file, source } of sources) {
+      for (const tag of openingTags(source, 'Text')) {
+        const isGlyph = glyphStyles.some((style) => tag.includes(`styles.${style}`));
+        if (isGlyph && !tag.includes('accessibilityElementsHidden')) {
+          offenders.push(`${file}: ${tag.slice(0, 90)}`);
+        }
+      }
+    }
+    assert.deepEqual(offenders, [], 'decorative glyph text must be hidden');
+  });
+
+  it('6. dynamic status surfaces use polite live regions', () => {
     const combined = sources.map(({ source }) => source).join('\n');
     const liveCount = (combined.match(/accessibilityLiveRegion="polite"/g) ?? []).length;
     assert.ok(liveCount >= 8, `expected at least 8 polite live regions, found ${liveCount}`);
