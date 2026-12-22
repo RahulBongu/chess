@@ -35,6 +35,7 @@
       "output": "static",
       "lang": "en",
       "themeColor": "#208AEF",
+      "backgroundColor": "#208AEF",
       "shortName": "AI Chess",
       "favicon": "./assets/images/favicon.png"
     },
