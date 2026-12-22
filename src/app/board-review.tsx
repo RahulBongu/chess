@@ -695,7 +695,12 @@ export default function BoardReviewScreen() {
                   accessibilityLabel={`Place ${item.label}${isSuggested ? ', suggested' : ''}`}
                   accessibilityState={{ selected: Boolean(isSelected) }}
                   hitSlop={8}>
-                  <Text style={styles.paletteGlyph}>{item.glyph}</Text>
+                  <Text
+                    style={styles.paletteGlyph}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants">
+                    {item.glyph}
+                  </Text>
                   <Text style={styles.paletteLabel}>
                     {item.label.replace('White ', 'W ').replace('Black ', 'B ')}
                     {isSuggested ? ' ★' : ''}
