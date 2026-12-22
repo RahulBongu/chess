@@ -1405,7 +1405,9 @@ export default function LiveGameScreen() {
         onRequestClose={() => setNoticesVisible(false)}>
         <View style={styles.noticeBackdrop}>
           <View style={styles.noticeCard}>
-            <Text style={styles.noticeTitle}>Third-party notices</Text>
+            <Text style={styles.noticeTitle} accessibilityRole="header">
+              Third-party notices
+            </Text>
             <ScrollView style={styles.noticeScroll}>
               <Text style={styles.noticeText}>{THIRD_PARTY_NOTICES}</Text>
             </ScrollView>
