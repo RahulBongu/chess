@@ -84,6 +84,21 @@ py -3 scripts/verify_screen_benchmark_contract.py
 promotion verdict. The contract checker pins all thresholds and runs every
 tool's self-test.
 
+## Ready-to-send Dec 17 status check
+
+Title (max 80 chars): `Missing contributions on 2026-12-17 — rebuild request for RahulBongu`
+
+Subject/body details for the ticket:
+
+- Profile: `github.com/RahulBongu`
+- Repository: `RahulBongu/chess` (public, standalone — not a fork)
+- Default branch: `main`
+- Affected date: `2026-12-17` (UTC)
+- Commits: `ae8ded7`, `1706073`, `0322c60`, `d68963f`, `37dacfa`, `2f858bd`, `bb2ad2f`, `1d85c55`, `d984333`, `a381b70`
+- Author email used on the commits: `rahulbongu30@gmail.com`
+- Confirmation: commits are on the default branch and the repository is not a fork
+- The `.patch` `From:` line matches the email connected to the account, and more than 24 hours have passed
+
 ## Validation inventory
 
 Offline guards now cover the full claims chain:
