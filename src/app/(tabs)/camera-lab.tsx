@@ -227,8 +227,8 @@ const styles = StyleSheet.create({
     backgroundColor: ScreenChrome.previewBackground,
   },
   controls: { width: '100%', flexDirection: 'row', gap: Spacing.two, justifyContent: 'center', flexWrap: 'wrap' },
-  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: 170, alignItems: 'center' },
-  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: 120, alignItems: 'center' },
-  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: 120, alignItems: 'center' },
+  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: Spacing.seven + Spacing.three + Spacing.two + Spacing.two + Spacing.half + Spacing.half, alignItems: 'center' },
+  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: Spacing.seven - Spacing.two, alignItems: 'center' },
+  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: Spacing.seven - Spacing.two, alignItems: 'center' },
   buttonText: { color: ScreenChrome.onPrimary, fontWeight: '600', fontSize: 14 },
 });
