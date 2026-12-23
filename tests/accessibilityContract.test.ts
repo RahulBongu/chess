@@ -151,7 +151,19 @@ describe('accessibility contract', () => {
     assert.deepEqual(offenders, [], 'decorative glyph text must be hidden');
   });
 
-  it('6. dynamic status surfaces use polite live regions', () => {
+  it('6. every TextInput declares a placeholder', () => {
+    const offenders: string[] = [];
+    for (const { file, source } of sources) {
+      for (const tag of openingTags(source, 'TextInput')) {
+        if (!tag.includes('placeholder=')) {
+          offenders.push(`${file}: ${tag.slice(0, 90)}`);
+        }
+      }
+    }
+    assert.deepEqual(offenders, [], 'every TextInput must declare a placeholder');
+  });
+
+  it('7. dynamic status surfaces use polite live regions', () => {
     const combined = sources.map(({ source }) => source).join('\n');
     const liveCount = (combined.match(/accessibilityLiveRegion="polite"/g) ?? []).length;
     assert.ok(liveCount >= 8, `expected at least 8 polite live regions, found ${liveCount}`);
