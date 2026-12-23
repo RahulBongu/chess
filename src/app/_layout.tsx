@@ -71,8 +71,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   retryButton: {
-    minHeight: 48,
-    minWidth: 144,
+    minHeight: Spacing.four + Spacing.four,
+    minWidth: Spacing.six * 2 + Spacing.three,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 12,
