@@ -10,6 +10,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.anonymous.aichessnavigator",
+      "backgroundColor": "#208AEF",
       "icon": "./assets/expo.icon"
     },
     "android": {
