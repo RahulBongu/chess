@@ -38,6 +38,7 @@ import {
 import type { BoardViewOrientation, DetectedCorner } from '@/vision/types';
 import { ChessGame, type ChessSquare } from '@/chess/ChessGame';
 import { setPendingLivePosition } from '@/vision/pendingLivePosition';
+import { Spacing } from '@/constants/theme';
 import { pieceFromSymbol, pieceGlyphForSymbol, squareAccessibilityLabel } from '@/theme/chess';
 
 /** Builds the board editor state from a fully round-trippable FEN. */
@@ -894,18 +895,18 @@ export default function BoardReviewScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#F4F7FB' },
-  content: { padding: 12, alignItems: 'center', gap: 12 },
+  content: { padding: Spacing.two, alignItems: 'center', gap: Spacing.two },
   title: { fontSize: 22, fontWeight: '700', color: '#102A43', textAlign: 'center' },
-  body: { fontSize: 13, color: '#486581', textAlign: 'center', marginBottom: 4 },
-  sectionHeader: { fontSize: 14, fontWeight: '700', color: '#102A43', marginBottom: 6 },
+  body: { fontSize: 13, color: '#486581', textAlign: 'center', marginBottom: Spacing.one },
+  sectionHeader: { fontSize: 14, fontWeight: '700', color: '#102A43', marginBottom: Spacing.two },
   imageCard: {
     width: '100%',
     backgroundColor: '#FFFFFF',
-    padding: 10,
+    padding: Spacing.two,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: '#D9E2EC',
-    gap: 4,
+    gap: Spacing.one,
   },
   imageHeaderRow: {
     flexDirection: 'row',
@@ -914,18 +915,18 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   discardButton: {
-    paddingVertical: 3,
-    paddingHorizontal: 8,
+    paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.two,
     backgroundColor: '#FED7D7',
     borderRadius: 4,
   },
   discardButtonText: { fontSize: 11, fontWeight: '600', color: '#C53030' },
-  rawCaptureSubtitle: { fontSize: 11, color: '#627D98', marginBottom: 4 },
+  rawCaptureSubtitle: { fontSize: 11, color: '#627D98', marginBottom: Spacing.one },
   sourceImage: { width: '100%', height: 180, borderRadius: 6 },
   manualCard: {
     width: '100%',
     backgroundColor: '#EBF8FF',
-    padding: 10,
+    padding: Spacing.two,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#BEE3F8',
@@ -934,35 +935,35 @@ const styles = StyleSheet.create({
   mappingCard: {
     width: '100%',
     backgroundColor: '#F0F4F8',
-    padding: 10,
+    padding: Spacing.two,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#BCCCDC',
-    gap: 3,
+    gap: Spacing.one,
   },
   mappingHeader: { fontSize: 12, fontWeight: '700', color: '#102A43' },
   mappingText: { fontSize: 11, color: '#334E68' },
   mappingWarning: { fontSize: 11, color: '#92400E' },
   manualHeader: { fontSize: 14, fontWeight: '700', color: '#2B6CB0' },
-  manualText: { fontSize: 12, color: '#4A5568', textAlign: 'center', marginTop: 2 },
+  manualText: { fontSize: 12, color: '#4A5568', textAlign: 'center', marginTop: Spacing.half },
   controlsRow: {
     flexDirection: 'row',
-    gap: 8,
+    gap: Spacing.two,
     width: '100%',
     justifyContent: 'center',
     flexWrap: 'wrap',
   },
   secondaryButton: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.two,
     backgroundColor: '#E2E8F0',
     borderRadius: 6,
   },
   secondaryButtonText: { fontSize: 12, fontWeight: '600', color: '#2D3748' },
   statsBadge: {
     backgroundColor: '#EDF2F7',
-    paddingVertical: 4,
-    paddingHorizontal: 10,
+    paddingVertical: Spacing.one,
+    paddingHorizontal: Spacing.two,
     borderRadius: 6,
   },
   statsText: { fontSize: 12, color: '#4A5568', fontWeight: '500' },
