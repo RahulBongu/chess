@@ -126,7 +126,9 @@ export default function ChessScreen() {
           <Text style={styles.statusText} accessibilityLiveRegion="polite">
             {statusLabel}
           </Text>
-          <Text style={styles.statusMeta}>Move {Math.ceil(game.moveCount() / 2) || 1} · {history.length} plies</Text>
+          <Text style={styles.statusMeta} accessibilityLiveRegion="polite">
+            Move {Math.ceil(game.moveCount() / 2) || 1} · {history.length} plies
+          </Text>
         </View>
 
         <View style={styles.boardWrapper}>
