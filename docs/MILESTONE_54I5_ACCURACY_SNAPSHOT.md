@@ -99,7 +99,20 @@ Subject/body details for the ticket:
 - Confirmation: commits are on the default branch and the repository is not a fork
 - The `.patch` `From:` line matches the email connected to the account, and more than 24 hours have passed
 
-## Validation inventory
+## Validation inventory (2026-12-23 additions)
+
+- accessibility contract: every Pressable labelled, every Image labelled or
+  hidden, title-styled text carries a header role, decorative glyphs hidden,
+  every TextInput declares a placeholder, dynamic status uses polite live
+  regions;
+- app configuration: display name/slug/scheme stable, iOS bundle id mirrors
+  the Android package, web language/theme/background/display pinned, splash
+  (light and dark) assets exist, EAS profiles present;
+- theme tokens: spacing scale strictly increasing, shared chrome colors are
+  valid hex, utility screens do not re-declare chrome hexes or bare spacing
+  literals, shared button chrome defined once;
+- Python tooling: every script/test Python file compiles (syntax gate), and
+  the model registry matches recorded sizes and SHA-256 hashes.
 
 Offline guards now cover the full claims chain:
 
