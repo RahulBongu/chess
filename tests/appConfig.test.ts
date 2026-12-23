@@ -12,6 +12,7 @@ type ExpoConfig = {
   icon?: string;
   ios?: {
     bundleIdentifier?: string;
+    backgroundColor?: string;
   };
   android?: {
     package?: string;
@@ -74,6 +75,11 @@ describe('app and EAS configuration invariants', () => {
       'web backgroundColor must match themeColor',
     );
     assert.equal(expo.web?.display, 'standalone', 'web PWA display mode must be standalone');
+    assert.match(
+      expo.ios?.backgroundColor ?? '',
+      /^#[0-9A-Fa-f]{6}$/,
+      'iOS backgroundColor must be a six-digit hex color',
+    );
   });
 
   it('2. every configured icon and splash asset exists on disk', () => {
