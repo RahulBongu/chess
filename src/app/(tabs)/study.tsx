@@ -183,7 +183,7 @@ export default function StudyScreen() {
           Paste a FEN position or PGN game. Everything is parsed locally and offline.
         </Text>
 
-        <View style={styles.engineCard}>
+        <View style={styles.engineCard} accessibilityLiveRegion="polite">
           <Text style={styles.engineName}>
             {engineSelection.engineName === 'chal-2.0.0'
               ? 'Engine: Chal 2.0.0 (embedded NNUE)'
