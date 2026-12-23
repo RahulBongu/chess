@@ -99,7 +99,25 @@ describe('theme tokens', () => {
     }
   });
 
-  it('4. screens import the shared tokens they use', () => {
+  it('4. shared button chrome is defined once and reused by utility screens', () => {
+    assert.ok(themeSource.includes('export const ChromeButton'), 'ChromeButton must be exported');
+    for (const part of ['base', 'primary', 'secondary', 'disabled', 'text']) {
+      assert.ok(themeSource.includes(`${part}:`), `ChromeButton.${part} must be defined`);
+    }
+    const utilityScreens = [
+      path.resolve('src/app/(tabs)/camera-lab.tsx'),
+      path.resolve('src/app/(tabs)/study.tsx'),
+    ];
+    for (const file of utilityScreens) {
+      const source = fs.readFileSync(file, 'utf8');
+      assert.ok(
+        source.includes('ChromeButton.base'),
+        `${path.relative(process.cwd(), file)} must spread ChromeButton.base`,
+      );
+    }
+  });
+
+  it('5. screens import the shared tokens they use', () => {
     const all = sourcesUnder(path.resolve('src/app'));
     const tokenUsers = all.filter(
       ({ source }) => source.includes('ScreenChrome.') || source.includes('Spacing.'),
