@@ -26,6 +26,7 @@ type ExpoConfig = {
     lang?: string;
     themeColor?: string;
     backgroundColor?: string;
+    display?: string;
     shortName?: string;
   };
   plugins?: Array<string | [string, Record<string, unknown>]>;
@@ -72,6 +73,7 @@ describe('app and EAS configuration invariants', () => {
       expo.web?.themeColor,
       'web backgroundColor must match themeColor',
     );
+    assert.equal(expo.web?.display, 'standalone', 'web PWA display mode must be standalone');
   });
 
   it('2. every configured icon and splash asset exists on disk', () => {
