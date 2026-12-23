@@ -153,7 +153,9 @@ export default function CameraLabScreen() {
           ) : null}
         </View>
 
-        <Text style={styles.status}>Mode: {mode}</Text>
+        <Text style={styles.status} accessibilityLiveRegion="polite">
+          Mode: {mode}
+        </Text>
         <Text style={styles.body}>Permission: {permission.granted ? 'granted' : 'not granted'}</Text>
         <Text style={styles.body}>Binding: {nativeBinding}</Text>
         <Text style={styles.body}>Preview ready: {previewReady ? 'yes' : 'no'}</Text>
