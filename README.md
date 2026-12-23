@@ -95,6 +95,7 @@ The flag is evaluated when Expo generates the native project, so set it for both
 
 ```bash
 pnpm typecheck
+pnpm typecheck:src
 pnpm test
 pnpm test:python   # capture pipeline, screen tooling, and model-registry tests
 py -3 scripts/verify_screen_benchmark_contract.py
