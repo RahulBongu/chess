@@ -17,7 +17,7 @@ import type { EngineAnalysisResult } from '@/chess/engine';
 import { createDefaultEngine, type EngineSelection } from '@/chess/engineSelection';
 import { importStudyInput, type StudyPosition } from '@/study/studyGame';
 import { handleStudyRouteFen, type StudyRouteState } from '@/study/studyRouteHandler';
-import { ScreenChrome, Spacing } from '@/constants/theme';
+import { ChromeButton, ScreenChrome, Spacing } from '@/constants/theme';
 
 function formatEvaluation(result: EngineAnalysisResult): string {
   if (result.terminal === 'checkmate') {
@@ -389,10 +389,10 @@ const styles = StyleSheet.create({
   engineDetail: { fontSize: 12, textAlign: 'center', opacity: 0.75 },
   fallbackText: { fontSize: 12, textAlign: 'center', color: '#8A4B00', fontWeight: '600' },
   controls: { width: '100%', flexDirection: 'row', gap: Spacing.two, justifyContent: 'center', flexWrap: 'wrap' },
-  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: Spacing.seven - Spacing.two, alignItems: 'center' },
-  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two, alignItems: 'center' },
-  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two, alignItems: 'center' },
-  buttonText: { color: ScreenChrome.onPrimary, fontWeight: '600', fontSize: 14 },
+  primaryButton: { ...ChromeButton.base, ...ChromeButton.primary, minWidth: Spacing.seven - Spacing.two },
+  secondaryButton: { ...ChromeButton.base, ...ChromeButton.secondary, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two },
+  disabledButton: { ...ChromeButton.base, ...ChromeButton.disabled, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two },
+  buttonText: { ...ChromeButton.text },
   card: { width: '100%', padding: Spacing.two, borderRadius: 12, backgroundColor: '#F4F4F6', gap: Spacing.two },
   cardTitle: { fontSize: 16, fontWeight: '700' },
 });

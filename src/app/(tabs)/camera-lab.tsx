@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ScreenChrome, Spacing } from '@/constants/theme';
+import { ChromeButton, ScreenChrome, Spacing } from '@/constants/theme';
 import {
   LiveCameraView,
   type LiveCameraViewHandle,
@@ -227,8 +227,8 @@ const styles = StyleSheet.create({
     backgroundColor: ScreenChrome.previewBackground,
   },
   controls: { width: '100%', flexDirection: 'row', gap: Spacing.two, justifyContent: 'center', flexWrap: 'wrap' },
-  primaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.primary, minWidth: Spacing.seven + Spacing.three + Spacing.two + Spacing.two + Spacing.half + Spacing.half, alignItems: 'center' },
-  secondaryButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.secondary, minWidth: Spacing.seven - Spacing.two, alignItems: 'center' },
-  disabledButton: { paddingHorizontal: Spacing.three, paddingVertical: Spacing.two, borderRadius: 10, backgroundColor: ScreenChrome.disabled, minWidth: Spacing.seven - Spacing.two, alignItems: 'center' },
-  buttonText: { color: ScreenChrome.onPrimary, fontWeight: '600', fontSize: 14 },
+  primaryButton: { ...ChromeButton.base, ...ChromeButton.primary, minWidth: Spacing.seven + Spacing.three + Spacing.two + Spacing.two + Spacing.half + Spacing.half },
+  secondaryButton: { ...ChromeButton.base, ...ChromeButton.secondary, minWidth: Spacing.seven - Spacing.two },
+  disabledButton: { ...ChromeButton.base, ...ChromeButton.disabled, minWidth: Spacing.seven - Spacing.two },
+  buttonText: { ...ChromeButton.text },
 });

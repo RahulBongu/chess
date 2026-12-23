@@ -42,6 +42,24 @@ export const ScreenChrome = {
 
 export type ScreenChromeColor = keyof typeof ScreenChrome;
 
+/**
+ * Shared button chrome for the utility screens. Screens spread these
+ * objects and override only what differs (minimum width, colors), so the
+ * padding/radius/alignment contract lives in one place.
+ */
+export const ChromeButton = {
+  base: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 10,
+    alignItems: 'center' as const,
+  },
+  primary: { backgroundColor: ScreenChrome.primary },
+  secondary: { backgroundColor: ScreenChrome.secondary },
+  disabled: { backgroundColor: ScreenChrome.disabled },
+  text: { color: ScreenChrome.onPrimary, fontWeight: '600' as const, fontSize: 14 },
+} as const;
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */
