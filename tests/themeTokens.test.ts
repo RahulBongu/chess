@@ -117,7 +117,26 @@ describe('theme tokens', () => {
     }
   });
 
-  it('5. screens import the shared tokens they use', () => {
+  it('5. utility screens do not re-declare shared spacing literals', () => {
+    const guardedFiles = [
+      path.resolve('src/app/(tabs)/camera-lab.tsx'),
+      path.resolve('src/app/(tabs)/study.tsx'),
+      path.resolve('src/app/(tabs)/camera-setup.tsx'),
+      path.resolve('src/app/(tabs)/index.tsx'),
+      path.resolve('src/app/_layout.tsx'),
+    ];
+    for (const file of guardedFiles) {
+      const source = fs.readFileSync(file, 'utf8');
+      const bare = source.match(/(padding|margin|gap)\w*\s*:\s*\d+\b/g) ?? [];
+      assert.deepEqual(
+        bare,
+        [],
+        `${path.relative(process.cwd(), file)} must use Spacing tokens, found: ${bare.join(', ')}`,
+      );
+    }
+  });
+
+  it('6. screens import the shared tokens they use', () => {
     const all = sourcesUnder(path.resolve('src/app'));
     const tokenUsers = all.filter(
       ({ source }) => source.includes('ScreenChrome.') || source.includes('Spacing.'),
