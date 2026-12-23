@@ -1023,7 +1023,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: 10,
     backgroundColor: ScreenChrome.primary,
-    minWidth: 180,
+    minWidth: Spacing.seven + Spacing.five + Spacing.three + Spacing.two - Spacing.half,
     alignItems: 'center',
   },
   disabledButton: {
@@ -1031,7 +1031,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: 10,
     backgroundColor: ScreenChrome.disabled,
-    minWidth: 180,
+    minWidth: Spacing.seven + Spacing.five + Spacing.three + Spacing.two - Spacing.half,
     alignItems: 'center',
   },
   secondaryButton: {
@@ -1039,7 +1039,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     borderRadius: 10,
     backgroundColor: ScreenChrome.secondary,
-    minWidth: 150,
+    minWidth: Spacing.seven + Spacing.two + Spacing.three - Spacing.half,
     alignItems: 'center',
   },
   centeredSection: {
