@@ -800,7 +800,9 @@ export default function BoardReviewScreen() {
                 value={halfmoveInput}
                 onChangeText={setHalfmoveInput}
                 keyboardType="numeric"
+                placeholder="0"
                 accessibilityLabel="Halfmove clock"
+                accessibilityHint="Number of halfmoves since the last capture or pawn move"
               />
             </View>
             <View style={styles.metaInputBox}>
@@ -810,7 +812,9 @@ export default function BoardReviewScreen() {
                 value={fullmoveInput}
                 onChangeText={setFullmoveInput}
                 keyboardType="numeric"
+                placeholder="1"
                 accessibilityLabel="Fullmove number"
+                accessibilityHint="Move number, starting at 1 for White's first move"
               />
             </View>
           </View>
