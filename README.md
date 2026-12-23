@@ -121,7 +121,7 @@ Run with the EAS CLI, for example `npx eas-cli@latest build --profile preview --
 - `src/camera/` — platform-aware camera availability helpers
 - `src/chess/` — authoritative chess game state and domain helpers
 - `src/components/` — reusable UI components, including `ChessBoard`
-- `src/constants/` — shared app theme colors, spacing tokens, and third-party notices
+- `src/constants/` — shared app theme colors, spacing tokens (half through seven), shared screen/button chrome, and third-party notices
 - `src/hooks/` — color-scheme and theme hooks
 - `src/study/` — FEN/PGN import and route-handoff helpers
 - `src/theme/` — chess board colors, piece glyphs, and accessibility labels
