@@ -44,6 +44,7 @@ import {
 } from '@/vision/pieceRecognition';
 import { reorderCorners } from '@/vision/boardDetection';
 import { devLog } from '@/utils/devLog';
+import { Spacing } from '@/constants/theme';
 
 function timestampNow(): number {
   return Date.now();
@@ -1432,44 +1433,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#0A0E17',
   },
   content: {
-    padding: 12,
+    padding: Spacing.two,
     alignItems: 'center',
   },
   centered: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    padding: Spacing.four,
   },
   title: {
     fontSize: 22,
     fontWeight: 'bold',
     color: '#F0F4F8',
-    marginBottom: 8,
+    marginBottom: Spacing.two,
   },
   body: {
     fontSize: 14,
     color: '#94A3B8',
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: Spacing.three + Spacing.one,
     lineHeight: 20,
   },
   hudHeader: {
     width: '100%',
     backgroundColor: '#1E293B',
     borderRadius: 10,
-    padding: 12,
-    marginBottom: 10,
+    padding: Spacing.two,
+    marginBottom: Spacing.two,
   },
   badgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 6,
-    gap: 8,
+    marginBottom: Spacing.two,
+    gap: Spacing.two,
   },
   statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.one,
     borderRadius: 4,
   },
   badgeSuccess: {
@@ -1488,8 +1489,8 @@ const styles = StyleSheet.create({
   },
   turnBadge: {
     backgroundColor: '#334155',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.one,
     borderRadius: 4,
   },
   turnText: {
@@ -1499,8 +1500,8 @@ const styles = StyleSheet.create({
   },
   evalBadge: {
     backgroundColor: '#1E1B4B',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.one,
     borderRadius: 4,
   },
   evalText: {
@@ -1515,7 +1516,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   warningText: {
-    marginTop: 6,
+    marginTop: Spacing.two,
     fontSize: 12,
     fontWeight: '600',
     color: '#FBBF24',
@@ -1525,32 +1526,32 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     backgroundColor: '#000000',
-    marginBottom: 12,
+    marginBottom: Spacing.two,
   },
   controlsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: Spacing.two,
     width: '100%',
     justifyContent: 'center',
-    marginBottom: 12,
+    marginBottom: Spacing.two,
   },
   primaryButton: {
     backgroundColor: '#2563EB',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.three,
     borderRadius: 8,
   },
   secondaryButton: {
     backgroundColor: '#DC2626',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.three,
     borderRadius: 8,
   },
   utilityButton: {
     backgroundColor: '#334155',
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.two,
     borderRadius: 8,
   },
   buttonText: {
