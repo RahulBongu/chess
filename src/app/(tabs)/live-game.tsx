@@ -44,7 +44,7 @@ import {
 } from '@/vision/pieceRecognition';
 import { reorderCorners } from '@/vision/boardDetection';
 import { devLog } from '@/utils/devLog';
-import { Spacing } from '@/constants/theme';
+import { ScreenChrome, Spacing } from '@/constants/theme';
 
 function timestampNow(): number {
   return Date.now();
@@ -853,7 +853,7 @@ export default function LiveGameScreen() {
   const trackingDegraded = guidance?.trackingState === 'holding';
   const recognitionPending = Boolean(guidance && !guidance.positionConfirmed);
   const boundaryColor =
-    trackingDegraded || recognitionPending ? '#F59E0B' : '#00E5FF';
+    trackingDegraded || recognitionPending ? '#F59E0B' : ScreenChrome.overlayCyan;
   const gridColor =
     trackingDegraded || recognitionPending
       ? 'rgba(245, 158, 11, 0.4)'
@@ -997,7 +997,7 @@ export default function LiveGameScreen() {
                         key={`src-quad-${i}`}
                         from={viewPt(pt)}
                         to={viewPt(nextPt)}
-                        color="#00E5FF"
+                        color={ScreenChrome.overlayCyan}
                         width={3.5}
                       />
                     );
