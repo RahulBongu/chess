@@ -38,6 +38,7 @@
       "themeColor": "#208AEF",
       "backgroundColor": "#208AEF",
       "display": "standalone",
+      "description": "Play, set up, track, and analyse a physical chessboard entirely on-device with the camera.",
       "shortName": "AI Chess",
       "favicon": "./assets/images/favicon.png"
     },
