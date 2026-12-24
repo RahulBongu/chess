@@ -38,6 +38,9 @@ export const ScreenChrome = {
   onPrimary: '#FFFFFF',
   error: '#B00020',
   previewBackground: '#000000',
+  surfaceMuted: '#F4F4F6',
+  surfaceTint: '#EAF1F8',
+  overlayCyan: '#00E5FF',
 } as const;
 
 export type ScreenChromeColor = keyof typeof ScreenChrome;
