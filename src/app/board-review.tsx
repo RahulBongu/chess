@@ -38,7 +38,7 @@ import {
 import type { BoardViewOrientation, DetectedCorner } from '@/vision/types';
 import { ChessGame, type ChessSquare } from '@/chess/ChessGame';
 import { setPendingLivePosition } from '@/vision/pendingLivePosition';
-import { Spacing } from '@/constants/theme';
+import { ScreenChrome, Spacing } from '@/constants/theme';
 import { pieceFromSymbol, pieceGlyphForSymbol, squareAccessibilityLabel } from '@/theme/chess';
 
 /** Builds the board editor state from a fully round-trippable FEN. */
@@ -582,7 +582,7 @@ export default function BoardReviewScreen() {
                       {
                         width: cellSize,
                         height: cellSize,
-                        backgroundColor: isLight ? '#EAF1F8' : '#8CA4C4',
+                        backgroundColor: isLight ? ScreenChrome.surfaceTint : '#8CA4C4',
                       },
                       isSelected ? styles.cellSelected : null,
                     ]}
