@@ -957,7 +957,7 @@ const styles = StyleSheet.create({
   segment: {
     position: 'absolute',
     height: 3,
-    backgroundColor: '#00E5FF',
+    backgroundColor: ScreenChrome.overlayCyan,
     borderRadius: 2,
   },
   marker: {
@@ -994,7 +994,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     padding: Spacing.two,
     borderRadius: 8,
-    backgroundColor: '#F4F4F6',
+    backgroundColor: ScreenChrome.surfaceMuted,
   },
   cornerDone: {
     width: 24,
