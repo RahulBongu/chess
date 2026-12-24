@@ -24,6 +24,7 @@ type ExpoConfig = {
   };
   web?: {
     favicon?: string;
+    description?: string;
     lang?: string;
     themeColor?: string;
     backgroundColor?: string;
@@ -75,6 +76,11 @@ describe('app and EAS configuration invariants', () => {
       'web backgroundColor must match themeColor',
     );
     assert.equal(expo.web?.display, 'standalone', 'web PWA display mode must be standalone');
+    assert.equal(
+      expo.web?.description,
+      expo.description,
+      'web PWA description must match the app description',
+    );
     assert.match(
       expo.ios?.backgroundColor ?? '',
       /^#[0-9A-Fa-f]{6}$/,
