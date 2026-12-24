@@ -90,10 +90,6 @@ describe('theme tokens', () => {
     for (const file of guardedFiles) {
       const source = fs.readFileSync(file, 'utf8');
       for (const value of distinctive) {
-        // Newly extracted shared tokens live in ScreenChrome until screens
-        // are migrated in subsequent commits; only guard the original palette.
-        const newlyExtracted = new Set(['#F4F4F6', '#EAF1F8', '#00E5FF']);
-        if (newlyExtracted.has(value.toUpperCase())) continue;
         assert.equal(
           source.includes(value),
           false,
