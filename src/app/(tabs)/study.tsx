@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     width: '100%',
     padding: Spacing.two,
     borderRadius: 12,
-    backgroundColor: '#EAF1F8',
+    backgroundColor: ScreenChrome.surfaceTint,
     gap: Spacing.one,
     alignItems: 'center',
   },
@@ -393,6 +393,6 @@ const styles = StyleSheet.create({
   secondaryButton: { ...ChromeButton.base, ...ChromeButton.secondary, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two },
   disabledButton: { ...ChromeButton.base, ...ChromeButton.disabled, minWidth: Spacing.seven - Spacing.three - Spacing.five - Spacing.two },
   buttonText: { ...ChromeButton.text },
-  card: { width: '100%', padding: Spacing.two, borderRadius: 12, backgroundColor: '#F4F4F6', gap: Spacing.two },
+  card: { width: '100%', padding: Spacing.two, borderRadius: 12, backgroundColor: ScreenChrome.surfaceMuted, gap: Spacing.two },
   cardTitle: { fontSize: 16, fontWeight: '700' },
 });
