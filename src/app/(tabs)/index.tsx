@@ -220,7 +220,11 @@ export default function ChessScreen() {
         </View>
       </ScrollView>
 
-      <Modal visible={Boolean(pendingPromotion)} transparent animationType="fade">
+      <Modal
+        visible={Boolean(pendingPromotion)}
+        transparent
+        animationType="fade"
+        accessibilityViewIsModal>
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle} accessibilityRole="header">
