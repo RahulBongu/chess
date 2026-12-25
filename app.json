@@ -3,6 +3,7 @@
     "name": "AI Chess Navigator",
     "slug": "ai-chess-navigator",
     "description": "Play, set up, track, and analyse a physical chessboard entirely on-device with the camera.",
+    "primaryColor": "#208AEF",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

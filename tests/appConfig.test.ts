@@ -14,6 +14,7 @@ type ExpoConfig = {
     bundleIdentifier?: string;
     backgroundColor?: string;
   };
+  primaryColor?: string;
   android?: {
     package?: string;
     adaptiveIcon?: {
@@ -54,6 +55,16 @@ describe('app and EAS configuration invariants', () => {
     assert.equal(expo.scheme, 'aichessnavigator');
     assert.ok(expo.description && expo.description.length > 0, 'app description must be set');
     assert.ok(expo.android?.package?.includes('.'), 'Android package id must be configured');
+    assert.match(
+      expo.primaryColor ?? '',
+      /^#[0-9A-Fa-f]{6}$/,
+      'primaryColor must be a six-digit hex color',
+    );
+    assert.equal(
+      expo.primaryColor,
+      expo.web?.themeColor,
+      'primaryColor must match the brand primary',
+    );
     assert.equal(
       expo.ios?.bundleIdentifier,
       expo.android?.package,
