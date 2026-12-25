@@ -1403,6 +1403,7 @@ export default function LiveGameScreen() {
         visible={noticesVisible}
         animationType="slide"
         transparent
+        accessibilityViewIsModal
         onRequestClose={() => setNoticesVisible(false)}>
         <View style={styles.noticeBackdrop}>
           <View style={styles.noticeCard}>
