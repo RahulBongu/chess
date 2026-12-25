@@ -163,7 +163,22 @@ describe('accessibility contract', () => {
     assert.deepEqual(offenders, [], 'every TextInput must declare a placeholder');
   });
 
-  it('7. dynamic status surfaces use polite live regions', () => {
+  it('7. every Modal isolates background content from screen readers', () => {
+    const offenders: string[] = [];
+    let modalCount = 0;
+    for (const { file, source } of sources) {
+      for (const tag of openingTags(source, 'Modal')) {
+        modalCount += 1;
+        if (!tag.includes('accessibilityViewIsModal')) {
+          offenders.push(`${file}: ${tag.slice(0, 90)}`);
+        }
+      }
+    }
+    assert.ok(modalCount >= 2, 'expected at least two modal dialogs');
+    assert.deepEqual(offenders, [], 'every Modal must set accessibilityViewIsModal');
+  });
+
+  it('8. dynamic status surfaces use polite live regions', () => {
     const combined = sources.map(({ source }) => source).join('\n');
     const liveCount = (combined.match(/accessibilityLiveRegion="polite"/g) ?? []).length;
     assert.ok(liveCount >= 8, `expected at least 8 polite live regions, found ${liveCount}`);
